@@ -5,7 +5,7 @@ import { RateLimits } from '$lib/utils/rate-limiter.js';
 export const load: PageServerLoad = async ({ locals, url }) => {
 	// If already logged in, redirect to the home page
 	if (locals.user) {
-		redirect(303, '/write');
+		redirect(303, '/');
 	}
 	const mode: 'login' | 'signup' =
 		url.searchParams.get('mode') === 'signup' ? 'signup' : 'login';
