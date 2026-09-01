@@ -1,0 +1,65 @@
+<script lang="ts">
+	import logo from '$lib/assets/logo.png';
+</script>
+
+<a href="/" class="nav-island nav-island--brand" aria-label="Abhikr's Notebook – Home">
+	<img src={logo} alt="Logo" class="logo-img" />
+	<span class="logo-text">Abhikr's Notebook</span>
+</a>
+
+<style>
+	.nav-island {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		height: 44px;
+		padding-inline: 14px;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--liquid-glass-bg);
+		backdrop-filter: var(--liquid-blur);
+		-webkit-backdrop-filter: var(--liquid-blur);
+		border: 1px solid var(--liquid-glass-border);
+		box-shadow: var(--liquid-glass-shadow);
+		text-decoration: none;
+		color: var(--md-sys-color-on-surface);
+		transition:
+			transform 0.25s var(--motion-easing-standard),
+			box-shadow 0.25s var(--motion-easing-standard),
+			background-color 0.25s var(--motion-easing-standard),
+			border-color 0.25s var(--motion-easing-standard);
+		pointer-events: auto;
+		flex-shrink: 0;
+	}
+
+	.nav-island:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+		border-color: rgba(255, 255, 255, 0.3);
+	}
+
+	.logo-img {
+		width: 22px;
+		height: 22px;
+		object-fit: contain;
+		border-radius: 6px;
+		flex-shrink: 0;
+	}
+
+	.logo-text {
+		font-size: 15px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--md-sys-color-on-surface);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 768px) {
+		.nav-island {
+			height: 40px;
+			padding-inline: 12px;
+		}
+		.logo-text {
+			font-size: 14px;
+		}
+	}
+</style>

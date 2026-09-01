@@ -1,0 +1,336 @@
+/* ============================================================
+ * Apple San Francisco & Inter Type Scale
+ * ============================================================ */
+
+:root {
+	/* ── Font Families ── */
+	--font-display:
+		-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+	--font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+	--font-mono:
+		'SF Mono', SFMono-Regular, ui-monospace, 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+
+	/* ── Display ── */
+	--typescale-display-large-size: 56px;
+	--typescale-display-large-line-height: 1.08349;
+	--typescale-display-large-weight: 700;
+	--typescale-display-large-tracking: -0.025em;
+
+	--typescale-display-medium-size: 44px;
+	--typescale-display-medium-line-height: 1.13636;
+	--typescale-display-medium-weight: 700;
+	--typescale-display-medium-tracking: -0.022em;
+
+	--typescale-display-small-size: 36px;
+	--typescale-display-small-line-height: 1.16667;
+	--typescale-display-small-weight: 600;
+	--typescale-display-small-tracking: -0.018em;
+
+	/* ── Headline ── */
+	--typescale-headline-large-size: 32px;
+	--typescale-headline-large-line-height: 1.25;
+	--typescale-headline-large-weight: 600;
+	--typescale-headline-large-tracking: -0.016em;
+
+	--typescale-headline-medium-size: 28px;
+	--typescale-headline-medium-line-height: 1.2857;
+	--typescale-headline-medium-weight: 600;
+	--typescale-headline-medium-tracking: -0.014em;
+
+	--typescale-headline-small-size: 24px;
+	--typescale-headline-small-line-height: 1.3333;
+	--typescale-headline-small-weight: 600;
+	--typescale-headline-small-tracking: -0.012em;
+
+	/* ── Title ── */
+	--typescale-title-large-size: 20px;
+	--typescale-title-large-line-height: 1.4;
+	--typescale-title-large-weight: 600;
+	--typescale-title-large-tracking: -0.01em;
+
+	--typescale-title-medium-size: 17px;
+	--typescale-title-medium-line-height: 1.47059;
+	--typescale-title-medium-weight: 600;
+	--typescale-title-medium-tracking: -0.008em;
+
+	--typescale-title-small-size: 15px;
+	--typescale-title-small-line-height: 1.46667;
+	--typescale-title-small-weight: 600;
+	--typescale-title-small-tracking: -0.005em;
+
+	/* ── Body ── */
+	--typescale-body-large-size: 17px;
+	--typescale-body-large-line-height: 1.47059;
+	--typescale-body-large-weight: 400;
+	--typescale-body-large-tracking: -0.022em;
+
+	--typescale-body-medium-size: 15px;
+	--typescale-body-medium-line-height: 1.46667;
+	--typescale-body-medium-weight: 400;
+	--typescale-body-medium-tracking: -0.016em;
+
+	--typescale-body-small-size: 13px;
+	--typescale-body-small-line-height: 1.38462;
+	--typescale-body-small-weight: 400;
+	--typescale-body-small-tracking: -0.006em;
+
+	/* ── Label ── */
+	--typescale-label-large-size: 14px;
+	--typescale-label-large-line-height: 1.42857;
+	--typescale-label-large-weight: 600;
+	--typescale-label-large-tracking: -0.006em;
+
+	--typescale-label-medium-size: 12px;
+	--typescale-label-medium-line-height: 1.3333;
+	--typescale-label-medium-weight: 600;
+	--typescale-label-medium-tracking: 0.02em;
+
+	--typescale-label-small-size: 11px;
+	--typescale-label-small-line-height: 1.2727;
+	--typescale-label-small-weight: 600;
+	--typescale-label-small-tracking: 0.04em;
+}
+
+/* ── Type Scale Utility Classes ── */
+.display-large {
+	font-family: var(--font-display);
+	font-size: var(--typescale-display-large-size);
+	line-height: var(--typescale-display-large-line-height);
+	font-weight: var(--typescale-display-large-weight);
+	letter-spacing: var(--typescale-display-large-tracking);
+}
+
+.display-medium {
+	font-family: var(--font-display);
+	font-size: var(--typescale-display-medium-size);
+	line-height: var(--typescale-display-medium-line-height);
+	font-weight: var(--typescale-display-medium-weight);
+	letter-spacing: var(--typescale-display-medium-tracking);
+}
+
+.display-small {
+	font-family: var(--font-display);
+	font-size: var(--typescale-display-small-size);
+	line-height: var(--typescale-display-small-line-height);
+	font-weight: var(--typescale-display-small-weight);
+	letter-spacing: var(--typescale-display-small-tracking);
+}
+
+.headline-large {
+	font-family: var(--font-display);
+	font-size: var(--typescale-headline-large-size);
+	line-height: var(--typescale-headline-large-line-height);
+	font-weight: var(--typescale-headline-large-weight);
+	letter-spacing: var(--typescale-headline-large-tracking);
+}
+
+.headline-medium {
+	font-family: var(--font-display);
+	font-size: var(--typescale-headline-medium-size);
+	line-height: var(--typescale-headline-medium-line-height);
+	font-weight: var(--typescale-headline-medium-weight);
+	letter-spacing: var(--typescale-headline-medium-tracking);
+}
+
+.headline-small {
+	font-family: var(--font-display);
+	font-size: var(--typescale-headline-small-size);
+	line-height: var(--typescale-headline-small-line-height);
+	font-weight: var(--typescale-headline-small-weight);
+	letter-spacing: var(--typescale-headline-small-tracking);
+}
+
+.title-large {
+	font-family: var(--font-display);
+	font-size: var(--typescale-title-large-size);
+	line-height: var(--typescale-title-large-line-height);
+	font-weight: var(--typescale-title-large-weight);
+	letter-spacing: var(--typescale-title-large-tracking);
+}
+
+.title-medium {
+	font-family: var(--font-display);
+	font-size: var(--typescale-title-medium-size);
+	line-height: var(--typescale-title-medium-line-height);
+	font-weight: var(--typescale-title-medium-weight);
+	letter-spacing: var(--typescale-title-medium-tracking);
+}
+
+.title-small {
+	font-family: var(--font-display);
+	font-size: var(--typescale-title-small-size);
+	line-height: var(--typescale-title-small-line-height);
+	font-weight: var(--typescale-title-small-weight);
+	letter-spacing: var(--typescale-title-small-tracking);
+}
+
+.body-large {
+	font-family: var(--font-body);
+	font-size: var(--typescale-body-large-size);
+	line-height: var(--typescale-body-large-line-height);
+	font-weight: var(--typescale-body-large-weight);
+	letter-spacing: var(--typescale-body-large-tracking);
+}
+
+.body-medium {
+	font-family: var(--font-body);
+	font-size: var(--typescale-body-medium-size);
+	line-height: var(--typescale-body-medium-line-height);
+	font-weight: var(--typescale-body-medium-weight);
+	letter-spacing: var(--typescale-body-medium-tracking);
+}
+
+.body-small {
+	font-family: var(--font-body);
+	font-size: var(--typescale-body-small-size);
+	line-height: var(--typescale-body-small-line-height);
+	font-weight: var(--typescale-body-small-weight);
+	letter-spacing: var(--typescale-body-small-tracking);
+}
+
+.label-large {
+	font-family: var(--font-body);
+	font-size: var(--typescale-label-large-size);
+	line-height: var(--typescale-label-large-line-height);
+	font-weight: var(--typescale-label-large-weight);
+	letter-spacing: var(--typescale-label-large-tracking);
+}
+
+.label-medium {
+	font-family: var(--font-body);
+	font-size: var(--typescale-label-medium-size);
+	line-height: var(--typescale-label-medium-line-height);
+	font-weight: var(--typescale-label-medium-weight);
+	letter-spacing: var(--typescale-label-medium-tracking);
+}
+
+.label-small {
+	font-family: var(--font-body);
+	font-size: var(--typescale-label-small-size);
+	line-height: var(--typescale-label-small-line-height);
+	font-weight: var(--typescale-label-small-weight);
+	letter-spacing: var(--typescale-label-small-tracking);
+}
+
+/* ── Article / Prose Typography ── */
+.prose {
+	font-family: var(--font-body);
+	font-size: 17px;
+	line-height: 1.75;
+	color: var(--md-sys-color-on-surface);
+	max-width: 68ch;
+}
+
+.prose h1 {
+	font-size: 2rem;
+	line-height: 1.25;
+	font-weight: 600;
+	margin-block: 2rem 1rem;
+	color: var(--md-sys-color-on-surface);
+}
+
+.prose h2 {
+	font-size: 1.5rem;
+	line-height: 1.3;
+	font-weight: 600;
+	margin-block: 2.5rem 0.75rem;
+	color: var(--md-sys-color-on-surface);
+	padding-bottom: 0.5rem;
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.prose h3 {
+	font-size: 1.25rem;
+	line-height: 1.4;
+	font-weight: 500;
+	margin-block: 2rem 0.5rem;
+	color: var(--md-sys-color-on-surface);
+}
+
+.prose h4 {
+	font-size: 1.1rem;
+	font-weight: 500;
+	margin-block: 1.5rem 0.5rem;
+}
+
+.prose p {
+	margin-block: 0 1.25rem;
+}
+
+.prose a {
+	color: var(--md-sys-color-primary);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+	transition: color var(--motion-duration-short4) var(--motion-easing-standard);
+}
+
+.prose a:hover {
+	color: var(--md-sys-color-primary-container);
+	text-decoration-thickness: 2px;
+}
+
+.prose ul,
+.prose ol {
+	padding-inline-start: 1.75rem;
+	margin-block: 0 1.25rem;
+}
+
+.prose li {
+	margin-block: 0.25rem;
+}
+
+.prose blockquote {
+	border-inline-start: 4px solid var(--md-sys-color-primary);
+	margin-inline: 0;
+	padding: 0.75rem 1.25rem;
+	background: var(--md-sys-color-surface-container-low);
+	border-radius: 0 var(--md-sys-shape-corner-small) var(--md-sys-shape-corner-small) 0;
+	color: var(--md-sys-color-on-surface-variant);
+	font-style: italic;
+}
+
+.prose code:not(pre code) {
+	font-family: var(--font-mono);
+	font-size: 0.875em;
+	background: var(--md-sys-color-surface-container-high);
+	color: var(--md-sys-color-tertiary);
+	padding: 0.125rem 0.375rem;
+	border-radius: 4px;
+}
+
+.prose pre {
+	margin-block: 1.5rem;
+	border-radius: var(--md-sys-shape-corner-medium);
+	overflow: hidden;
+}
+
+.prose img {
+	max-width: 100%;
+	border-radius: var(--md-sys-shape-corner-large);
+	margin-block: 1.5rem;
+}
+
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-block: 1.5rem;
+}
+
+.prose th,
+.prose td {
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	text-align: left;
+}
+
+.prose th {
+	background: var(--md-sys-color-surface-container);
+	font-weight: 600;
+}
+
+.prose hr {
+	border: none;
+	border-top: 1px solid var(--md-sys-color-outline-variant);
+	margin-block: 2.5rem;
+}

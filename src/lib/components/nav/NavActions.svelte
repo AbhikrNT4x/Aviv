@@ -1,0 +1,446 @@
+<script lang="ts">
+	import { searchStore } from '$lib/stores/search.svelte';
+	import ThemeToggle from '../ThemeToggle.svelte';
+	import SFIcon from '../SFIcon.svelte';
+	import { page } from '$app/stores';
+
+	interface Props {
+		onMenuClick: () => void;
+	}
+
+	let { onMenuClick }: Props = $props();
+
+	// Read auth state from page data (set by +layout.server.ts)
+	const user = $derived($page.data.user);
+	const isLoggedIn = $derived(!!user);
+
+	// Profile dropdown
+	let profileOpen = $state(false);
+
+	function toggleProfile() {
+		profileOpen = !profileOpen;
+	}
+
+	function closeProfile() {
+		profileOpen = false;
+	}
+
+	// Get user initials or first letter for avatar
+	const userInitial = $derived(
+		user?.email ? user.email[0].toUpperCase() : 'A'
+	);
+</script>
+
+<svelte:window onclick={(e) => {
+	if (!(e.target as Element).closest('.profile-wrap')) profileOpen = false;
+}} />
+
+<div class="nav-island nav-island--actions">
+	<!-- Search trigger -->
+	<button
+		class="search-trigger"
+		onclick={() => searchStore.open()}
+		aria-label="Search (⌘K)"
+		title="Search (⌘K)"
+	>
+		<SFIcon name="search" size={15} />
+		<span class="search-placeholder">Search</span>
+		<span class="cmd-shortcut">⌘ K</span>
+	</button>
+
+	<div class="action-divider"></div>
+
+	<ThemeToggle />
+
+	{#if isLoggedIn}
+		<!-- Write blog button -->
+		<a
+			href="/write"
+			class="write-btn"
+			title="Write a blog post"
+			aria-label="Write a blog post"
+		>
+			<span class="material-symbols-rounded" aria-hidden="true">edit_note</span>
+			<span class="write-label">Write</span>
+		</a>
+
+		<!-- Profile avatar with dropdown -->
+		<div class="profile-wrap">
+			<button
+				id="profile-btn"
+				class="avatar-btn"
+				onclick={toggleProfile}
+				aria-label="Profile menu"
+				aria-expanded={profileOpen}
+				aria-haspopup="true"
+			>
+				<span class="avatar-initial">{userInitial}</span>
+			</button>
+
+			{#if profileOpen}
+				<div class="profile-dropdown" role="menu">
+					<div class="profile-info">
+						<div class="avatar-lg">
+							<span>{userInitial}</span>
+						</div>
+						<div class="profile-email">{user?.email}</div>
+						<div class="profile-stats-pill">
+							<span class="stat-count-text">
+								<span class="material-symbols-rounded">article</span>
+								{$page.data.postStats?.total ?? 0} {($page.data.postStats?.total ?? 0) === 1 ? 'blog' : 'blogs'} written
+							</span>
+							{#if ($page.data.postStats?.drafts ?? 0) > 0}
+								<span class="stat-draft-tag">
+									{$page.data.postStats?.drafts} draft{($page.data.postStats?.drafts ?? 0) === 1 ? '' : 's'}
+								</span>
+							{/if}
+						</div>
+					</div>
+					<hr class="dropdown-divider" />
+					<a href="/write" class="dropdown-item" role="menuitem" onclick={closeProfile}>
+						<span class="material-symbols-rounded" aria-hidden="true">edit_note</span>
+						Write New Post
+					</a>
+					<a href="/articles" class="dropdown-item" role="menuitem" onclick={closeProfile}>
+						<span class="material-symbols-rounded" aria-hidden="true">library_books</span>
+						View All Blogs ({$page.data.postStats?.published ?? 0})
+					</a>
+					<hr class="dropdown-divider" />
+					<form method="POST" action="/write/logout">
+						<button type="submit" class="dropdown-item danger" role="menuitem">
+							<span class="material-symbols-rounded" aria-hidden="true">logout</span>
+							Sign Out
+						</button>
+					</form>
+				</div>
+			{/if}
+		</div>
+	{:else}
+		<!-- Sign in button -->
+		<a
+			href="/write/login"
+			class="signin-btn"
+			title="Sign in to write"
+			aria-label="Sign in"
+		>
+			<span class="material-symbols-rounded" aria-hidden="true">login</span>
+			<span class="signin-label">Sign in</span>
+		</a>
+	{/if}
+
+	<!-- Mobile menu button -->
+	<button class="icon-btn menu-btn" onclick={onMenuClick} aria-label="Open navigation menu">
+		<SFIcon name="menu" size={22} />
+	</button>
+</div>
+
+<style>
+	.nav-island {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		height: 44px;
+		padding: 4px 8px;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--liquid-glass-bg);
+		backdrop-filter: var(--liquid-blur);
+		-webkit-backdrop-filter: var(--liquid-blur);
+		border: 1px solid var(--liquid-glass-border);
+		box-shadow: var(--liquid-glass-shadow);
+		transition:
+			transform 0.25s var(--motion-easing-standard),
+			box-shadow 0.25s var(--motion-easing-standard),
+			border-color 0.25s var(--motion-easing-standard);
+		pointer-events: auto;
+	}
+
+	.nav-island:hover {
+		border-color: rgba(255, 255, 255, 0.3);
+	}
+
+	.action-divider {
+		width: 1px;
+		height: 18px;
+		background: var(--liquid-glass-border);
+		margin-inline: 2px;
+	}
+
+	/* Search trigger */
+	.search-trigger {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 34px;
+		width: 175px;
+		padding-inline: 10px;
+		border-radius: var(--md-sys-shape-corner-full);
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		cursor: pointer;
+		transition:
+			width 0.25s var(--motion-easing-standard),
+			background 0.2s ease,
+			color 0.2s ease;
+	}
+	.search-trigger:hover {
+		background: rgba(140, 140, 145, 0.12);
+		color: var(--md-sys-color-on-surface);
+	}
+	.search-trigger:hover .cmd-shortcut { opacity: 0.9; color: var(--md-sys-color-on-surface); }
+	.search-placeholder {
+		font-size: 13px;
+		font-weight: 400;
+		color: var(--md-sys-color-on-surface-variant);
+		flex: 1;
+		text-align: left;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		letter-spacing: -0.01em;
+	}
+	.cmd-shortcut {
+		font-size: 12px;
+		font-weight: 400;
+		font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+		color: var(--md-sys-color-on-surface-variant);
+		opacity: 0.65;
+		letter-spacing: 0.05em;
+		transition: opacity 0.2s ease, color 0.2s ease;
+	}
+
+	/* Icon btn base */
+	.icon-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		border: 1px solid transparent;
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		cursor: pointer;
+		transition:
+			background var(--motion-duration-short4) var(--motion-easing-standard),
+			color var(--motion-duration-short4) var(--motion-easing-standard),
+			transform 0.15s ease;
+		text-decoration: none;
+	}
+	.icon-btn:hover {
+		background: rgba(140, 140, 145, 0.14);
+		color: var(--md-sys-color-on-surface);
+		transform: scale(1.05);
+	}
+
+	/* Write button */
+	.write-btn {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		padding: 5px 12px 5px 8px;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+		color: #fff;
+		text-decoration: none;
+		font-size: 13px;
+		font-weight: 600;
+		font-family: inherit;
+		transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+		box-shadow: 0 2px 8px rgba(108, 92, 231, 0.35);
+		white-space: nowrap;
+	}
+	.write-btn:hover {
+		opacity: 0.9;
+		transform: translateY(-1px);
+		box-shadow: 0 4px 16px rgba(108, 92, 231, 0.45);
+	}
+	.write-btn .material-symbols-rounded { font-size: 16px; }
+
+	/* Profile avatar */
+	.profile-wrap { position: relative; }
+
+	.avatar-btn {
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		border: 2px solid rgba(108, 92, 231, 0.5);
+		background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition: border-color 0.2s ease, transform 0.15s ease;
+		padding: 0;
+	}
+	.avatar-btn:hover { border-color: #6c5ce7; transform: scale(1.06); }
+	.avatar-initial {
+		color: #fff;
+		font-size: 14px;
+		font-weight: 700;
+		line-height: 1;
+		font-family: inherit;
+	}
+
+	/* Dropdown */
+	.profile-dropdown {
+		position: absolute;
+		top: calc(100% + 10px);
+		right: 0;
+		min-width: 220px;
+		background: var(--md-sys-color-surface);
+		border: 1px solid var(--md-sys-color-outline-variant);
+		border-radius: var(--md-sys-shape-corner-large);
+		box-shadow: var(--md-sys-elevation-4);
+		z-index: 200;
+		overflow: hidden;
+		animation: drop-in 0.18s var(--motion-easing-emphasized-decelerate) both;
+	}
+	@keyframes drop-in {
+		from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+		to   { opacity: 1; transform: translateY(0) scale(1); }
+	}
+
+	.profile-info {
+		padding: 16px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		background: var(--md-sys-color-surface-container-low);
+	}
+	.avatar-lg {
+		width: 48px;
+		height: 48px;
+		border-radius: 50%;
+		background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 20px;
+		font-weight: 700;
+		color: #fff;
+	}
+	.profile-email {
+		font-size: 0.78rem;
+		color: var(--md-sys-color-on-surface-variant);
+		word-break: break-all;
+		text-align: center;
+	}
+	.profile-stats-pill {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		background: rgba(108, 92, 231, 0.12);
+		border: 1px solid rgba(108, 92, 231, 0.28);
+		border-radius: 9999px;
+		padding: 3px 10px;
+		margin-top: 2px;
+	}
+	.stat-count-text {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: #a29bfe;
+	}
+	.stat-count-text .material-symbols-rounded {
+		font-size: 14px;
+	}
+	.stat-draft-tag {
+		font-size: 0.68rem;
+		font-weight: 600;
+		background: rgba(255, 179, 0, 0.18);
+		color: #ffd54f;
+		padding: 1px 6px;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 179, 0, 0.3);
+	}
+
+	.dropdown-divider {
+		border: none;
+		border-top: 1px solid var(--md-sys-color-outline-variant);
+		margin: 0;
+	}
+
+	.dropdown-item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		width: 100%;
+		padding: 10px 16px;
+		border: none;
+		background: none;
+		cursor: pointer;
+		font-size: 0.88rem;
+		font-family: inherit;
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+		text-align: left;
+		transition: background 0.15s ease;
+	}
+	.dropdown-item:hover { background: var(--md-sys-color-surface-container); }
+	.dropdown-item .material-symbols-rounded { font-size: 18px; color: var(--md-sys-color-on-surface-variant); }
+	.dropdown-item.danger { color: var(--md-sys-color-error); }
+	.dropdown-item.danger .material-symbols-rounded { color: var(--md-sys-color-error); }
+	.dropdown-item.danger:hover { background: var(--md-sys-color-error-container); }
+
+	/* Sign in button */
+	.signin-btn {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 5px 12px;
+		border-radius: var(--md-sys-shape-corner-full);
+		border: 1px solid var(--liquid-glass-border);
+		background: rgba(140, 140, 145, 0.08);
+		color: var(--md-sys-color-on-surface);
+		text-decoration: none;
+		font-size: 13px;
+		font-weight: 500;
+		font-family: inherit;
+		transition:
+			background 0.2s ease,
+			color 0.2s ease,
+			border-color 0.2s ease,
+			transform 0.15s ease;
+		white-space: nowrap;
+	}
+	.signin-btn:hover {
+		background: rgba(140, 140, 145, 0.16);
+		border-color: rgba(255, 255, 255, 0.3);
+		transform: translateY(-1px);
+	}
+	.signin-btn .material-symbols-rounded {
+		font-size: 16px;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	/* Mobile */
+	@media (max-width: 768px) {
+		.nav-island {
+			height: 40px;
+			padding: 3px 6px;
+			gap: 4px;
+		}
+		.search-trigger {
+			width: 34px;
+			height: 34px;
+			padding-inline: 0;
+			justify-content: center;
+			background: transparent;
+			border: none;
+		}
+		.search-placeholder, .cmd-shortcut, .action-divider, .write-label, .signin-label {
+			display: none !important;
+		}
+		.write-btn, .signin-btn { padding: 5px 8px; }
+		.icon-btn { width: 32px; height: 32px; }
+	}
+
+	@media (min-width: 769px) {
+		.menu-btn { display: none; }
+	}
+</style>

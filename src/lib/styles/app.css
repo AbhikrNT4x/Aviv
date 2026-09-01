@@ -1,0 +1,498 @@
+/* ============================================================
+ * Iris Notebook – Global Application Styles
+ * ============================================================ */
+
+/* Import design system layers */
+@import './tokens.css';
+@import './typography.css';
+@import './animations.css';
+
+/* ── CSS Reset ── */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	font-size: 16px;
+	scroll-behavior: smooth;
+	text-size-adjust: 100%;
+	-webkit-text-size-adjust: 100%;
+	width: 100%;
+	max-width: 100%;
+	overflow-x: clip;
+}
+
+h1[id],
+h2[id],
+h3[id],
+h4[id],
+h5[id],
+h6[id],
+[id] {
+	scroll-margin-top: 84px;
+}
+
+body {
+	font-family: var(--font-body);
+	font-size: var(--typescale-body-large-size);
+	line-height: var(--typescale-body-large-line-height);
+	color: var(--md-sys-color-on-background);
+	background-color: var(--md-sys-color-background);
+	min-height: 100dvh;
+	width: 100%;
+	max-width: 100%;
+	overflow-x: clip;
+	position: relative;
+	transition:
+		background-color var(--motion-duration-medium2) var(--motion-easing-standard),
+		color var(--motion-duration-medium2) var(--motion-easing-standard);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* ── Typography base ── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-display);
+	color: var(--md-sys-color-on-surface);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+
+p {
+	max-width: 100%;
+}
+
+a {
+	color: var(--apple-blue);
+	text-decoration: none;
+	transition: color var(--motion-duration-short4) var(--motion-easing-standard);
+}
+
+a:hover {
+	color: var(--apple-blue-hover);
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+/* ── Apple Focus Ring ── */
+:focus-visible {
+	outline: 3px solid var(--apple-blue);
+	outline-offset: 2px;
+	border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+	width: var(--scrollbar-width);
+	height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: rgba(140, 140, 145, 0.4);
+	border-radius: var(--md-sys-shape-corner-full);
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: rgba(140, 140, 145, 0.7);
+	background-clip: content-box;
+}
+
+/* ── Selection ── */
+::selection {
+	background: rgba(0, 113, 227, 0.25);
+	color: var(--md-sys-color-on-background);
+}
+
+/* ── Layout containers ── */
+.container {
+	max-width: var(--max-width);
+	margin-inline: auto;
+	padding-inline: var(--space-6);
+}
+
+@media (max-width: 600px) {
+	.container {
+		padding-inline: max(var(--space-4), env(safe-area-inset-left, 0px));
+	}
+}
+
+@media (max-width: 480px) {
+	html,
+	body {
+		overflow-x: hidden;
+	}
+	.container {
+		padding-inline: max(14px, env(safe-area-inset-left, 0px));
+	}
+	.section {
+		padding-block: var(--space-8);
+	}
+}
+
+.section {
+	padding-block: var(--space-16);
+}
+
+@media (max-width: 768px) {
+	.section {
+		padding-block: var(--space-10);
+	}
+}
+
+/* ── Grid utilities ── */
+.grid-auto {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+	gap: var(--space-6);
+}
+
+@media (max-width: 480px) {
+	.grid-auto {
+		grid-template-columns: 1fr;
+		gap: var(--space-4);
+	}
+}
+
+/* ── macOS Liquid Glass Container Base ── */
+.card,
+.liquid-glass {
+	background: var(--liquid-glass-bg);
+	backdrop-filter: var(--liquid-blur);
+	-webkit-backdrop-filter: var(--liquid-blur);
+	border-radius: var(--shape-card);
+	box-shadow: var(--liquid-glass-shadow);
+	border: 1px solid var(--liquid-glass-border);
+	overflow: hidden;
+	transition:
+		transform var(--motion-duration-medium1) var(--motion-easing-standard),
+		box-shadow var(--motion-duration-medium1) var(--motion-easing-standard),
+		border-color var(--motion-duration-medium1) var(--motion-easing-standard),
+		background var(--motion-duration-medium1) var(--motion-easing-standard);
+}
+
+.card:hover,
+.liquid-glass:hover {
+	transform: translateY(-3px) scale(1.008);
+	box-shadow: var(--card-shadow-hover);
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+:global([data-theme='dark']) .card:hover,
+:global([data-theme='dark']) .liquid-glass:hover {
+	border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* ── Divider ── */
+.divider {
+	height: 1px;
+	background: var(--md-sys-color-outline-variant);
+	border: none;
+}
+
+/* ── Icon sizing utilities ── */
+.material-symbols-rounded {
+	font-variation-settings:
+		'FILL' 0,
+		'wght' 400,
+		'GRAD' 0,
+		'opsz' 24;
+	font-size: 24px;
+	line-height: 1;
+	user-select: none;
+}
+
+.icon-sm {
+	font-size: 18px !important;
+}
+.icon-md {
+	font-size: 24px !important;
+}
+.icon-lg {
+	font-size: 32px !important;
+}
+.icon-xl {
+	font-size: 48px !important;
+}
+.icon-filled {
+	font-variation-settings:
+		'FILL' 1,
+		'wght' 400,
+		'GRAD' 0,
+		'opsz' 24;
+}
+
+/* ── Visually hidden (accessible) ── */
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* ── Truncate text ── */
+.truncate {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.line-clamp-2 {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.line-clamp-3 {
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* ── Flex utilities ── */
+.flex {
+	display: flex;
+}
+.flex-col {
+	flex-direction: column;
+}
+.items-center {
+	align-items: center;
+}
+.justify-between {
+	justify-content: space-between;
+}
+.justify-center {
+	justify-content: center;
+}
+.gap-2 {
+	gap: var(--space-2);
+}
+.gap-3 {
+	gap: var(--space-3);
+}
+.gap-4 {
+	gap: var(--space-4);
+}
+.gap-6 {
+	gap: var(--space-6);
+}
+
+/* ── Material Web global overrides ── */
+:root {
+	--md-sys-color-primary-rgb: 103, 80, 164;
+}
+
+/* ── Reading progress bar ── */
+.reading-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 9999;
+	height: 3px;
+	background: linear-gradient(90deg, var(--md-sys-color-primary), var(--md-sys-color-tertiary));
+	transform-origin: left;
+	transition: transform 0.1s linear;
+	border-radius: 0 2px 2px 0;
+}
+
+/* ── Skip to content (a11y) ── */
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 0;
+	opacity: 0;
+	pointer-events: none;
+	background: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+	padding: var(--space-2) var(--space-4);
+	z-index: 10000;
+	border-radius: var(--md-sys-shape-corner-small);
+	font-weight: 500;
+	transition:
+		top var(--motion-duration-short3),
+		opacity var(--motion-duration-short3);
+}
+
+.skip-link:focus {
+	top: var(--space-2);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* ── Code Blocks (Shiki + Mdsvex) ── */
+.code-block-wrapper {
+	border-radius: var(--md-sys-shape-corner-large);
+	overflow: hidden;
+	border: 1px solid var(--md-sys-color-outline-variant);
+	margin-block: var(--space-8);
+}
+
+.code-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: var(--space-3) var(--space-4);
+	background: var(--md-sys-color-surface-container-high);
+	border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.code-header .lang-badge {
+	padding: 2px 8px;
+	border-radius: var(--md-sys-shape-corner-full);
+	background: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.code-header .copy-btn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 4px 10px;
+	border-radius: var(--md-sys-shape-corner-full);
+	border: 1px solid var(--md-sys-color-outline-variant);
+	background: transparent;
+	color: var(--md-sys-color-on-surface-variant);
+	font-family: var(--font-body);
+	font-size: 12px;
+	font-weight: 500;
+	cursor: pointer;
+	transition:
+		background var(--motion-duration-short4) var(--motion-easing-standard),
+		color var(--motion-duration-short4) var(--motion-easing-standard),
+		border-color var(--motion-duration-short4) var(--motion-easing-standard);
+}
+
+.code-header .copy-btn:hover {
+	background: var(--md-sys-color-primary-container);
+	color: var(--md-sys-color-on-primary-container);
+	border-color: var(--md-sys-color-primary);
+}
+
+.code-content {
+	overflow-x: auto;
+	background: var(--md-sys-color-surface-container);
+}
+
+.code-content pre {
+	padding: var(--space-5);
+	margin: 0;
+	font-family: var(--font-mono);
+	font-size: 14px;
+	line-height: 1.65;
+	tab-size: 4;
+	border-radius: 0;
+	background-color: transparent !important;
+}
+
+.code-content code {
+	font-family: var(--font-mono);
+}
+
+/* Force Shiki to use its generated dark mode variables when app is in dark mode */
+html[data-theme='dark'] .shiki {
+	background-color: transparent !important;
+}
+
+html[data-theme='dark'] .shiki span {
+	color: var(--shiki-dark) !important;
+	font-style: var(--shiki-dark-font-style) !important;
+	font-weight: var(--shiki-dark-font-weight) !important;
+	text-decoration: var(--shiki-dark-text-decoration) !important;
+	background-color: transparent !important;
+}
+
+/* ── Copy tooltip ── */
+.copy-tooltip {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--md-sys-color-inverse-surface);
+	color: var(--md-sys-color-inverse-on-surface);
+	font-size: 11px;
+	font-weight: 600;
+	padding: 4px 10px;
+	border-radius: var(--md-sys-shape-corner-full);
+	white-space: nowrap;
+	pointer-events: none;
+	animation: tooltip-pop 0.18s var(--motion-easing-emphasized-decelerate) both;
+	z-index: 10;
+}
+
+.copy-tooltip::after {
+	content: '';
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 4px solid transparent;
+	border-top-color: var(--md-sys-color-inverse-surface);
+}
+
+@keyframes tooltip-pop {
+	from {
+		opacity: 0;
+		transform: translateX(-50%) translateY(4px) scale(0.9);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(-50%) translateY(0) scale(1);
+	}
+}
+
+/* ── Google Translate Clean UI Overrides ── */
+.goog-te-banner-frame,
+.goog-te-banner,
+.skiptranslate:not(.lang-toggle-container) {
+	display: none !important;
+}
+
+body {
+	top: 0px !important;
+	position: static !important;
+}
+
+#google_translate_element {
+	display: none !important;
+}
+
+.goog-tooltip,
+.goog-tooltip:hover {
+	display: none !important;
+}
+
+.goog-text-highlight {
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
