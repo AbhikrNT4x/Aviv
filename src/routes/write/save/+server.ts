@@ -58,21 +58,34 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	// Serialize markdown directly with proper frontmatter escaping
 	const fileContent = blocksToMarkdown(frontmatter, blocks);
 
-	await fs.mkdir(POSTS_DIR, { recursive: true });
+	try {
+		await fs.mkdir(POSTS_DIR, { recursive: true });
 
-	// If post title was changed in edit mode, remove the old file so we don't leave orphaned duplicates
-	if (editSlug && editSlug !== slug) {
-		const oldPath = path.join(POSTS_DIR, `${slugify(editSlug)}.md`);
-		try {
-			assertSafePath(POSTS_DIR, oldPath);
-			await fs.unlink(oldPath);
-		} catch {
-			// Non-fatal if old file did not exist
+		// If post title was changed in edit mode, remove the old file so we don't leave orphaned duplicates
+		if (editSlug && editSlug !== slug) {
+			const oldPath = path.join(POSTS_DIR, `${slugify(editSlug)}.md`);
+			try {
+				assertSafePath(POSTS_DIR, oldPath);
+				await fs.unlink(oldPath);
+			} catch {
+				// Non-fatal if old file did not exist
+			}
 		}
+
+		// Write the updated file
+		await fs.writeFile(targetPath, fileContent, 'utf-8');
+
+		return json({ success: true, slug, published: frontmatter.published !== false });
+	} catch (err: any) {
+		if (err?.code === 'EROFS') {
+			return json({
+				success: true,
+				slug,
+				isVercelReadOnly: true,
+				markdownContent: fileContent,
+				published: frontmatter.published !== false
+			});
+		}
+		return json({ error: err?.message || 'Failed to save post file.' }, { status: 500 });
 	}
-
-	// Write the updated file
-	await fs.writeFile(targetPath, fileContent, 'utf-8');
-
-	return json({ success: true, slug });
 };

@@ -139,7 +139,23 @@
 				const savedSlug = resData.slug;
 				hiddenOverwrite = true;
 
-				if (frontmatter.published) {
+				if (resData.isVercelReadOnly && resData.markdownContent) {
+					// Auto download .md file for easy git commit
+					const blob = new Blob([resData.markdownContent], { type: 'text/markdown' });
+					const blobUrl = URL.createObjectURL(blob);
+					const a = document.createElement('a');
+					a.href = blobUrl;
+					a.download = `${savedSlug}.md`;
+					document.body.appendChild(a);
+					a.click();
+					document.body.removeChild(a);
+					URL.revokeObjectURL(blobUrl);
+
+					toast = {
+						type: 'success',
+						message: `Vercel is serverless/read-only. Downloaded "${savedSlug}.md" to commit to GitHub!`
+					};
+				} else if (frontmatter.published) {
 					toast = { type: 'success', message: `Post "${savedSlug}" published live! 🎉` };
 				} else {
 					toast = { type: 'success', message: `Draft "${savedSlug}" saved! Visible only to you.` };

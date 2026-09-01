@@ -79,12 +79,43 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
 		error(400, 'Invalid upload path.');
 	}
 
-	// ── 11. Ensure upload directory exists ──
-	await fs.mkdir(UPLOAD_DIR, { recursive: true });
+	// ── 11. Try uploading to Supabase Storage first (cloud CDN for Vercel) ──
+	try {
+		const { data: uploadData, error: uploadErr } = await locals.supabase.storage
+			.from('blog-images')
+			.upload(filename, uint8, {
+				contentType: detectedMime,
+				upsert: true
+			});
 
-	// ── 12. Write file ──
-	await fs.writeFile(filePath, uint8);
+		if (!uploadErr && uploadData) {
+			const { data: publicUrlData } = locals.supabase.storage
+				.from('blog-images')
+				.getPublicUrl(filename);
 
-	// Return the public URL
-	return json({ url: `/uploads/${filename}` }, { status: 201 });
+			if (publicUrlData?.publicUrl) {
+				return json({ url: publicUrlData.publicUrl }, { status: 201 });
+			}
+		}
+	} catch {
+		// Fallback to local disk if Supabase bucket is not created
+	}
+
+	// ── 12. Local disk fallback ──
+	try {
+		await fs.mkdir(UPLOAD_DIR, { recursive: true });
+		await fs.writeFile(filePath, uint8);
+		return json({ url: `/uploads/${filename}` }, { status: 201 });
+	} catch (err: any) {
+		if (err?.code === 'EROFS') {
+			return json(
+				{
+					error:
+						'Vercel filesystem is read-only. Please create a public "blog-images" bucket in your Supabase dashboard or paste an image URL.'
+				},
+				{ status: 500 }
+			);
+		}
+		throw err;
+	}
 };
