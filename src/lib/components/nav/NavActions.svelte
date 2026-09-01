@@ -56,6 +56,7 @@
 		<!-- Write blog button -->
 		<a
 			href="/write"
+			data-sveltekit-reload
 			class="write-btn"
 			title="Write a blog post"
 			aria-label="Write a blog post"
@@ -119,6 +120,7 @@
 		<!-- Sign in button -->
 		<a
 			href="/write/login"
+			data-sveltekit-reload
 			class="signin-btn"
 			title="Sign in to write"
 			aria-label="Sign in"

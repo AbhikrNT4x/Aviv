@@ -103,7 +103,7 @@
 						</span>
 					</div>
 				</div>
-				<a href="/write" class="drawer-link" onclick={onClose}>
+				<a href="/write" data-sveltekit-reload class="drawer-link" onclick={onClose}>
 					<span class="material-symbols-rounded" aria-hidden="true">edit_note</span>
 					<span>Write Blog</span>
 				</a>
@@ -115,7 +115,7 @@
 				</form>
 			</div>
 		{:else}
-			<a href="/write/login" class="drawer-link" onclick={onClose}>
+			<a href="/write/login" data-sveltekit-reload class="drawer-link" onclick={onClose}>
 				<span class="material-symbols-rounded" aria-hidden="true">login</span>
 				<span>Sign In</span>
 			</a>

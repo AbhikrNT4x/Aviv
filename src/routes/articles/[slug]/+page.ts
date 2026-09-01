@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { getPublishedPosts } from '$lib/data/posts';
 
-export const prerender = true;
+export const prerender = 'auto';
 
 // Tell SvelteKit which slugs to pre-render
 export function entries() {
