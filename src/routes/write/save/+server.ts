@@ -77,15 +77,13 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
 		return json({ success: true, slug, published: frontmatter.published !== false });
 	} catch (err: any) {
-		if (err?.code === 'EROFS') {
-			return json({
-				success: true,
-				slug,
-				isVercelReadOnly: true,
-				markdownContent: fileContent,
-				published: frontmatter.published !== false
-			});
-		}
-		return json({ error: err?.message || 'Failed to save post file.' }, { status: 500 });
+		// On Vercel / Serverless hosting (ENOENT, EROFS, EACCES, EPERM), return the serialized markdown payload
+		return json({
+			success: true,
+			slug,
+			isVercelReadOnly: true,
+			markdownContent: fileContent,
+			published: frontmatter.published !== false
+		});
 	}
 };

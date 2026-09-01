@@ -32,9 +32,21 @@
 	let titleTextareaEl: HTMLTextAreaElement;
 
 	$effect(() => {
-		if (data.stories) {
-			stories = data.stories;
+		const serverStories = data.stories ?? [];
+		if (typeof window !== 'undefined') {
+			try {
+				const localDrafts = JSON.parse(localStorage.getItem('iris_local_drafts') || '[]');
+				const combined = [
+					...localDrafts.filter((ld: any) => !serverStories.some((ds: any) => ds.slug === ld.slug)),
+					...serverStories
+				];
+				stories = combined;
+				return;
+			} catch {
+				// Non-fatal
+			}
 		}
+		stories = serverStories;
 	});
 
 	const draftCount = $derived(stories.filter((s) => !s.published).length);
@@ -172,6 +184,14 @@
 					},
 					...stories.filter((s: any) => s.slug !== savedSlug && s.slug !== editSlug)
 				];
+
+				if (typeof window !== 'undefined') {
+					try {
+						localStorage.setItem('iris_local_drafts', JSON.stringify(stories));
+					} catch {
+						// Non-fatal
+					}
+				}
 
 				if (editSlug !== savedSlug) {
 					goto(`/write?edit=${savedSlug}`, { replaceState: true });
