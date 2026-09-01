@@ -43,10 +43,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 			event.locals.user = null;
 			event.locals.session = null;
 		}
-		return resolve(event, {
+		const response = await resolve(event, {
 			filterSerializedResponseHeaders: (name) =>
 				name === 'content-range' || name === 'x-supabase-api-version'
 		});
+		if (hasAuthCookie) {
+			response.headers.set('cache-control', 'private, no-cache, no-store, must-revalidate');
+		}
+		return response;
 	}
 
 	// ── Write routes: bind the Supabase SSR client ──

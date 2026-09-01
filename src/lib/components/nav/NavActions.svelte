@@ -3,6 +3,8 @@
 	import ThemeToggle from '../ThemeToggle.svelte';
 	import SFIcon from '../SFIcon.svelte';
 	import { page } from '$app/stores';
+	import { onMount } from 'svelte';
+	import { createSupabaseBrowserClient } from '$lib/supabase';
 
 	interface Props {
 		onMenuClick: () => void;
@@ -10,8 +12,11 @@
 
 	let { onMenuClick }: Props = $props();
 
-	// Read auth state from page data (set by +layout.server.ts)
-	const user = $derived($page.data.user);
+	// Client-side session fallback (for edge-cached responses)
+	let clientUser = $state<any>(null);
+
+	// Read auth state from client session OR page data
+	const user = $derived(clientUser ?? $page.data.user);
 	const isLoggedIn = $derived(!!user);
 
 	// Profile dropdown
@@ -29,6 +34,23 @@
 	const userInitial = $derived(
 		user?.email ? user.email[0].toUpperCase() : 'A'
 	);
+
+	onMount(() => {
+		try {
+			const supabase = createSupabaseBrowserClient();
+			supabase.auth.getSession().then(({ data: { session } }) => {
+				if (session?.user) {
+					clientUser = session.user;
+				}
+			});
+			const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+				clientUser = session?.user ?? null;
+			});
+			return () => subscription.unsubscribe();
+		} catch {
+			// Non-fatal
+		}
+	});
 </script>
 
 <svelte:window onclick={(e) => {

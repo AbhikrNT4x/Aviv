@@ -4,9 +4,30 @@
 	import NavGlassSlider from './nav/NavGlassSlider.svelte';
 	import { page } from '$app/stores';
 
-	const user = $derived($page.data.user);
+	import { onMount } from 'svelte';
+	import { createSupabaseBrowserClient } from '$lib/supabase';
+
+	let clientUser = $state<any>(null);
+	const user = $derived(clientUser ?? $page.data.user);
 	const isLoggedIn = $derived(!!user);
 	const userInitial = $derived(user?.email ? user.email[0].toUpperCase() : 'A');
+
+	onMount(() => {
+		try {
+			const supabase = createSupabaseBrowserClient();
+			supabase.auth.getSession().then(({ data: { session } }) => {
+				if (session?.user) {
+					clientUser = session.user;
+				}
+			});
+			const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+				clientUser = session?.user ?? null;
+			});
+			return () => subscription.unsubscribe();
+		} catch {
+			// Non-fatal
+		}
+	});
 
 	interface Props {
 		isOpen: boolean;
