@@ -81,41 +81,36 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
 
 	// ── 11. Try uploading to Supabase Storage first (cloud CDN for Vercel) ──
 	try {
-		const { data: uploadData, error: uploadErr } = await locals.supabase.storage
-			.from('blog-images')
-			.upload(filename, uint8, {
-				contentType: detectedMime,
-				upsert: true
-			});
-
-		if (!uploadErr && uploadData) {
-			const { data: publicUrlData } = locals.supabase.storage
+		if (locals.supabase) {
+			const { data: uploadData, error: uploadErr } = await locals.supabase.storage
 				.from('blog-images')
-				.getPublicUrl(filename);
+				.upload(filename, uint8, {
+					contentType: detectedMime,
+					upsert: true
+				});
 
-			if (publicUrlData?.publicUrl) {
-				return json({ url: publicUrlData.publicUrl }, { status: 201 });
+			if (!uploadErr && uploadData) {
+				const { data: publicUrlData } = locals.supabase.storage
+					.from('blog-images')
+					.getPublicUrl(filename);
+
+				if (publicUrlData?.publicUrl) {
+					return json({ url: publicUrlData.publicUrl }, { status: 201 });
+				}
 			}
 		}
 	} catch {
-		// Fallback to local disk if Supabase bucket is not created
+		// Fall through
 	}
 
-	// ── 12. Local disk fallback ──
+	// ── 12. Local disk fallback (works in local dev) ──
 	try {
 		await fs.mkdir(UPLOAD_DIR, { recursive: true });
 		await fs.writeFile(filePath, uint8);
 		return json({ url: `/uploads/${filename}` }, { status: 201 });
-	} catch (err: any) {
-		if (err?.code === 'EROFS') {
-			return json(
-				{
-					error:
-						'Vercel filesystem is read-only. Please create a public "blog-images" bucket in your Supabase dashboard or paste an image URL.'
-				},
-				{ status: 500 }
-			);
-		}
-		throw err;
+	} catch {
+		// ── 13. Serverless fallback: Return Base64 Data URL (100% resilient on Vercel) ──
+		const base64DataUrl = `data:${detectedMime};base64,${Buffer.from(uint8).toString('base64')}`;
+		return json({ url: base64DataUrl }, { status: 201 });
 	}
 };
