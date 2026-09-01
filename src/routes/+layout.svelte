@@ -37,9 +37,15 @@
 		drawerOpen = false;
 	}
 
-	// Enable View Transitions API for seamless navigation
+	// Enable View Transitions API for seamless navigation (bypass on /write studio routes)
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;
+		if (
+			navigation.to?.url.pathname.startsWith('/write') ||
+			navigation.from?.url.pathname.startsWith('/write')
+		) {
+			return;
+		}
 
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {

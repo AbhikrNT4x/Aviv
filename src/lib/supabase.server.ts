@@ -19,10 +19,6 @@ export function createSupabaseServerClient(cookies: Cookies) {
 				cookiesToSet.forEach(({ name, value, options }) => {
 					cookies.set(name, value, {
 						...options,
-						// Security hardening
-						httpOnly: true,
-						secure: true,
-						sameSite: 'lax',
 						path: '/'
 					});
 				});
