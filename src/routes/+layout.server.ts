@@ -1,6 +1,6 @@
 import type { LayoutServerLoad } from './$types';
 import { posts } from '$lib/data/posts.js';
-import { PRIVATE_DEV_MODE } from '$env/static/private';
+import { env } from '$env/dynamic/private';
 
 export const load: LayoutServerLoad = async ({ locals }) => {
 	const total = posts.length;
@@ -16,7 +16,7 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 			drafts
 		},
 		// true only when PRIVATE_DEV_MODE=true is set in .env.local (never in production)
-		devMode: PRIVATE_DEV_MODE === 'true'
+		devMode: env.PRIVATE_DEV_MODE === 'true'
 	};
 };
 
