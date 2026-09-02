@@ -119,7 +119,15 @@
 		color: var(--md-sys-color-on-surface);
 	}
 
-	:global(.article-body pre) {
+	:global(.article-body .code-block-wrapper pre) {
+		border: none !important;
+		border-radius: 0 !important;
+		margin: 0 !important;
+		box-shadow: none !important;
+		outline: none !important;
+	}
+
+	:global(.article-body > pre) {
 		margin-block: 1.75rem;
 		max-width: 100%;
 		overflow-x: auto;

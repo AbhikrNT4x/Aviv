@@ -406,12 +406,14 @@ img {
 
 .code-content pre {
 	padding: var(--space-5);
-	margin: 0;
+	margin: 0 !important;
+	border: none !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
 	font-family: var(--font-mono);
 	font-size: 14px;
 	line-height: 1.65;
 	tab-size: 4;
-	border-radius: 0;
 	background-color: transparent !important;
 }
 
