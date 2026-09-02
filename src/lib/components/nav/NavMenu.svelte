@@ -4,8 +4,10 @@
 	const navLinks = [
 		{ href: '/', label: 'Overview' },
 		{ href: '/articles', label: 'Articles' },
-		{ href: '/friends', label: 'Friends' },
+		{ href: '/categories', label: 'Categories' },
 		{ href: '/projects', label: 'Projects' },
+		{ href: '/saved', label: 'Saved' },
+		{ href: '/friends', label: 'Friends' },
 		{ href: '/about', label: 'About' }
 	];
 

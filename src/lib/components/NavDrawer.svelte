@@ -41,8 +41,10 @@
 	let navLinks = [
 		{ href: '/', label: 'Overview', icon: 'articles' as const },
 		{ href: '/articles', label: 'Articles', icon: 'articles' as const },
-		{ href: '/friends', label: 'Friends', icon: 'friends' as const },
+		{ href: '/categories', label: 'Categories', icon: 'categories' as const },
+		{ href: '/saved', label: 'Saved', icon: 'bookmarked' as const },
 		{ href: '/projects', label: 'Projects', icon: 'projects' as const },
+		{ href: '/friends', label: 'Friends', icon: 'friends' as const },
 		{ href: '/about', label: 'About', icon: 'person' as const }
 	];
 

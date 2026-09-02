@@ -90,8 +90,8 @@ export const TRANSLATIONS = {
 			description: 'Personal blogs, portfolios, and websites of friends listed line by line.'
 		},
 		categoriesPage: {
-			title: 'Friends & Webring',
-			description: 'Personal blogs, portfolios, and websites of friends listed line by line.',
+			title: 'Categories & Topics',
+			description: 'Explore technical articles and engineering notes organized by domain.',
 			articlesCount: 'articles'
 		},
 		projectsPage: {

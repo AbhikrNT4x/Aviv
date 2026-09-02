@@ -13,31 +13,56 @@
 	const allPosts = getPublishedPosts();
 
 	let selectedCategory = $state('');
+	let selectedTag = $state('');
 	let currentPage = $state(1);
 	const POSTS_PER_PAGE = 6;
 
 	// Sync from URL search params
 	$effect(() => {
 		const cat = $page.url.searchParams.get('category') ?? '';
+		const tag = $page.url.searchParams.get('tag') ?? '';
 		const p = parseInt($page.url.searchParams.get('page') ?? '1') || 1;
 		selectedCategory = cat;
+		selectedTag = tag;
 		currentPage = p;
 	});
 
-	const filteredPosts = $derived(
-		selectedCategory
-			? allPosts.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase())
-			: allPosts
-	);
+	const filteredPosts = $derived.by(() => {
+		let list = allPosts;
+		if (selectedCategory) {
+			list = list.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase());
+		}
+		if (selectedTag) {
+			list = list.filter((p) => p.tags.some((t) => t.toLowerCase() === selectedTag.toLowerCase()));
+		}
+		return list;
+	});
 
-	const totalPages = $derived(Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
+	const totalPages = $derived(Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE)));
 	const paginatedPosts = $derived(
 		filteredPosts.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE)
 	);
 
 	function selectCategory(slug: string) {
-		const next = selectedCategory === slug ? '' : slug;
-		goto(next ? `/articles?category=${next}` : '/articles', { replaceState: true });
+		const next = selectedCategory.toLowerCase() === slug.toLowerCase() ? '' : slug;
+		const params = new URLSearchParams($page.url.searchParams);
+		if (next) params.set('category', next);
+		else params.delete('category');
+		params.delete('page');
+		const qs = params.toString();
+		goto(qs ? `/articles?${qs}` : '/articles', { replaceState: true });
+	}
+
+	function clearTag() {
+		const params = new URLSearchParams($page.url.searchParams);
+		params.delete('tag');
+		params.delete('page');
+		const qs = params.toString();
+		goto(qs ? `/articles?${qs}` : '/articles', { replaceState: true });
+	}
+
+	function clearAllFilters() {
+		goto('/articles', { replaceState: true });
 	}
 
 	function handlePageChange(p: number) {
@@ -64,12 +89,12 @@
 		<header class="page-header">
 			<h1 class="display-small">{languageStore.t.articlesPage.title}</h1>
 			<p class="body-large page-subtitle">
-				{allPosts.length}
+				{filteredPosts.length} of {allPosts.length}
 				{languageStore.t.articlesPage.description}
 			</p>
 		</header>
 
-		<!-- Category filter -->
+		<!-- Category filter chips -->
 		<div class="filter-bar" role="group" aria-label="Filter by category">
 			<button
 				class="filter-all"
@@ -82,11 +107,49 @@
 			{#each categories as category}
 				<CategoryChip
 					{category}
-					active={selectedCategory === category.slug}
+					active={selectedCategory.toLowerCase() === category.slug.toLowerCase()}
 					onclick={selectCategory}
 				/>
 			{/each}
 		</div>
+
+		<!-- Active filter indicator -->
+		{#if selectedCategory || selectedTag}
+			<div class="active-filters liquid-glass">
+				<span class="active-label">Active filters:</span>
+				{#if selectedCategory}
+					<span class="filter-badge">
+						<SFIcon name="folder" size={13} />
+						<span>{selectedCategory}</span>
+						<button
+							type="button"
+							class="badge-close-btn"
+							onclick={() => selectCategory('')}
+							aria-label="Remove category filter"
+						>
+							<SFIcon name="close" size={11} />
+						</button>
+					</span>
+				{/if}
+				{#if selectedTag}
+					<span class="filter-badge tag-badge">
+						<SFIcon name="articles" size={13} />
+						<span>#{selectedTag}</span>
+						<button
+							type="button"
+							class="badge-close-btn"
+							onclick={clearTag}
+							aria-label="Remove tag filter"
+						>
+							<SFIcon name="close" size={11} />
+						</button>
+					</span>
+				{/if}
+				<button type="button" class="reset-filters-btn" onclick={clearAllFilters}>
+					Clear all
+				</button>
+			</div>
+		{/if}
 
 		<!-- Posts grid -->
 		{#if paginatedPosts.length > 0}
@@ -99,14 +162,20 @@
 			<div class="empty-state liquid-glass">
 				<SFIcon name="search" size={48} />
 				<h2 class="headline-small">No posts found</h2>
-				<p class="body-large">Try selecting a different category or clear the filter.</p>
-				<button class="btn-outlined-primary" onclick={() => selectCategory('')}>
-					Clear filter
+				<p class="body-large">
+					No articles match {selectedTag ? `tag #${selectedTag}` : ''}
+					{selectedCategory && selectedTag ? ' and ' : ''}
+					{selectedCategory ? `category "${selectedCategory}"` : ''}.
+				</p>
+				<button class="btn-outlined-primary" onclick={clearAllFilters}>
+					Clear all filters
 				</button>
 			</div>
 		{/if}
 
-		<Pagination {currentPage} {totalPages} onPageChange={handlePageChange} />
+		{#if totalPages > 1}
+			<Pagination {currentPage} {totalPages} onPageChange={handlePageChange} />
+		{/if}
 	</div>
 </main>
 
@@ -183,6 +252,77 @@
 		}
 	}
 
+	/* Active filter pill bar */
+	.active-filters {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 10px 16px;
+		border-radius: var(--md-sys-shape-corner-full);
+		border: 1px solid var(--glass-border);
+		margin-bottom: var(--space-6);
+		width: fit-content;
+	}
+
+	.active-label {
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.filter-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 10px;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: rgba(0, 113, 227, 0.12);
+		color: var(--apple-blue);
+		font-size: 12px;
+		font-weight: 600;
+		border: 1px solid rgba(0, 113, 227, 0.25);
+	}
+
+	.tag-badge {
+		background: rgba(140, 140, 145, 0.15);
+		color: var(--md-sys-color-on-surface);
+		border-color: var(--glass-border);
+	}
+
+	.badge-close-btn {
+		background: transparent;
+		border: none;
+		cursor: pointer;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 2px;
+		border-radius: 50%;
+		color: inherit;
+		opacity: 0.7;
+		transition: opacity 0.15s ease;
+	}
+
+	.badge-close-btn:hover {
+		opacity: 1;
+	}
+
+	.reset-filters-btn {
+		background: transparent;
+		border: none;
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface-variant);
+		text-decoration: underline;
+		cursor: pointer;
+		margin-left: 4px;
+	}
+
+	.reset-filters-btn:hover {
+		color: var(--md-sys-color-on-surface);
+	}
+
 	.empty-state {
 		text-align: center;
 		padding: var(--space-16) var(--space-6);
@@ -192,11 +332,6 @@
 		align-items: center;
 		gap: var(--space-4);
 		color: var(--md-sys-color-on-surface-variant);
-	}
-
-	.empty-state .material-symbols-rounded {
-		font-size: 64px;
-		opacity: 0.4;
 	}
 
 	.btn-outlined-primary {

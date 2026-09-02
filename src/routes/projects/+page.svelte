@@ -4,6 +4,7 @@
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { projects } from '$lib/data/projects';
 	import { languageStore } from '$lib/stores/language.svelte';
+	import { SITE_GITHUB } from '$lib/config';
 
 	const languages = [...new Set(projects.map((p) => p.language))];
 	let selectedLang = $state('');
@@ -98,7 +99,7 @@
 					<p class="body-medium">Find all public repositories and active developments on GitHub.</p>
 				</div>
 				<a
-					href="https://github.com/kiwikiwicq"
+					href={SITE_GITHUB}
 					class="github-btn"
 					target="_blank"
 					rel="noopener noreferrer"

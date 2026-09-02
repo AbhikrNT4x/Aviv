@@ -102,7 +102,20 @@
 	}
 
 	:global(.article-body img) {
-		display: none !important;
+		max-width: 100%;
+		height: auto;
+		display: block;
+		margin: 2rem auto;
+		border-radius: 16px;
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--liquid-glass-shadow);
+		cursor: zoom-in;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	:global(.article-body img:hover) {
+		transform: scale(1.01);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
 	}
 
 	:global(.article-body th),

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import defaultAvatar from '$lib/assets/logo.png';
 	import SFIcon from './SFIcon.svelte';
+	import { SITE_GITHUB } from '$lib/config';
 
 	interface Props {
 		name?: string;
@@ -16,7 +17,7 @@
 		name = "Abhikr",
 		avatar = defaultAvatar,
 		bio = 'Android Security, Windows Security, SELinux, Linux System Internals & AI.',
-		github = 'https://github.com/kiwikiwicq',
+		github = SITE_GITHUB,
 		twitter,
 		website,
 		compact = false
@@ -57,9 +58,9 @@
 					class="author-link"
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="Twitter"
+					aria-label="Twitter / X"
 				>
-					<SFIcon name="accessibility" size={16} />
+					<SFIcon name="twitter" size={15} />
 				</a>
 			{/if}
 			{#if website}

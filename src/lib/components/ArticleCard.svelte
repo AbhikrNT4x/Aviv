@@ -44,32 +44,35 @@
 </script>
 
 <article class="article-card card" class:featured>
-	<a href={`/articles/${post.slug}`} class="card-link" aria-label={translatedPost.title}>
-		<!-- Top Bar -->
-		<div class="card-header-bar">
+	<!-- Top Bar -->
+	<div class="card-header-bar">
+		<a href={`/articles?category=${encodeURIComponent(post.category)}`} class="category-badge-link">
 			<span class="category-badge" style="--cat-color: {categoryColor}">
 				{translatedCat.name}
 			</span>
-			<button
-				class="bookmark-btn"
-				class:bookmarked
-				onclick={toggleBookmark}
-				aria-label={bookmarked
-					? languageStore.t.articleDetail.saved
-					: languageStore.t.articleDetail.save}
-				title={bookmarked
-					? languageStore.t.articleDetail.saved
-					: languageStore.t.articleDetail.save}
-			>
-				<SFIcon
-					name={bookmarked ? 'bookmarked' : 'bookmark'}
-					size={14}
-					color="var(--md-sys-color-on-surface)"
-				/>
-			</button>
-		</div>
+		</a>
+		<button
+			type="button"
+			class="bookmark-btn"
+			class:bookmarked
+			onclick={toggleBookmark}
+			aria-label={bookmarked
+				? languageStore.t.articleDetail.saved
+				: languageStore.t.articleDetail.save}
+			title={bookmarked
+				? languageStore.t.articleDetail.saved
+				: languageStore.t.articleDetail.save}
+		>
+			<SFIcon
+				name={bookmarked ? 'bookmarked' : 'bookmark'}
+				size={14}
+				color="var(--md-sys-color-on-surface)"
+			/>
+		</button>
+	</div>
 
-		<!-- Content -->
+	<!-- Content Link -->
+	<a href={`/articles/${post.slug}`} class="card-link" aria-label={translatedPost.title}>
 		<div class="card-content">
 			<div class="card-meta">
 				<time class="label-small" datetime={post.date}>{formatDate(post.date)}</time>
@@ -128,6 +131,10 @@
 		align-items: center;
 		justify-content: space-between;
 		padding: var(--space-4) var(--space-5) 0 var(--space-5);
+	}
+
+	.category-badge-link {
+		text-decoration: none;
 	}
 
 	.category-badge {

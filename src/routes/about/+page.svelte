@@ -7,6 +7,7 @@
 	import { categories } from '$lib/data/categories';
 	import { getPublishedPosts } from '$lib/data/posts';
 	import { languageStore } from '$lib/stores/language.svelte';
+	import { SITE_GITHUB } from '$lib/config';
 
 	const posts = getPublishedPosts();
 
@@ -83,7 +84,7 @@
 							<span>{languageStore.t.hero.browseArticles}</span>
 						</a>
 						<a
-							href="https://github.com/kiwikiwicq"
+							href={SITE_GITHUB}
 							class="btn-outlined"
 							target="_blank"
 							rel="noopener noreferrer"
@@ -210,13 +211,6 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-	}
-
-	.avatar-letter {
-		font-size: 36px;
-		font-weight: 700;
-		color: var(--md-sys-color-on-surface);
-		font-family: var(--font-display);
 	}
 
 	.hero-text {

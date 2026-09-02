@@ -16,26 +16,32 @@ export interface Post {
 
 // Load all markdown files from src/content/posts
 const markdownFiles = import.meta.glob('/src/content/posts/*.{md,mdx,svx}', { eager: true });
+const rawMarkdownFiles = import.meta.glob('/src/content/posts/*.{md,mdx,svx}', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+}) as Record<string, string>;
 
-/** Estimate reading time from the compiled HTML or raw content string. */
-function computeReadingTime(resolver: any): number {
-	const WPM = 238;
-	// mdsvex exposes the compiled HTML via .html (some versions) or we fall back to metadata
-	const html: string = resolver.html ?? '';
-	if (html) {
-		// Strip HTML tags to get plain text word count
-		const text = html
-			.replace(/<[^>]+>/g, ' ')
-			.replace(/\s+/g, ' ')
-			.trim();
-		const words = text.split(' ').filter(Boolean).length;
-		return Math.max(1, Math.round(words / WPM));
-	}
-	return resolver.metadata?.readingTime ?? 5;
+/** Estimate reading time from the raw markdown content. */
+function computeReadingTime(rawContent?: string, fallback = 5): number {
+	if (!rawContent) return fallback;
+	// Strip YAML frontmatter
+	const body = rawContent.replace(/^---[\s\S]*?---/, '');
+	// Strip code blocks and markdown symbols to get readable text
+	const clean = body
+		.replace(/```[\s\S]*?```/g, ' ')
+		.replace(/<[^>]+>/g, ' ')
+		.replace(/[#*`_~>[\]()!-]/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim();
+	const words = clean.split(' ').filter(Boolean).length;
+	// Standard reading speed ~ 200 words/min
+	return Math.max(1, Math.round(words / 200));
 }
 
 export const posts: Post[] = Object.entries(markdownFiles).map(
 	([path, resolver]: [string, any]) => {
+		const rawContent = rawMarkdownFiles[path];
 		// Extract frontmatter metadata from the module
 		const metadata = resolver.metadata || {};
 
@@ -64,7 +70,7 @@ export const posts: Post[] = Object.entries(markdownFiles).map(
 			updatedDate: metadata.updatedDate,
 			category: metadata.category || 'Uncategorized',
 			tags: safeTags,
-			readingTime: computeReadingTime(resolver),
+			readingTime: computeReadingTime(rawContent, metadata.readingTime),
 			image: metadata.image || '',
 			imageAlt: metadata.imageAlt || '',
 			author: metadata.author || 'Abhikr',

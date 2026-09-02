@@ -35,6 +35,37 @@
 	);
 	const translatedCat = $derived(languageStore.translateCategory(post.category, post.category, ''));
 
+	const jsonLd = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'TechArticle',
+			headline: translatedPost.title,
+			description: translatedPost.description,
+			image: post.image
+				? post.image.startsWith('http')
+					? post.image
+					: `${SITE_URL}${post.image}`
+				: SITE_OG_IMAGE,
+			datePublished: post.date,
+			dateModified: post.updatedDate || post.date,
+			author: {
+				'@type': 'Person',
+				name: post.author,
+				url: SITE_URL
+			},
+			publisher: {
+				'@type': 'Organization',
+				name: "Abhikr's Notebook",
+				url: SITE_URL
+			},
+			mainEntityOfPage: {
+				'@type': 'WebPage',
+				'@id': `${SITE_URL}/articles/${post.slug}`
+			},
+			keywords: post.tags.join(', ')
+		})
+	);
+
 	let readingProgress = $state(0);
 	let headings = $state<Heading[]>([]);
 
@@ -217,6 +248,9 @@
 				: `${SITE_URL}${post.image}`
 			: SITE_OG_IMAGE}
 	/>
+
+	<!-- JSON-LD Structured Data for Google Rich Snippets -->
+	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
 <!-- Reading progress bar -->
@@ -391,17 +425,13 @@
 		margin-bottom: var(--space-6);
 	}
 
-	.nav-article:hover .material-symbols-rounded {
-		transform: translateX(4px);
+	:global(.nav-article:hover .sf-icon) {
+		transform: translateX(3px);
 		color: var(--md-sys-color-primary);
 	}
 
-	.nav-prev:hover .material-symbols-rounded {
-		transform: translateX(-4px);
-	}
-
-	.article-share {
-		margin-block: var(--space-8);
+	:global(.nav-prev:hover .sf-icon) {
+		transform: translateX(-3px);
 	}
 
 	.related-posts {
@@ -589,11 +619,6 @@
 		transform: translateY(-2px);
 	}
 
-	.nav-article .material-symbols-rounded {
-		flex-shrink: 0;
-		color: var(--md-sys-color-primary);
-	}
-
 	.nav-next {
 		justify-content: flex-end;
 		text-align: right;
@@ -612,6 +637,7 @@
 		font-weight: 500;
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
+		line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 	}

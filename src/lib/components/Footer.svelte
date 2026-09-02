@@ -2,6 +2,8 @@
 	import logo from '$lib/assets/logo.png';
 	import SFIcon from './SFIcon.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
+	import { categories } from '$lib/data/categories';
+	import { SITE_GITHUB } from '$lib/config';
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -29,26 +31,29 @@
 					<ul>
 						<li><a href="/">{languageStore.t.nav.overview}</a></li>
 						<li><a href="/articles">{languageStore.t.nav.articles}</a></li>
-						<li><a href="/friends">{languageStore.t.nav.friends ?? 'Friends'}</a></li>
+						<li><a href="/categories">{languageStore.t.nav.categories ?? 'Categories'}</a></li>
+						<li><a href="/saved">{languageStore.t.nav.saved ?? 'Saved'}</a></li>
 						<li><a href="/projects">{languageStore.t.nav.projects}</a></li>
+						<li><a href="/friends">{languageStore.t.nav.friends ?? 'Friends'}</a></li>
 						<li><a href="/about">{languageStore.t.nav.about}</a></li>
 					</ul>
 				</div>
 				<div class="nav-group">
 					<p class="nav-group-title">Topics</p>
 					<ul>
-						<li><a href="/articles?category=android">Android</a></li>
-						<li><a href="/articles?category=linux">Linux</a></li>
-						<li><a href="/articles?category=programming">Programming</a></li>
-						<li><a href="/articles?category=ai">AI</a></li>
-						<li><a href="/articles?category=notes">Notes</a></li>
+						{#each categories.slice(0, 6) as cat}
+							<li>
+								<a href="/articles?category={encodeURIComponent(cat.slug)}">{cat.name}</a>
+							</li>
+						{/each}
+						<li><a href="/categories" class="all-topics-link">All Topics →</a></li>
 					</ul>
 				</div>
 				<div class="nav-group nav-group-connect">
 					<p class="nav-group-title">{languageStore.t.footer.connect}</p>
 					<ul>
 						<li>
-							<a href="https://github.com/kiwikiwicq" target="_blank" rel="noopener noreferrer">
+							<a href={SITE_GITHUB} target="_blank" rel="noopener noreferrer">
 								<SFIcon name="github" size={14} />
 								<span>GitHub</span>
 							</a>
