@@ -5,8 +5,6 @@ date: '2019-06-18'
 category: "Linux"
 author: "Abhikr"
 tags: ["Networking", "WireGuard", "VPN", "Linux", "Cryptography"]
-image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Futuristic network server fiber optics"
 published: true
 featured: false
 ---
@@ -14,10 +12,6 @@ featured: false
 For decades, setting up a secure network tunnel between remote servers was an exercise in pure frustration. You either wrestled with IPSec, drowning in thousands of pages of obscure RFCs and arcane IKEv2 daemon configurations, or you ran OpenVPN, an unwieldy user space monster relying on OpenSSL with hundreds of thousands of lines of legacy C code.
 
 Then came WireGuard. Conceived by security researcher Jason Donenfeld, WireGuard proved that good software design is about what you leave out, rather than what you cram in.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/24phqFmFswc" title="WireGuard in 100 Seconds" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## Less Than 4,000 Lines of Auditable Code
 

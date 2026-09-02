@@ -5,8 +5,6 @@ date: '2026-09-01'
 category: "AI"
 author: "Abhikr"
 tags: ["AI", "Agents", "Architecture", "Python"]
-image: '/uploads/7b69bc09-7543-4ed1-a90d-9e871c27b4dc.jpg'
-imageAlt: "AI agent workflow diagram"
 published: true
 featured: true
 ---

@@ -4,8 +4,6 @@ description: "A simple experience report and tutorial on applying for Let's Encr
 date: '2018-03-14'
 category: 'Security'
 tags: ["Let's Encrypt", 'SSL Certificate', 'DevOps', 'acme.sh']
-image: '/images/categories/security.svg'
-imageAlt: "Let's Encrypt Wildcard Certificates"
 author: "Abhikr"
 published: true
 featured: true

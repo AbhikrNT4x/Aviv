@@ -5,8 +5,6 @@ date: '2019-04-10'
 category: "Security"
 author: "Abhikr"
 tags: ["Cybersecurity", "Hacking", "Supply Chain", "Hardware", "Reverse Engineering"]
-image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Futuristic digital security padlock circuit"
 published: true
 featured: false
 ---
@@ -18,10 +16,6 @@ Back in early 2019, Kaspersky Lab uncovered an operation that completely weaponi
 Hackers broke into the internal build servers of ASUS (one of the world's largest PC manufacturers), hijacked the official ASUS Live Update Utility, and pushed trojanized, backdoored software updates to an estimated one million Windows laptops worldwide.
 
 And every single update file was digitally signed with authentic, trusted ASUS cryptographic certificates.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/7aW1JbU2f68" title="Supply Chain Attacks Explained" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## The Precision Strike: Hardcoded MAC Addresses
 

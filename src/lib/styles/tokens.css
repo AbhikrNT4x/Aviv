@@ -4,61 +4,62 @@
 
 :root {
 	/* ── Apple System Palette (Light Monochrome) ── */
-	--apple-blue: #1d1d1f;
-	--apple-blue-hover: #000000;
-	--apple-indigo: #515154;
-	--apple-purple: #86868b;
-	--apple-pink: #1d1d1f;
-	--apple-red: #ff3b30;
-	--apple-orange: #ff9500;
-	--apple-yellow: #ffcc00;
-	--apple-green: #34c759;
-	--apple-teal: #30b0c7;
-	--apple-cyan: #1d1d1f;
+	/* ── Apple System Palette (Comfort Light) ── */
+	--apple-blue: #2b5ec7;
+	--apple-blue-hover: #1b459c;
+	--apple-indigo: #485061;
+	--apple-purple: #756a9e;
+	--apple-pink: #c04374;
+	--apple-red: #d32f2f;
+	--apple-orange: #d96b00;
+	--apple-yellow: #a87900;
+	--apple-green: #2e7d32;
+	--apple-teal: #00798c;
+	--apple-cyan: #0288d1;
 
 	/* ── Legacy / Theme Aliases ── */
-	--md-sys-color-primary: #1d1d1f;
+	--md-sys-color-primary: #2b5ec7;
 	--md-sys-color-on-primary: #ffffff;
-	--md-sys-color-primary-container: #e8e8ed;
-	--md-sys-color-on-primary-container: #1d1d1f;
+	--md-sys-color-primary-container: #e7effc;
+	--md-sys-color-on-primary-container: #1b3d7d;
 
-	--md-sys-color-secondary: #515154;
+	--md-sys-color-secondary: #485061;
 	--md-sys-color-on-secondary: #ffffff;
-	--md-sys-color-secondary-container: #f2f2f7;
-	--md-sys-color-on-secondary-container: #1d1d1f;
+	--md-sys-color-secondary-container: #edf0f5;
+	--md-sys-color-on-secondary-container: #252a34;
 
-	--md-sys-color-tertiary: #86868b;
+	--md-sys-color-tertiary: #6b7280;
 	--md-sys-color-on-tertiary: #ffffff;
-	--md-sys-color-tertiary-container: #f5f5f7;
-	--md-sys-color-on-tertiary-container: #1d1d1f;
+	--md-sys-color-tertiary-container: #f3f4f6;
+	--md-sys-color-on-tertiary-container: #252830;
 
-	--md-sys-color-error: #ff3b30;
+	--md-sys-color-error: #d32f2f;
 	--md-sys-color-on-error: #ffffff;
-	--md-sys-color-error-container: #ffe5e3;
-	--md-sys-color-on-error-container: #600000;
+	--md-sys-color-error-container: #fde8e8;
+	--md-sys-color-on-error-container: #771d1d;
 
-	--md-sys-color-outline: #86868b;
-	--md-sys-color-outline-variant: #d2d2d7;
+	--md-sys-color-outline: #9aa1b0;
+	--md-sys-color-outline-variant: #d8dce4;
 
-	/* ── Backgrounds & Surfaces (Apple Light Mode) ── */
-	--md-sys-color-background: #f5f5f7;
-	--md-sys-color-on-background: #1d1d1f;
+	/* ── Backgrounds & Surfaces (Eye-Comfort Light Mode) ── */
+	--md-sys-color-background: #f7f8fa;
+	--md-sys-color-on-background: #252830;
 	--md-sys-color-surface: #ffffff;
-	--md-sys-color-on-surface: #1d1d1f;
-	--md-sys-color-surface-variant: #e8e8ed;
-	--md-sys-color-on-surface-variant: #515154;
+	--md-sys-color-on-surface: #252830;
+	--md-sys-color-surface-variant: #edf0f4;
+	--md-sys-color-on-surface-variant: #565d6c;
 
 	--md-sys-color-surface-container-lowest: #ffffff;
 	--md-sys-color-surface-container-low: #ffffff;
-	--md-sys-color-surface-container: #f2f2f7;
-	--md-sys-color-surface-container-high: #e5e5ea;
-	--md-sys-color-surface-container-highest: #d1d1d6;
+	--md-sys-color-surface-container: #f0f2f6;
+	--md-sys-color-surface-container-high: #e5e8ef;
+	--md-sys-color-surface-container-highest: #d9dde6;
 
-	--md-sys-color-inverse-surface: #1d1d1f;
-	--md-sys-color-inverse-on-surface: #f5f5f7;
-	--md-sys-color-inverse-primary: #ffffff;
-	--md-sys-color-shadow: rgba(0, 0, 0, 0.12);
-	--md-sys-color-scrim: rgba(0, 0, 0, 0.4);
+	--md-sys-color-inverse-surface: #252830;
+	--md-sys-color-inverse-on-surface: #f7f8fa;
+	--md-sys-color-inverse-primary: #93bbf8;
+	--md-sys-color-shadow: rgba(0, 0, 0, 0.08);
+	--md-sys-color-scrim: rgba(0, 0, 0, 0.35);
 
 	/* ── Apple Elevation Shadows ── */
 	--md-sys-elevation-1: 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 1px rgba(0, 0, 0, 0.08);
@@ -142,70 +143,70 @@
 	--liquid-blur: blur(30px) saturate(210%);
 }
 
-/* ── Apple Dark Mode (Deep OLED Black & Monochrome High Contrast) ── */
+/* ── Apple Dark Mode (Eye-Comfort Midnight Charcoal & Soft Slate) ── */
 [data-theme='dark'] {
-	/* ── Apple System Palette (Dark Monochrome) ── */
-	--apple-blue: #ffffff;
-	--apple-blue-hover: #f5f5f7;
-	--apple-indigo: #a1a1a6;
-	--apple-purple: #86868b;
-	--apple-pink: #ffffff;
-	--apple-red: #ff453a;
-	--apple-orange: #ff9f0a;
-	--apple-yellow: #ffd60a;
-	--apple-green: #30d158;
-	--apple-teal: #a1a1a6;
-	--apple-cyan: #ffffff;
+	/* ── Apple System Palette (Comfort Dark) ── */
+	--apple-blue: #93bbf8;
+	--apple-blue-hover: #b4cffa;
+	--apple-indigo: #9aa1b2;
+	--apple-purple: #b3a4d8;
+	--apple-pink: #f28b82;
+	--apple-red: #f28b82;
+	--apple-orange: #f8b868;
+	--apple-yellow: #fdd663;
+	--apple-green: #81c995;
+	--apple-teal: #78d9ec;
+	--apple-cyan: #93bbf8;
 
-	--md-sys-color-primary: #ffffff;
-	--md-sys-color-on-primary: #000000;
-	--md-sys-color-primary-container: rgba(255, 255, 255, 0.12);
-	--md-sys-color-on-primary-container: #ffffff;
+	--md-sys-color-primary: #93bbf8;
+	--md-sys-color-on-primary: #0a214d;
+	--md-sys-color-primary-container: rgba(147, 187, 248, 0.14);
+	--md-sys-color-on-primary-container: #d2e3fc;
 
-	--md-sys-color-secondary: #a1a1a6;
-	--md-sys-color-on-secondary: #000000;
-	--md-sys-color-secondary-container: rgba(255, 255, 255, 0.08);
-	--md-sys-color-on-secondary-container: #f5f5f7;
+	--md-sys-color-secondary: #9aa1b2;
+	--md-sys-color-on-secondary: #111216;
+	--md-sys-color-secondary-container: rgba(154, 161, 178, 0.12);
+	--md-sys-color-on-secondary-container: #e2e5eb;
 
-	--md-sys-color-tertiary: #86868b;
-	--md-sys-color-on-tertiary: #ffffff;
-	--md-sys-color-tertiary-container: rgba(255, 255, 255, 0.06);
-	--md-sys-color-on-tertiary-container: #f5f5f7;
+	--md-sys-color-tertiary: #848a98;
+	--md-sys-color-on-tertiary: #111216;
+	--md-sys-color-tertiary-container: rgba(132, 138, 152, 0.1);
+	--md-sys-color-on-tertiary-container: #d8dbe2;
 
-	--md-sys-color-error: #ff453a;
-	--md-sys-color-on-error: #ffffff;
-	--md-sys-color-error-container: rgba(255, 69, 58, 0.2);
-	--md-sys-color-on-error-container: #ffb3ad;
+	--md-sys-color-error: #f28b82;
+	--md-sys-color-on-error: #5f1412;
+	--md-sys-color-error-container: rgba(242, 139, 130, 0.16);
+	--md-sys-color-on-error-container: #fce8e6;
 
-	--md-sys-color-outline: #6e6e73;
-	--md-sys-color-outline-variant: #3a3a3c;
+	--md-sys-color-outline: #5c6270;
+	--md-sys-color-outline-variant: #282a33;
 
-	/* Backgrounds & Surfaces (Apple OLED Deep Black) */
-	--md-sys-color-background: #000000;
-	--md-sys-color-on-background: #f5f5f7;
-	--md-sys-color-surface: #1c1c1e;
-	--md-sys-color-on-surface: #f5f5f7;
-	--md-sys-color-surface-variant: #2c2c2e;
-	--md-sys-color-on-surface-variant: #a1a1a6;
+	/* Backgrounds & Surfaces (Eye-Comfort Deep Charcoal Canvas) */
+	--md-sys-color-background: #121317;
+	--md-sys-color-on-background: #d8dbe5;
+	--md-sys-color-surface: #181a20;
+	--md-sys-color-on-surface: #d8dbe5;
+	--md-sys-color-surface-variant: #22252e;
+	--md-sys-color-on-surface-variant: #9aa1b2;
 
-	--md-sys-color-surface-container-lowest: #000000;
-	--md-sys-color-surface-container-low: #1c1c1e;
-	--md-sys-color-surface-container: #2c2c2e;
-	--md-sys-color-surface-container-high: #3a3a3c;
-	--md-sys-color-surface-container-highest: #48484a;
+	--md-sys-color-surface-container-lowest: #0e0f13;
+	--md-sys-color-surface-container-low: #15171d;
+	--md-sys-color-surface-container: #1b1d24;
+	--md-sys-color-surface-container-high: #242730;
+	--md-sys-color-surface-container-highest: #2d303b;
 
-	--md-sys-color-inverse-surface: #f5f5f7;
-	--md-sys-color-inverse-on-surface: #1c1c1e;
-	--md-sys-color-inverse-primary: #1d1d1f;
+	--md-sys-color-inverse-surface: #e6e8ee;
+	--md-sys-color-inverse-on-surface: #181a20;
+	--md-sys-color-inverse-primary: #2b5ec7;
 
-	--card-shadow-resting: inset 0 1px 1px rgba(255, 255, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.35);
-	--card-shadow-hover: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 16px 48px rgba(0, 0, 0, 0.5);
-	--appbar-bg: rgba(0, 0, 0, 0.65);
-	--glass-border: rgba(255, 255, 255, 0.12);
-	--liquid-glass-bg: rgba(28, 28, 30, 0.65);
-	--liquid-glass-border: rgba(255, 255, 255, 0.14);
-	--liquid-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 12px 40px rgba(0, 0, 0, 0.4);
-	--liquid-blur: blur(30px) saturate(210%);
+	--card-shadow-resting: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.07);
+	--card-shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.15);
+	--appbar-bg: rgba(18, 19, 23, 0.82);
+	--glass-border: rgba(255, 255, 255, 0.08);
+	--liquid-glass-bg: rgba(27, 29, 36, 0.78);
+	--liquid-glass-border: rgba(255, 255, 255, 0.1);
+	--liquid-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 12px 36px rgba(0, 0, 0, 0.45);
+	--liquid-blur: blur(24px) saturate(180%);
 }
 
 /* ── Glass Style Customization Overrides ── */

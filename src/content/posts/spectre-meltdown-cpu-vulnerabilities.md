@@ -5,8 +5,6 @@ date: '2018-10-24'
 category: "Security"
 author: "Abhikr"
 tags: ["Cybersecurity", "Hardware", "CPU", "Linux"]
-image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Computer processor silicon circuit board"
 published: true
 featured: false
 ---
@@ -14,10 +12,6 @@ featured: false
 Back in early 2018, the computing world copped a proper shock. Researchers unveiled Meltdown (CVE-2017-5754) and Spectre (CVE-2017-5753, CVE-2017-5715), exposing architectural vulnerabilities that had lived quietly inside modern microprocessors for over two decades. Up until that moment, software engineers took for granted that hardware boundaries were absolute. If the operating system kernel ring said user space could not read physical memory, the CPU would surely enforce it.
 
 Turns out, modern processors were running ahead of themselves in ways that completely shattered that assumption.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/bZdV_Y1KkPQ" title="Spectre and Meltdown Hardware Flaws Explained" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## Understanding Speculative Execution and Branch Prediction
 

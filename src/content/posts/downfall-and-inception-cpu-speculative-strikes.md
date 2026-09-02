@@ -5,8 +5,6 @@ date: '2023-08-09'
 category: "Security"
 author: "Abhikr"
 tags: ["Cybersecurity", "CPU", "Hardware", "Reverse Engineering", "Linux"]
-image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Semiconductor computer chip microscopic circuits"
 published: true
 featured: false
 ---
@@ -16,10 +14,6 @@ Welcome back to The Code Report. Just when the computer engineering world though
 Discovered by Google senior research scientist Daniel Moghimi, Downfall proved that an unprivileged user process or a rogue virtual machine in a multi-tenant cloud environment could steal cryptographic keys, AES encryption buffers, and private web traffic from other users sharing the same physical CPU.
 
 And the culprit was a feature designed strictly to make floating-point math faster: Advanced Vector Extensions (AVX2 and AVX-512).
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/bZdV_Y1KkPQ" title="Downfall CPU Vulnerability Explained" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## The Culprit: The AVX `GATHER` Instruction
 

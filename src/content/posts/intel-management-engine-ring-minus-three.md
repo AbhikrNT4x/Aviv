@@ -5,8 +5,6 @@ date: '2018-01-18'
 category: "Reverse Engineering"
 author: "Abhikr"
 tags: ["Cybersecurity", "Hardware", "Hacking", "Linux", "Reverse Engineering"]
-image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Computer processor silicon circuit board"
 published: true
 featured: false
 ---
@@ -18,10 +16,6 @@ They would be dead wrong, mate.
 Inside virtually every modern Intel-powered computer manufactured since 2008 lives a secret, independent computer within your computer: the Intel Management Engine (Intel ME). It runs in an invisible privilege state known as Ring -3. It possesses its own independent microprocessor (an ARC or x86 Quark core), its own static memory, its own cryptographic engine, and direct DMA access to your physical RAM.
 
 Worst of all: it runs even when your computer is shut down, as long as the motherboard is plugged into the wall.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/bZdV_Y1KkPQ" title="Hardware CPU Exploits" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## The Operating System You Never Installed: MINIX 3
 

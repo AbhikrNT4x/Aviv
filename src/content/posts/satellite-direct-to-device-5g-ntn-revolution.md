@@ -5,8 +5,6 @@ date: '2026-07-15'
 category: "Networking"
 author: "Abhikr"
 tags: ["Networking", "Satellite", "5G", "Hardware", "Telecom", "Architecture"]
-image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Futuristic fiber optic blue light beams"
 published: true
 featured: false
 ---
@@ -18,10 +16,6 @@ For a century, telecommunications was chained to terrestrial geography: if your 
 By mid-2026, that century-old limitation has been permanently dismantled.
 
 Thanks to the deployment of 5G Non-Terrestrial Networks (NTN) and commercial direct-to-cell Low Earth Orbit (LEO) satellite constellations, unmodified consumer smartphones can now connect directly to orbiting satellites from anywhere on the surface of the Earth.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/UMwQ_yvfUo8" title="Modern Network Protocols and Satellite Tech" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## The Physics Problem: How to Talk to Orbit with a 0.2-Watt Phone
 

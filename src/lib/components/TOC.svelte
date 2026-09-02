@@ -187,9 +187,9 @@
 	}
 
 	.toc-link.active {
-		color: var(--md-sys-color-on-surface);
+		color: var(--md-sys-color-primary);
 		font-weight: 600;
-		background: rgba(140, 140, 145, 0.18);
+		background: var(--md-sys-color-primary-container);
 		transform: translateX(3px);
 	}
 

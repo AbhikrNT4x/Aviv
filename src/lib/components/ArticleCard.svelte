@@ -45,40 +45,28 @@
 
 <article class="article-card card" class:featured>
 	<a href={`/articles/${post.slug}`} class="card-link" aria-label={translatedPost.title}>
-		<!-- Thumbnail -->
-		<div class="card-image" style="background: {gradient}">
-			{#if post.image && !post.image.endsWith('.svg')}
-				<img
-					src={post.image}
-					alt={post.imageAlt}
-					class="article-thumbnail"
-					loading="lazy"
-					decoding="async"
-					onerror={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+		<!-- Top Bar -->
+		<div class="card-header-bar">
+			<span class="category-badge" style="--cat-color: {categoryColor}">
+				{translatedCat.name}
+			</span>
+			<button
+				class="bookmark-btn"
+				class:bookmarked
+				onclick={toggleBookmark}
+				aria-label={bookmarked
+					? languageStore.t.articleDetail.saved
+					: languageStore.t.articleDetail.save}
+				title={bookmarked
+					? languageStore.t.articleDetail.saved
+					: languageStore.t.articleDetail.save}
+			>
+				<SFIcon
+					name={bookmarked ? 'bookmarked' : 'bookmark'}
+					size={14}
+					color="var(--md-sys-color-on-surface)"
 				/>
-			{/if}
-			<div class="card-image-overlay">
-				<span class="category-badge" style="--cat-color: {categoryColor}">
-					{translatedCat.name}
-				</span>
-				<button
-					class="bookmark-btn"
-					class:bookmarked
-					onclick={toggleBookmark}
-					aria-label={bookmarked
-						? languageStore.t.articleDetail.saved
-						: languageStore.t.articleDetail.save}
-					title={bookmarked
-						? languageStore.t.articleDetail.saved
-						: languageStore.t.articleDetail.save}
-				>
-					<SFIcon
-						name={bookmarked ? 'bookmarked' : 'bookmark'}
-						size={14}
-						color="var(--md-sys-color-on-surface)"
-					/>
-				</button>
-			</div>
+			</button>
 		</div>
 
 		<!-- Content -->
@@ -134,68 +122,38 @@
 		flex: 1;
 	}
 
-	/* Image area */
-	.card-image {
-		position: relative;
-		height: 190px;
-		overflow: hidden;
-	}
-
-	.featured .card-image {
-		height: 230px;
-	}
-
-	.article-thumbnail {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform var(--motion-duration-medium1) var(--motion-easing-standard);
-	}
-
-	.article-card:hover .article-thumbnail {
-		transform: scale(1.04);
-	}
-
-	.card-image-overlay {
-		position: absolute;
-		inset: 0;
+	/* Top Header Bar */
+	.card-header-bar {
 		display: flex;
-		align-items: flex-start;
+		align-items: center;
 		justify-content: space-between;
-		padding: var(--space-3) var(--space-4);
-		background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, transparent 60%);
+		padding: var(--space-4) var(--space-5) 0 var(--space-5);
 	}
 
 	.category-badge {
 		display: inline-flex;
 		align-items: center;
-		padding: 4px 12px;
+		padding: 3px 10px;
 		border-radius: var(--md-sys-shape-corner-full);
-		background: rgba(0, 0, 0, 0.55);
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		color: #ffffff;
-		font-size: 11px;
+		background: var(--md-sys-color-surface-variant);
+		border: 1px solid var(--glass-border);
+		color: var(--md-sys-color-primary);
+		font-size: 11.5px;
 		font-weight: 600;
-		letter-spacing: -0.01em;
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
+		letter-spacing: 0.02em;
 	}
 
 	.bookmark-btn {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 32px;
-		height: 32px;
+		width: 30px;
+		height: 30px;
 		border-radius: var(--md-sys-shape-corner-full);
-		border: 1px solid rgba(255, 255, 255, 0.25);
-		background: rgba(0, 0, 0, 0.55);
-		color: #ffffff;
+		border: 1px solid var(--glass-border);
+		background: var(--md-sys-color-surface-variant);
+		color: var(--md-sys-color-on-surface-variant);
 		cursor: pointer;
-		backdrop-filter: blur(16px);
-		-webkit-backdrop-filter: blur(16px);
 		transition:
 			background var(--motion-duration-short4) var(--motion-easing-standard),
 			transform var(--motion-duration-short4) var(--motion-easing-standard);
@@ -209,12 +167,12 @@
 
 	.bookmark-btn:hover {
 		transform: scale(1.08);
-		background: rgba(0, 0, 0, 0.75);
-		border-color: rgba(255, 255, 255, 0.4);
+		background: var(--md-sys-color-primary-container);
+		color: var(--md-sys-color-primary);
 	}
 
 	.bookmark-btn .material-symbols-rounded {
-		font-size: 18px;
+		font-size: 16px;
 	}
 
 	/* Content area */

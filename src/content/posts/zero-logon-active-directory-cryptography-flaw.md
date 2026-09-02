@@ -5,8 +5,6 @@ date: '2020-08-25'
 category: "Security"
 author: "Abhikr"
 tags: ["Cybersecurity", "Cryptography", "Windows", "Hacking", "ActiveDirectory"]
-image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Matrix-style green computer code stream"
 published: true
 featured: false
 ---
@@ -16,10 +14,6 @@ In August 2020, security researcher Tom Tervoort of Secura published a vulnerabi
 Tracked as CVE-2020-1472 and dubbed "Zerologon", the vulnerability allowed an unauthenticated attacker with nothing more than a network connection to a local corporate subnet to completely take over the Primary Domain Controller and grant themselves Enterprise Admin rights across the entire Active Directory forest.
 
 And the total time required to pull off the attack? Roughly three seconds.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/7qZl_5x8Pcc" title="Active Directory Exploits Breakdown" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## The Cryptographic Sin: A Hardcoded Zero IV in AES-CFB8
 

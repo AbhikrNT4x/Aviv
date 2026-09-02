@@ -5,8 +5,6 @@ date: '2026-09-01'
 category: "Programming"
 author: "Abhikr"
 tags: ["CSS", "WebDev", "SvelteKit", "Design"]
-image: '/uploads/02478173-0d2d-4233-92c0-697e0da6da14.jpg'
-imageAlt: "Liquid glass UI mockup"
 published: true
 featured: false
 ---

@@ -5,8 +5,6 @@ date: '2022-09-16'
 category: "Security"
 author: "Abhikr"
 tags: ["Fireship", "Cybersecurity", "Hacking", "Social Engineering", "Uber"]
-image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Abstract glowing security circuits"
 published: true
 featured: false
 ---
@@ -16,10 +14,6 @@ Welcome back to The Code Report. If you have ever felt bad about committing a mi
 In September 2022, ride-sharing titan Uber, a company with thousands of elite software engineers and a multi-million-dollar cybersecurity budget, was completely breached.
 
 The attacker did not deploy a sophisticated kernel zero-day. He was an eighteen-year-old associated with the Lapsus$ hacking collective, armed with nothing more than a purchased password, an automated push notification script, and a WhatsApp chat window.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/5h3jV9aZ_1Y" title="Uber Hack Analysis" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## Step 1: MFA Fatigue (Push Bombing)
 

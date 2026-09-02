@@ -4,8 +4,6 @@ description: 'The reverse engineering ideas mentioned in this article are for le
 date: '2018-02-28'
 category: 'Reverse Engineering'
 tags: ['Software License', 'Reverse Engineering', 'Static Analysis', 'macOS']
-image: '/images/categories/reverse-engineering.svg'
-imageAlt: 'Software Licensing Analysis'
 author: "Abhikr"
 published: true
 featured: true

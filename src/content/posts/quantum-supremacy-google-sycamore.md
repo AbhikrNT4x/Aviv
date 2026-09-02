@@ -5,17 +5,11 @@ date: '2019-11-20'
 category: "Programming"
 author: "Abhikr"
 tags: ["Quantum Computing", "Research", "Algorithms", "Physics"]
-image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Quantum physics light wave interference"
 published: true
 featured: false
 ---
 
 In late 2019, the quantum computing community had its biggest public milestone since Peter Shor formulated his famous prime factorisation algorithm back in 1994. Google's Quantum Artificial Intelligence lab published their peer-reviewed paper in Nature, claiming they had reached quantum supremacy with a 53-qubit superconducting chip named Sycamore.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/-ZNEzzDcllU" title="Quantum Supremacy Explained" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 According to Google's researchers, Sycamore performed a benchmark calculation in 200 seconds that would take the world's most powerful classical supercomputer, Summit at Oak Ridge National Laboratory, approximately 10,000 years to execute.
 

@@ -278,21 +278,6 @@
 					</div>
 				</header>
 
-				<!-- Featured Image -->
-				{#if post.image && !post.image.endsWith('.svg')}
-					<div class="article-featured-image">
-						<img
-							src={post.image}
-							alt={post.imageAlt ?? translatedPost.title}
-							class="lightboxable"
-							onerror={(e) => {
-								const el = e.currentTarget as HTMLImageElement;
-								const wrapper = el.closest('.article-featured-image') as HTMLElement | null;
-								if (wrapper) wrapper.style.display = 'none';
-							}}
-						/>
-					</div>
-				{/if}
 
 				<!-- Translation Notice -->
 				{#if languageStore.currentLanguage !== 'en'}
@@ -510,19 +495,19 @@
 	}
 
 	.article-title {
-		font-size: clamp(28px, 5vw, 48px);
+		font-size: clamp(28px, 4vw, 42px);
 		font-weight: 700;
-		line-height: 1.15;
-		letter-spacing: -1px;
+		line-height: 1.25;
+		letter-spacing: -0.02em;
 		color: var(--md-sys-color-on-surface);
-		max-width: 20ch;
+		max-width: 36ch;
 	}
 
 	.article-description {
-		font-size: 18px;
-		line-height: 1.6;
+		font-size: 17px;
+		line-height: 1.65;
 		color: var(--md-sys-color-on-surface-variant);
-		max-width: 60ch;
+		max-width: 65ch;
 	}
 
 	.article-meta {

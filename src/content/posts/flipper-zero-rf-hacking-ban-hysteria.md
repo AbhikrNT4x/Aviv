@@ -5,8 +5,6 @@ date: '2024-01-28'
 category: "Security"
 author: "Abhikr"
 tags: ["Fireship", "Hardware", "Hacking", "Radio", "Gadgets", "Cybersecurity"]
-image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Futuristic digital security padlock circuit"
 published: true
 featured: false
 ---
@@ -20,10 +18,6 @@ According to sensationalized viral videos, teenagers armed with this $169 device
 Governments panicked. The Canadian government announced plans to ban the importation and sale of the device entirely, Brazilian customs seized shipments, and Amazon banned it from their marketplace.
 
 Here is the fair dinkum reality of what the Flipper Zero actually does.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/1Vd_k_7820Q" title="Flipper Zero Hardware Breakdown" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## The Hardware Under the Hood
 

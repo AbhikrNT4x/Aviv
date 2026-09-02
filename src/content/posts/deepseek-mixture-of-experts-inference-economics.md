@@ -5,17 +5,11 @@ date: '2025-02-17'
 category: "AI"
 author: "Abhikr"
 tags: ["AI", "DeepSeek", "Machine Learning", "Hardware", "Architecture"]
-image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Neural network artificial intelligence visualization"
 published: true
 featured: false
 ---
 
 In early 2025, the global technology sector experienced a seismic economic shockwave. For two years, Silicon Valley giants had asserted that achieving state-of-the-art frontier artificial intelligence necessitated tens of billions of dollars in capital expenditure, hundreds of thousands of high-end NVIDIA H100 GPUs, and massive dedicated nuclear-powered data centres.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/Gde8Vw24k9Y" title="DeepSeek Architecture and Model Breakdown" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 Then a relatively small research team named DeepSeek dropped DeepSeek-V3 and the reasoning-focused DeepSeek-R1.
 

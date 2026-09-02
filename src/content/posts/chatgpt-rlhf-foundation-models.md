@@ -5,17 +5,11 @@ date: '2022-12-05'
 category: "AI"
 author: "Abhikr"
 tags: ["AI", "LLM", "Machine Learning", "Transformers", "Python"]
-image: 'https://images.unsplash.com/photo-1677442136019-21780efad99a?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Futuristic artificial intelligence glowing brain circuit"
 published: true
 featured: false
 ---
 
 On November 30, 2022, OpenAI quietly released a research preview with a minimalist chat interface and a short blog post. Within five days, over one million users had signed up. Within two months, it surpassed one hundred million active monthly users, making it the fastest-growing consumer application in technological history.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/5h3jV9aZ_1Y" title="ChatGPT and Large Language Models" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 That system, of course, was ChatGPT.
 

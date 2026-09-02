@@ -65,10 +65,8 @@ export const posts: Post[] = Object.entries(markdownFiles).map(
 			category: metadata.category || 'Uncategorized',
 			tags: safeTags,
 			readingTime: computeReadingTime(resolver),
-			image:
-				metadata.image ||
-				`/images/categories/${(metadata.category || 'programming').toLowerCase()}.svg`,
-			imageAlt: metadata.imageAlt || metadata.title || 'Cover image',
+			image: metadata.image || '',
+			imageAlt: metadata.imageAlt || '',
 			author: metadata.author || 'Abhikr',
 			published: metadata.published !== false,
 			featured: metadata.featured === true

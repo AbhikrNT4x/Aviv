@@ -5,8 +5,6 @@ date: '2021-10-06'
 category: "Security"
 author: "Abhikr"
 tags: ["Fireship", "Hacking", "Cybersecurity", "Tech News", "Twitch"]
-image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Modern glowing datacenter server racks"
 published: true
 featured: false
 ---
@@ -14,10 +12,6 @@ featured: false
 Welcome back to The Code Report. In October 2021, Amazon-owned live streaming giant Twitch experienced what security engineers describe as the ultimate worst-case scenario: an anonymous user on 4chan posted a 128-gigabyte magnet torrent link with the caption "Part One of Twitch.tv".
 
 And it was not just a handful of user passwords or email lists. It was literally the entire company's technological history, dumped onto the open internet for anyone to download.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/4duqI8WyfqE" title="Twitch Source Code Leak Breakdown" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## What Was Inside the 128GB Archive?
 

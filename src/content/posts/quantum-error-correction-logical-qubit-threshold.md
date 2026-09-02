@@ -5,8 +5,6 @@ date: '2025-05-12'
 category: "Programming"
 author: "Abhikr"
 tags: ["Quantum Computing", "Research", "Physics", "Computer Science", "Hardware"]
-image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Futuristic glowing quantum computing lasers and optics"
 published: true
 featured: false
 ---
@@ -18,10 +16,6 @@ You could build a chip with 50 or 100 physical qubits, but because quantum state
 To build a computer capable of simulating complex molecular proteins or executing Shor's factorisation algorithm, you need Quantum Error Correction (QEC) to forge clean, error-free logical qubits out of ensembles of noisy physical qubits.
 
 In mid-2025, that elusive threshold was officially crossed.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/-ZNEzzDcllU" title="Quantum Computing Breakthrough Explained" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 ## Neutral Atom Arrays: Shuffling Atoms with Optical Tweezers
 

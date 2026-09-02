@@ -5,17 +5,11 @@ date: '2020-12-16'
 category: "Security"
 author: "Abhikr"
 tags: ["Cybersecurity", "Supply Chain", "Reverse Engineering", "Incident Response"]
-image: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80'
-imageAlt: "Cybersecurity digital network connection points"
 published: true
 featured: false
 ---
 
 In December 2020, cybersecurity firm FireEye made a startling disclosure: foreign threat actors had stolen their proprietary red-teaming toolsets. But the real bombshell dropped a couple of days later when investigators traced the initial intrusion back through an IT management software platform used by thousands of Fortune 500 companies and government agencies worldwide: SolarWinds Orion.
-
-<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
-  <iframe src="https://www.youtube-nocookie.com/embed/7aW1JbU2f68" title="SolarWinds Attack Explained" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
 
 The attack, dubbed Sunburst (tracked as UNC2452 or APT29), went down as one of the most disciplined, stealthy supply chain operations in modern computing history.
 

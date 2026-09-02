@@ -5,8 +5,6 @@ date: '2026-09-01'
 category: "Linux"
 author: "Abhikr"
 tags: ["Linux", "Terminal", "Zsh", "DevOps"]
-image: '/uploads/57d838c1-258d-4b9a-b745-ada5f8ae2012.jpg'
-imageAlt: "Linux terminal setup"
 published: true
 featured: false
 ---
