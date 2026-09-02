@@ -54,6 +54,7 @@
 					class="article-thumbnail"
 					loading="lazy"
 					decoding="async"
+					onerror={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
 				/>
 			{/if}
 			<div class="card-image-overlay">

@@ -11,8 +11,6 @@
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getRelatedPosts } from '$lib/data/posts';
 	import { languageStore } from '$lib/stores/language.svelte';
-	import { onMount } from 'svelte';
-	import defaultAvatar from '$lib/assets/giphy.gif';
 	import { SITE_URL, SITE_OG_IMAGE } from '$lib/config';
 
 	interface Heading {
@@ -52,28 +50,100 @@
 		}
 	});
 
-	onMount(() => {
-		// Extract headings from rendered article
-		const articleEl = document.getElementById('article-content');
-		if (articleEl) {
-			const els = articleEl.querySelectorAll('h2, h3, h4');
-			headings = Array.from(els).map((el) => {
-				if (!el.id) {
-					el.id =
-						el.textContent
-							?.toLowerCase()
-							.replace(/\s+/g, '-')
-							.replace(/[^\w-]/g, '') ?? '';
-				}
-				return {
-					id: el.id,
-					text: el.textContent ?? '',
-					level: Number(el.tagName.replace('H', ''))
-				};
-			});
-		}
+	// Re-run whenever the article slug changes (client-side navigation reuses this component).
+	// onMount only fires once on first mount — $effect re-runs on every slug change, keeping
+	// the TOC headings, copy buttons, reading progress, and scroll listener in sync.
+	$effect(() => {
+		// Depend on post.slug so this re-runs on every article navigation
+		const _slug = post.slug;
 
-		// Reading progress bar
+		// Use a microtask to let Svelte flush the new <Content /> into the DOM first
+		const frame = requestAnimationFrame(() => {
+			// Extract headings from newly rendered article
+			const articleEl = document.getElementById('article-content');
+			if (articleEl) {
+				const els = articleEl.querySelectorAll('h2, h3, h4');
+				headings = Array.from(els).map((el) => {
+					if (!el.id) {
+						el.id =
+							el.textContent
+								?.toLowerCase()
+								.replace(/\s+/g, '-')
+								.replace(/[^\w-]/g, '') ?? '';
+					}
+					return {
+						id: el.id,
+						text: el.textContent ?? '',
+						level: Number(el.tagName.replace('H', ''))
+					};
+				});
+			}
+
+			// Reset reading progress for the new article
+			readingProgress = 0;
+
+			// Re-bind code block copy buttons (with HTTP fallback)
+			const copyBtns = document.querySelectorAll('.copy-btn');
+			copyBtns.forEach((btn) => {
+				btn.addEventListener('click', async () => {
+					const code = decodeURIComponent(btn.getAttribute('data-code') || '');
+					let success = false;
+
+					// Primary: modern Clipboard API
+					if (navigator.clipboard && window.isSecureContext) {
+						try {
+							await navigator.clipboard.writeText(code);
+							success = true;
+						} catch {
+							success = false;
+						}
+					}
+
+					// Fallback: execCommand (HTTP / older browsers)
+					if (!success) {
+						try {
+							const ta = document.createElement('textarea');
+							ta.value = code;
+							ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+							document.body.appendChild(ta);
+							ta.focus();
+							ta.select();
+							success = document.execCommand('copy');
+							document.body.removeChild(ta);
+						} catch {
+							success = false;
+						}
+					}
+
+					const textEl = btn.querySelector('.copy-text') as HTMLElement | null;
+					const iconEl = btn.querySelector('.material-symbols-rounded') as HTMLElement | null;
+
+					if (success) {
+						// Show floating tooltip
+						const tooltip = document.createElement('span');
+						tooltip.className = 'copy-tooltip';
+						tooltip.textContent = 'Copied!';
+						(btn as HTMLElement).style.position = 'relative';
+						btn.appendChild(tooltip);
+						setTimeout(() => tooltip.remove(), 1800);
+
+						if (textEl) textEl.textContent = 'Copied!';
+						if (iconEl) iconEl.textContent = 'check';
+						setTimeout(() => {
+							if (textEl) textEl.textContent = 'Copy';
+							if (iconEl) iconEl.textContent = 'content_copy';
+						}, 2000);
+					} else {
+						if (textEl) textEl.textContent = 'Failed';
+						setTimeout(() => {
+							if (textEl) textEl.textContent = 'Copy';
+						}, 2000);
+					}
+				});
+			});
+		});
+
+		// Reading progress bar — re-attach scroll listener for new article
 		const updateProgress = () => {
 			const article = document.getElementById('article-content');
 			if (!article) return;
@@ -91,68 +161,15 @@
 
 		window.addEventListener('scroll', updateProgress, { passive: true });
 
-		// Bind code block copy buttons (with HTTP fallback)
-		const copyBtns = document.querySelectorAll('.copy-btn');
-		copyBtns.forEach((btn) => {
-			btn.addEventListener('click', async () => {
-				const code = decodeURIComponent(btn.getAttribute('data-code') || '');
-				let success = false;
+		// Scroll to top on article change
+		window.scrollTo({ top: 0, behavior: 'instant' });
 
-				// Primary: modern Clipboard API
-				if (navigator.clipboard && window.isSecureContext) {
-					try {
-						await navigator.clipboard.writeText(code);
-						success = true;
-					} catch {
-						success = false;
-					}
-				}
-
-				// Fallback: execCommand (HTTP / older browsers)
-				if (!success) {
-					try {
-						const ta = document.createElement('textarea');
-						ta.value = code;
-						ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
-						document.body.appendChild(ta);
-						ta.focus();
-						ta.select();
-						success = document.execCommand('copy');
-						document.body.removeChild(ta);
-					} catch {
-						success = false;
-					}
-				}
-
-				const textEl = btn.querySelector('.copy-text') as HTMLElement | null;
-				const iconEl = btn.querySelector('.material-symbols-rounded') as HTMLElement | null;
-
-				if (success) {
-					// Show floating tooltip
-					const tooltip = document.createElement('span');
-					tooltip.className = 'copy-tooltip';
-					tooltip.textContent = 'Copied!';
-					(btn as HTMLElement).style.position = 'relative';
-					btn.appendChild(tooltip);
-					setTimeout(() => tooltip.remove(), 1800);
-
-					if (textEl) textEl.textContent = 'Copied!';
-					if (iconEl) iconEl.textContent = 'check';
-					setTimeout(() => {
-						if (textEl) textEl.textContent = 'Copy';
-						if (iconEl) iconEl.textContent = 'content_copy';
-					}, 2000);
-				} else {
-					if (textEl) textEl.textContent = 'Failed';
-					setTimeout(() => {
-						if (textEl) textEl.textContent = 'Copy';
-					}, 2000);
-				}
-			});
-		});
-
-		return () => window.removeEventListener('scroll', updateProgress);
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener('scroll', updateProgress);
+		};
 	});
+
 </script>
 
 <svelte:head>
@@ -242,11 +259,7 @@
 					<div class="article-meta">
 						<div class="meta-author">
 							<div class="author-avatar-sm" aria-hidden="true">
-								<img
-									src={defaultAvatar}
-									alt={post.author}
-									style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"
-								/>
+								<span class="author-initial">{(post.author ?? 'A')[0].toUpperCase()}</span>
 							</div>
 							<span class="title-small">{post.author}</span>
 						</div>
@@ -272,6 +285,11 @@
 							src={post.image}
 							alt={post.imageAlt ?? translatedPost.title}
 							class="lightboxable"
+							onerror={(e) => {
+								const el = e.currentTarget as HTMLImageElement;
+								const wrapper = el.closest('.article-featured-image') as HTMLElement | null;
+								if (wrapper) wrapper.style.display = 'none';
+							}}
 						/>
 					</div>
 				{/if}
@@ -321,7 +339,9 @@
 								prevPost.title,
 								prevPost.description
 							)}
-							<a href={`/articles/${prevPost.slug}`} class="nav-article nav-prev">
+							<!-- data-sveltekit-reload forces a full page load so the article component
+							     fully remounts, preventing stale content and View Transition bleed -->
+							<a href={`/articles/${prevPost.slug}`} class="nav-article nav-prev" data-sveltekit-reload>
 								<SFIcon name="arrowRight" size={16} class="icon-flip" />
 								<div>
 									<span class="nav-label label-small"
@@ -339,7 +359,7 @@
 								nextPost.title,
 								nextPost.description
 							)}
-							<a href={`/articles/${nextPost.slug}`} class="nav-article nav-next">
+							<a href={`/articles/${nextPost.slug}`} class="nav-article nav-next" data-sveltekit-reload>
 								<div>
 									<span class="nav-label label-small"
 										>{languageStore.t.articleDetail.nextArticle}</span
@@ -530,6 +550,11 @@
 		color: white;
 		font-size: 13px;
 		font-weight: 700;
+	}
+
+	.author-initial {
+		line-height: 1;
+		user-select: none;
 	}
 
 	.meta-sep {
