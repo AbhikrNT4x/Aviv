@@ -139,17 +139,19 @@
 			{/if}
 		</div>
 	{:else}
-		<!-- Sign in button -->
-		<a
-			href="/write/login"
-			data-sveltekit-reload
-			class="signin-btn"
-			title="Sign in to write"
-			aria-label="Sign in"
-		>
-			<span class="material-symbols-rounded" aria-hidden="true">login</span>
-			<span class="signin-label">Sign in</span>
-		</a>
+		{#if $page.data.devMode}
+			<!-- Sign in button — only visible in dev mode (PRIVATE_DEV_MODE=true) -->
+			<a
+				href="/write/login"
+				data-sveltekit-reload
+				class="signin-btn"
+				title="Sign in to write"
+				aria-label="Sign in"
+			>
+				<span class="material-symbols-rounded" aria-hidden="true">login</span>
+				<span class="signin-label">Sign in</span>
+			</a>
+		{/if}
 	{/if}
 
 	<!-- Mobile menu button -->

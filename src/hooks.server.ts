@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit';
 import { createSupabaseServerClient } from '$lib/supabase.server';
+import { PRIVATE_DEV_MODE } from '$env/static/private';
 
 /**
  * SvelteKit server hook — runs before EVERY request.
@@ -65,6 +66,14 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	if (isLoginRoute) {
+		// ── Dev-only guard: block login page in production ──
+		// PRIVATE_DEV_MODE must be explicitly set to 'true' in .env.local.
+		// In production (where the env var is absent) this returns a hard 404
+		// so even direct URL navigation to /write/login is blocked.
+		if (PRIVATE_DEV_MODE !== 'true') {
+			return new Response('Not Found', { status: 404 });
+		}
+
 		// Login page: use fast local getSession() — no network call.
 		// We only need to know if a cookie exists to redirect logged-in users.
 		// The login action itself will call signInWithPassword() which validates.

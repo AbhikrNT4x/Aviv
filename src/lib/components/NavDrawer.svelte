@@ -136,10 +136,13 @@
 				</form>
 			</div>
 		{:else}
-			<a href="/write/login" data-sveltekit-reload class="drawer-link" onclick={onClose}>
-				<span class="material-symbols-rounded" aria-hidden="true">login</span>
-				<span>Sign In</span>
-			</a>
+			{#if $page.data.devMode}
+				<!-- Sign In link — only visible in dev mode (PRIVATE_DEV_MODE=true) -->
+				<a href="/write/login" data-sveltekit-reload class="drawer-link" onclick={onClose}>
+					<span class="material-symbols-rounded" aria-hidden="true">login</span>
+					<span>Sign In</span>
+				</a>
+			{/if}
 		{/if}
 	</div>
 </nav>
