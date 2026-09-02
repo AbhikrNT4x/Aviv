@@ -53,12 +53,21 @@
 	.app-bar__container {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: center;
 		width: 100%;
-		max-width: var(--max-width);
+		max-width: var(--nav-max-width, 1440px);
 		margin-inline: auto;
 		padding-inline: var(--space-6);
-		gap: 12px;
+		gap: 8px;
+		box-sizing: border-box;
+	}
+
+	@media (max-width: 1080px) {
+		.app-bar__container {
+			justify-content: space-between;
+			padding-inline: var(--space-4);
+			gap: 8px;
+		}
 	}
 
 	@media (max-width: 768px) {
@@ -69,8 +78,23 @@
 			top: 6px;
 		}
 		.app-bar__container {
-			padding-inline: 14px;
-			gap: 8px;
+			justify-content: space-between;
+			padding-inline: 12px;
+			gap: 6px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.app-bar {
+			top: 8px;
+		}
+		.app-bar.scrolled {
+			top: 5px;
+		}
+		.app-bar__container {
+			justify-content: space-between;
+			padding-inline: 8px;
+			gap: 6px;
 		}
 	}
 </style>

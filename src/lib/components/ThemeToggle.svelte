@@ -71,4 +71,20 @@
 		background: #ffffff;
 		color: #000000;
 	}
+
+	@media (max-width: 480px) {
+		.toggle-track {
+			width: 38px;
+			height: 20px;
+		}
+		.toggle-thumb {
+			top: 2px;
+			left: 2px;
+			width: 16px;
+			height: 16px;
+		}
+		.dark .toggle-thumb {
+			transform: translateX(18px);
+		}
+	}
 </style>

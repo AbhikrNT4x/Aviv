@@ -461,16 +461,25 @@
 		color: var(--md-sys-color-on-surface-variant);
 	}
 
-	/* Mobile */
+	@media (max-width: 1280px) {
+		.search-trigger {
+			width: 120px;
+		}
+		.cmd-shortcut {
+			display: none;
+		}
+	}
+
+	/* Mobile & Tablet */
 	@media (max-width: 768px) {
 		.nav-island {
-			height: 40px;
-			padding: 3px 6px;
+			height: 38px;
+			padding: 2px 6px;
 			gap: 4px;
 		}
 		.search-trigger {
-			width: 34px;
-			height: 34px;
+			width: 32px;
+			height: 32px;
 			padding-inline: 0;
 			justify-content: center;
 			background: transparent;
@@ -479,11 +488,38 @@
 		.search-placeholder, .cmd-shortcut, .action-divider, .write-label, .signin-label {
 			display: none !important;
 		}
-		.write-btn, .signin-btn { padding: 5px 8px; }
-		.icon-btn { width: 32px; height: 32px; }
+		.write-btn, .signin-btn {
+			padding: 0;
+			width: 32px;
+			height: 32px;
+			min-width: 32px;
+			justify-content: center;
+			border-radius: 50%;
+		}
+		.avatar-btn {
+			width: 30px;
+			height: 30px;
+		}
+		.avatar-initial {
+			font-size: 13px;
+		}
+		.icon-btn {
+			width: 30px;
+			height: 30px;
+		}
 	}
 
-	@media (min-width: 769px) {
+	@media (max-width: 480px) {
+		.nav-island {
+			padding: 2px 4px;
+			gap: 3px;
+		}
+		.github-btn {
+			display: none;
+		}
+	}
+
+	@media (min-width: 1081px) {
 		.menu-btn { display: none; }
 	}
 </style>

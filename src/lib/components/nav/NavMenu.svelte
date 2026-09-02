@@ -61,7 +61,7 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		padding: 6px 14px;
+		padding: 6px 12px;
 		height: 34px;
 		border-radius: var(--md-sys-shape-corner-full);
 		font-size: 13px;
@@ -88,7 +88,14 @@
 		box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 1280px) {
+		.nav-link {
+			padding: 6px 9px;
+			font-size: 12.5px;
+		}
+	}
+
+	@media (max-width: 1080px) {
 		.nav-island--menu {
 			display: none;
 		}

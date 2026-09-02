@@ -158,7 +158,7 @@
 		}
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 1280px) {
 		.nav-island--glass-slider {
 			display: none;
 		}

@@ -4,7 +4,9 @@
 
 <a href="/" class="nav-island nav-island--brand" aria-label="Abhikr's Notebook – Home">
 	<img src={logo} alt="Logo" class="logo-img" />
-	<span class="logo-text">Abhikr's Notebook</span>
+	<span class="logo-text">
+		<span class="logo-name">Abhikr's</span> <span class="logo-sub">Notebook</span>
+	</span>
 </a>
 
 <style>
@@ -53,13 +55,30 @@
 		white-space: nowrap;
 	}
 
+	@media (max-width: 640px) {
+		.logo-sub {
+			display: none;
+		}
+	}
+
 	@media (max-width: 768px) {
 		.nav-island {
-			height: 40px;
-			padding-inline: 12px;
+			height: 38px;
+			padding-inline: 10px;
+			gap: 6px;
+		}
+		.logo-img {
+			width: 20px;
+			height: 20px;
 		}
 		.logo-text {
-			font-size: 14px;
+			font-size: 13.5px;
+		}
+	}
+
+	@media (max-width: 360px) {
+		.nav-island {
+			padding-inline: 8px;
 		}
 	}
 </style>

@@ -227,6 +227,16 @@
 		}
 	}
 
+	@media (max-width: 480px) {
+		.lang-btn {
+			width: 30px;
+			height: 30px;
+		}
+		.lang-dropdown {
+			right: -10px;
+		}
+	}
+
 	@keyframes popover-in {
 		from {
 			opacity: 0;

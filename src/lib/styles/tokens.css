@@ -106,6 +106,7 @@
 
 	/* ── Layout ── */
 	--max-width: 1200px;
+	--nav-max-width: 1440px;
 	--nav-height: 56px;
 	--content-width: 760px;
 
