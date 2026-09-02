@@ -9,3 +9,4 @@ export const SITE_DESCRIPTION =
 export const SITE_AUTHOR = 'Abhikr';
 export const SITE_TWITTER = ''; // e.g. '@yourtwitterhandle'
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.png`;
+export const SITE_GITHUB = 'https://github.com/dotnetqzz'; // your GitHub profile URL
