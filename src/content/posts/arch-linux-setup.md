@@ -4,9 +4,14 @@ description: 'How to bootstrap a minimal, fast, and secure Arch Linux installati
 date: '2026-05-15'
 category: 'Linux'
 tags: ['Linux', 'Arch', 'Wayland']
-image: '/assets/Screenshot 2026-07-08 161543.png'
+image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1200&q=80'
+imageAlt: 'Linux command line terminal setup'
 published: true
 ---
+
+<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
+  <iframe src="https://www.youtube-nocookie.com/embed/rv3Yq-B8qp4" title="Arch Linux Installation and Setup" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
 
 ## The Philosophy of Arch
 

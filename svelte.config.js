@@ -102,13 +102,14 @@ const config = {
 				'img-src': [
 					'self',
 					'data:',
+					'https:',
 					'https://*.youtube.com',
 					'https://*.google.com',
 					'https://*.gstatic.com',
 					'https://*.googleapis.com'
 				],
 				'font-src': ['self', 'data:', 'https://fonts.gstatic.com', 'https://*.gstatic.com'],
-				'frame-src': ['self', 'https://*.youtube.com', 'https://*.google.com'],
+				'frame-src': ['self', 'https://*.youtube.com', 'https://*.youtube-nocookie.com', 'https://*.google.com'],
 				'connect-src': [
 					'self',
 					'https://*.googleapis.com',

@@ -4,10 +4,15 @@ description: "A deep dive into how Rust's ownership model forces you to design b
 date: '2026-06-28'
 category: 'Programming'
 tags: ['Rust', 'Systems', 'Programming']
-image: '/assets/Screenshot 2026-07-08 000442.png'
+image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80'
+imageAlt: 'Systems programming code syntax on dark screen'
 published: true
 featured: true
 ---
+
+<div class="video-container" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:16px;margin:2rem 0;box-shadow:0 8px 24px rgba(0,0,0,0.25);">
+  <iframe src="https://www.youtube-nocookie.com/embed/5C_HPTJg5ek" title="Rust in 100 Seconds" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
 
 ## The Fear of the Borrow Checker
 
