@@ -10,7 +10,17 @@
 
 	let { title, slug, description = '' }: Props = $props();
 
-	const articleUrl = $derived(`${SITE_URL}/articles/${slug}`);
+	const cleanBaseUrl = (SITE_URL || '').replace(/\/+$/, '');
+	const articlePath = `/articles/${slug}`;
+	const fallbackUrl = `${cleanBaseUrl}${articlePath}`;
+
+	let articleUrl = $state(fallbackUrl);
+
+	$effect(() => {
+		if (typeof window !== 'undefined' && window.location?.origin) {
+			articleUrl = `${window.location.origin}${articlePath}`;
+		}
+	});
 
 	const encodedUrl = $derived(encodeURIComponent(articleUrl));
 	const encodedTitle = $derived(encodeURIComponent(title));
