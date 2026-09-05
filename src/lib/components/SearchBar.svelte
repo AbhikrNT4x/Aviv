@@ -151,7 +151,7 @@
 					</ul>
 				{:else}
 					<div class="search-hint">
-						<p>Spotlight Search — Type to search Android, Linux, AI or System Architecture</p>
+						<p>Spotlight Search: Type to search Android, Linux, AI or System Architecture</p>
 					</div>
 				{/if}
 			</div>

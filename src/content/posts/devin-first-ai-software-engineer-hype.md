@@ -3,7 +3,7 @@ title: "Devin the AI Software Engineer: The Hype, the Demos, and the Reality Che
 description: "Welcome to The Code Report: Cognition AI introduced Devin, the world's first autonomous AI software engineer, setting off global existential dread before internet sleuths unpacked the demo."
 date: '2024-03-12'
 category: "AI"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Fireship", "AI", "Devin", "Software Engineering", "Startups"]
 published: true
 featured: false

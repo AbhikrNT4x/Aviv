@@ -40,7 +40,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.categoriesPage.title} — Abhikr's Notebook</title>
+	<title>{languageStore.t.categoriesPage.title} | Native Internals</title>
 	<meta name="description" content={languageStore.t.categoriesPage.description} />
 </svelte:head>
 

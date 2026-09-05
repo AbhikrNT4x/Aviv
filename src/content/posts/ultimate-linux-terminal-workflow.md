@@ -3,7 +3,7 @@ title: "The Ultimate Linux Terminal Workflow for Engineers"
 description: "Master the command line with Zsh, Tmux, Neovim, and modern CLI tools like ripgrep and fzf."
 date: '2026-09-01'
 category: "Linux"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Linux", "Terminal", "Zsh", "DevOps"]
 published: true
 featured: false

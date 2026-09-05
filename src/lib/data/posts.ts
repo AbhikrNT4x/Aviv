@@ -73,7 +73,7 @@ export const posts: Post[] = Object.entries(markdownFiles).map(
 			readingTime: computeReadingTime(rawContent, metadata.readingTime),
 			image: metadata.image || '',
 			imageAlt: metadata.imageAlt || '',
-			author: metadata.author || 'Abhikr',
+			author: metadata.author || 'Native Internals',
 			published: metadata.published !== false,
 			featured: metadata.featured === true
 		};

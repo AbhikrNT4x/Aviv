@@ -210,7 +210,7 @@
 </script>
 
 <svelte:head>
-	<title>{frontmatter.title ? `${frontmatter.title} — Writer` : 'Iris Writer'}</title>
+	<title>{frontmatter.title ? `${frontmatter.title} - Writer` : 'Iris Writer'}</title>
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

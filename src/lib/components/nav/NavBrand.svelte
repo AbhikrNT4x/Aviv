@@ -1,11 +1,11 @@
 <script lang="ts">
-	import logo from '$lib/assets/logo.png';
+	import logo from '$lib/assets/logo1.png';
 </script>
 
-<a href="/" class="nav-island nav-island--brand" aria-label="Abhikr's Notebook – Home">
+<a href="/" class="nav-island nav-island--brand" aria-label="Native Internals - Home">
 	<img src={logo} alt="Logo" class="logo-img" />
 	<span class="logo-text">
-		<span class="logo-name">Abhikr's</span> <span class="logo-sub">Notebook</span>
+		<span class="logo-name">Native</span> <span class="logo-sub">Internals</span>
 	</span>
 </a>
 

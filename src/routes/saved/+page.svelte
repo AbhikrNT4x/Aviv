@@ -15,7 +15,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.savedPage.title} — Abhikr's Notebook</title>
+	<title>{languageStore.t.savedPage.title} | Native Internals</title>
 	<meta name="description" content={languageStore.t.savedPage.description} />
 	<meta name="robots" content="noindex" />
 </svelte:head>

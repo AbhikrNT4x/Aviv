@@ -3,7 +3,7 @@ title: "Quantum Supremacy Claims: Unpacking Google Sycamore and Random Circuit S
 description: "Examining Google's landmark 53-qubit Sycamore quantum processor benchmark, the IBM rebuttal, and what programmable quantum devices mean for classical algorithms."
 date: '2019-11-20'
 category: "Programming"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Quantum Computing", "Research", "Algorithms", "Physics"]
 published: true
 featured: false

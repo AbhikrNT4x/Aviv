@@ -1,5 +1,5 @@
 /**
- * Search store – manages search overlay state and query/results.
+ * Search store - manages search overlay state and query/results.
  * Uses Svelte 5 runes.
  */
 

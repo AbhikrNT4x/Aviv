@@ -1,5 +1,5 @@
 /**
- * Theme store – manages dark/light mode with system-preference detection
+ * Theme store - manages dark/light mode with system-preference detection
  * and localStorage persistence. Uses Svelte 5 runes.
  */
 

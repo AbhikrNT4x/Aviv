@@ -3,7 +3,7 @@ title: "Crossing the Fault-Tolerant Threshold: Neutral Atoms and 100 Logical Qub
 description: "How Harvard, QuEra, and major research labs crossed the physical-to-logical quantum error correction boundary, turning fragile noise into fault-tolerant algorithmic computation."
 date: '2025-05-12'
 category: "Programming"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Quantum Computing", "Research", "Physics", "Computer Science", "Hardware"]
 published: true
 featured: false

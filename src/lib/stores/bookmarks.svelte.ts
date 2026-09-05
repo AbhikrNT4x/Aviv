@@ -1,5 +1,5 @@
 /**
- * Bookmarks store – persists article slugs to localStorage.
+ * Bookmarks store - persists article slugs to localStorage.
  * Uses Svelte 5 runes.
  */
 

@@ -1,17 +1,14 @@
 <script lang="ts">
 	import Hero from '$lib/components/Hero.svelte';
 	import ArticleCard from '$lib/components/ArticleCard.svelte';
-	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getPublishedPosts } from '$lib/data/posts';
 	import { friends } from '$lib/data/friends';
-	import { getFeaturedProjects } from '$lib/data/projects';
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { goto } from '$app/navigation';
 
 	const posts = getPublishedPosts();
 	const latestPosts = posts.slice(0, 6);
-	const featuredProjects = getFeaturedProjects();
 
 	function handleCategoryClick(slug: string) {
 		goto(`/articles?category=${slug}`);
@@ -19,15 +16,15 @@
 </script>
 
 <svelte:head>
-	<title>Abhikr's Notebook — Engineering & Software Design</title>
+	<title>Native Internals | Engineering & Software Design</title>
 	<meta
 		name="description"
-		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by Abhikr."
+		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by Native Internals."
 	/>
-	<meta property="og:title" content="Abhikr's Notebook — Engineering & Software Design" />
+	<meta property="og:title" content="Native Internals | Engineering & Software Design" />
 	<meta
 		property="og:description"
-		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by Abhikr."
+		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by Native Internals."
 	/>
 	<meta property="og:type" content="website" />
 </svelte:head>
@@ -124,34 +121,6 @@
 	</div>
 </section>
 
-<!-- Featured Projects -->
-<section class="section" id="projects" aria-labelledby="projects-heading">
-	<div class="container">
-		<div class="section-header">
-			<div class="section-label">
-				<SFIcon name="projects" size={15} />
-				<span class="label-medium">{languageStore.t.home.projectsBadge}</span>
-			</div>
-			<h2 class="headline-medium" id="projects-heading">{languageStore.t.home.projectsTitle}</h2>
-			<p class="body-large section-desc">
-				{languageStore.t.projectsPage.description}
-			</p>
-		</div>
-
-		<div class="projects-grid">
-			{#each featuredProjects as project, i}
-				<ProjectCard {project} index={i} />
-			{/each}
-		</div>
-
-		<div class="section-cta">
-			<a href="/projects" class="btn-outlined-primary">
-				<span>{languageStore.t.home.viewAllProjects}</span>
-				<SFIcon name="arrowRight" size={15} />
-			</a>
-		</div>
-	</div>
-</section>
 
 <style>
 	/* Section header pattern */
@@ -342,12 +311,5 @@
 		.friend-tags {
 			display: none;
 		}
-	}
-
-	/* Projects */
-	.projects-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-		gap: var(--space-6);
 	}
 </style>

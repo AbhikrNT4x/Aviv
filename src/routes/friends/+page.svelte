@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-	<title>Friends & Webring — Abhikr's Notebook</title>
+	<title>Friends & Webring | Native Internals</title>
 	<meta
 		name="description"
 		content="A curated list of friends, fellow developers, and recommended technical blogs."

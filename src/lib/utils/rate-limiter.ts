@@ -42,7 +42,7 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): Ra
 	const entry = store.get(key);
 
 	if (!entry || now > entry.resetAt) {
-		// First request or window expired — reset
+		// First request or window expired - reset
 		store.set(key, { count: 1, resetAt: now + windowMs });
 		return { allowed: true, remaining: limit - 1, retryAfterSeconds: 0 };
 	}

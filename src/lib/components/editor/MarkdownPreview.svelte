@@ -6,14 +6,14 @@
 	let { frontmatter, blocks }: { frontmatter: Frontmatter; blocks: Block[] } = $props();
 
 	// ── Lazy-load marked only when this component mounts ──
-	// This keeps ~40KB out of the main JS bundle — only downloaded when
+	// This keeps ~40KB out of the main JS bundle - only downloaded when
 	// the user actually opens the preview panel.
 	let markedReady = $state(false);
 	let html = $state('');
 	let markedParse: ((src: string) => string) | null = null;
 
 	onMount(async () => {
-		// Dynamic import — marked is code-split into its own chunk
+		// Dynamic import - marked is code-split into its own chunk
 		const { marked } = await import('marked');
 		markedParse = (src: string) => marked.parse(src) as string;
 		markedReady = true;

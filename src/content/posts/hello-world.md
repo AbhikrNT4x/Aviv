@@ -1,9 +1,9 @@
 ---
 title: 'Hello World: My First Markdown Post'
-description: 'Testing out the new MDX-powered blog system in Iris Notebook.'
+description: 'Testing out the new MDX-powered blog system in Native Internals.'
 date: '2026-07-13'
 category: 'Notes'
-author: 'Iris'
+author: "Native Internals"
 tags: ['Markdown', 'SvelteKit', 'Test']
 image: '/assets/Screenshot 2026-07-06 161037.png'
 published: true

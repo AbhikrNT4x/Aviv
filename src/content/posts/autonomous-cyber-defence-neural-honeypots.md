@@ -3,7 +3,7 @@ title: "Autonomous Cyber Defence: How Neural Agents Detect Zero-Days in Real Tim
 description: "How machine-speed exploit generation forced the security industry to adopt autonomous defensive agents, generative honeypots, and eBPF kernel enforcement in late 2025."
 date: '2025-11-28'
 category: "Security"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Cybersecurity", "AI", "Networking", "Autonomous Systems", "Linux"]
 published: true
 featured: false

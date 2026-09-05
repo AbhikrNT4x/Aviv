@@ -3,7 +3,7 @@ title: "Animation: Liquid Glass and View Transitions"
 description: "How to craft fluid, 60fps micro-interactions and smooth page transitions using pure CSS and Svelte 5 runes."
 date: '2026-09-01'
 category: "Programming"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["CSS", "WebDev", "SvelteKit", "Design"]
 published: true
 featured: false

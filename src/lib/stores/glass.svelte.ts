@@ -1,5 +1,5 @@
 /**
- * Glass store – manages fluid UI transparency percentage (0% = Liquid Glass, 100% = Opaque)
+ * Glass store - manages fluid UI transparency percentage (0% = Liquid Glass, 100% = Opaque)
  * with real-time CSS variable interpolation and localStorage persistence using Svelte 5 runes.
  */
 

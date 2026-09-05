@@ -1,9 +1,9 @@
 <script lang="ts">
-	import logo from '$lib/assets/logo.png';
+	import logo from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { categories } from '$lib/data/categories';
-	import { SITE_GITHUB } from '$lib/config';
+	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -13,11 +13,11 @@
 		<div class="footer-inner">
 			<!-- Brand -->
 			<div class="footer-brand">
-				<a href="/" class="brand-link" aria-label="Abhikr's Notebook Home">
+				<a href="/" class="brand-link" aria-label="Native Internals Home">
 					<div class="brand-badge">
 						<img src={logo} alt="Logo" class="logo-img" />
 					</div>
-					<span class="brand-name">Abhikr's Notebook</span>
+					<span class="brand-name">Native Internals</span>
 				</a>
 				<p class="brand-tagline">
 					{languageStore.t.footer.tagline}
@@ -33,7 +33,6 @@
 						<li><a href="/articles">{languageStore.t.nav.articles}</a></li>
 						<li><a href="/categories">{languageStore.t.nav.categories ?? 'Categories'}</a></li>
 						<li><a href="/saved">{languageStore.t.nav.saved ?? 'Saved'}</a></li>
-						<li><a href="/projects">{languageStore.t.nav.projects}</a></li>
 						<li><a href="/friends">{languageStore.t.nav.friends ?? 'Friends'}</a></li>
 						<li><a href="/about">{languageStore.t.nav.about}</a></li>
 					</ul>
@@ -59,6 +58,12 @@
 							</a>
 						</li>
 						<li>
+							<a href={SITE_YOUTUBE} target="_blank" rel="noopener noreferrer">
+								<SFIcon name="youtube" size={14} />
+								<span>YouTube</span>
+							</a>
+						</li>
+						<li>
 							<a href="/rss.xml">
 								<SFIcon name="rss" size={14} />
 								<span>{languageStore.t.footer.rss}</span>
@@ -72,7 +77,7 @@
 		<hr class="divider" />
 
 		<div class="footer-bottom">
-			<p class="copyright">© {currentYear} Abhikr's Notebook. {languageStore.t.footer.copyright}</p>
+			<p class="copyright">© 2018-{currentYear} Native Internals. {languageStore.t.footer.copyright}</p>
 			<button
 				class="back-to-top liquid-glass"
 				onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

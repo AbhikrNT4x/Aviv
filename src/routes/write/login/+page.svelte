@@ -50,7 +50,7 @@
 </script>
 
 <svelte:head>
-	<title>{mode === 'login' ? 'Sign In' : 'Create Account'} — Iris Writer</title>
+	<title>{mode === 'login' ? 'Sign In' : 'Create Account'} - Iris Writer</title>
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 

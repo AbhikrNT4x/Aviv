@@ -8,10 +8,10 @@
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { loadMaterialComponents } from '$lib/utils/material';
 	import { onMount } from 'svelte';
-	import favicon from '$lib/assets/logo.png';
+	import favicon from '$lib/assets/logo1.png';
 	import { page } from '$app/stores';
 	import { onNavigate } from '$app/navigation';
-	import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TWITTER, SITE_OG_IMAGE } from '$lib/config';
+	import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_AUTHOR, SITE_TWITTER, SITE_OG_IMAGE } from '$lib/config';
 	import BackToTop from '$lib/components/BackToTop.svelte';
 
 	let { children } = $props();
@@ -20,7 +20,7 @@
 
 	onMount(async () => {
 		// Initialize theme, glass mode (client-side only)
-		// languageStore still initializes silently in English — the toggle UI has been removed
+		// languageStore still initializes silently in English - the toggle UI has been removed
 		themeStore.init();
 		glassStore.init();
 		languageStore.init();
@@ -66,7 +66,7 @@
 	<link rel="icon" href={favicon} />
 	<title>{SITE_NAME} Programming, Android, Linux, AI</title>
 	<meta name="description" content={SITE_DESCRIPTION} />
-	<meta name="author" content="Abhikr" />
+	<meta name="author" content={SITE_AUTHOR} />
 	<meta name="robots" content="index, follow" />
 
 	<!-- Canonical URL -->

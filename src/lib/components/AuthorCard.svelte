@@ -1,23 +1,25 @@
 <script lang="ts">
-	import defaultAvatar from '$lib/assets/logo.png';
+	import defaultAvatar from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
-	import { SITE_GITHUB } from '$lib/config';
+	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	interface Props {
 		name?: string;
 		avatar?: string;
 		bio?: string;
 		github?: string;
+		youtube?: string;
 		twitter?: string;
 		website?: string;
 		compact?: boolean;
 	}
 
 	let {
-		name = "Abhikr",
+		name = "Native Internals",
 		avatar = defaultAvatar,
 		bio = 'Android Security, Windows Security, SELinux, Linux System Internals & AI.',
 		github = SITE_GITHUB,
+		youtube = SITE_YOUTUBE,
 		twitter,
 		website,
 		compact = false
@@ -50,6 +52,17 @@
 					aria-label="GitHub"
 				>
 					<SFIcon name="github" size={16} />
+				</a>
+			{/if}
+			{#if youtube}
+				<a
+					href={youtube}
+					class="author-link"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="YouTube"
+				>
+					<SFIcon name="youtube" size={16} />
 				</a>
 			{/if}
 			{#if twitter}

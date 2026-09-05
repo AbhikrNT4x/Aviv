@@ -5,7 +5,7 @@
 
 /**
  * Converts a post title to a URL-safe slug.
- * Generated server-side — never trusts client-submitted slugs directly.
+ * Generated server-side - never trusts client-submitted slugs directly.
  *
  * "Hello World: My Post!" → "hello-world-my-post"
  */
@@ -32,7 +32,7 @@ export function escapeYamlValue(value: string): string {
 }
 
 /**
- * Sanitizes a tag string — allows letters, numbers, spaces, hyphens, dots.
+ * Sanitizes a tag string - allows letters, numbers, spaces, hyphens, dots.
  */
 export function sanitizeTag(tag: string): string {
 	return tag
@@ -42,7 +42,7 @@ export function sanitizeTag(tag: string): string {
 }
 
 /**
- * Sanitizes an image URL — only allows relative /uploads/ paths or https:// URLs.
+ * Sanitizes an image URL - only allows relative /uploads/ paths or https:// URLs.
  * Prevents javascript: URIs and other injection vectors.
  */
 export function sanitizeImageUrl(url: string): string {

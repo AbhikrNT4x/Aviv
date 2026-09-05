@@ -1,6 +1,6 @@
 /**
  * Block type definitions shared between editor and server utilities.
- * These are plain serializable objects — no Svelte state here.
+ * These are plain serializable objects - no Svelte state here.
  */
 
 export type BlockType =
@@ -58,7 +58,7 @@ export function defaultFrontmatter(): Frontmatter {
 		description: '',
 		date: new Date().toISOString().split('T')[0],
 		category: 'Notes',
-		author: 'Abhikr',
+		author: 'Native Internals',
 		tags: [],
 		image: '',
 		imageAlt: '',

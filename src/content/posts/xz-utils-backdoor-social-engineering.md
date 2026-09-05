@@ -3,7 +3,7 @@ title: "The XZ Utils Backdoor: How Multi-Year Social Engineering Targeted OpenSS
 description: "How a lone Microsoft engineer investigating microsecond latency regressions stumbled upon CVE-2024-3094, exposing a multi-year nation-state infiltration of core Linux infrastructure."
 date: '2024-03-30'
 category: "Security"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Linux", "Cybersecurity", "Open Source", "Reverse Engineering"]
 published: true
 featured: false

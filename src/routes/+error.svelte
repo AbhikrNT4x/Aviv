@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>{$page.status} — Iris Notebook</title>
+	<title>{$page.status} | Native Internals</title>
 </svelte:head>
 
 <main class="error-page">

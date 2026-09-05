@@ -20,7 +20,7 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
 		error(401, 'Unauthorized');
 	}
 
-	// ── 2. CSRF check — must come from same origin ──
+	// ── 2. CSRF check - must come from same origin ──
 	const origin = request.headers.get('origin');
 	const host = url.host;
 	if (!origin || !origin.includes(host)) {
@@ -63,7 +63,7 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
 
 	// ── 8. Cross-check declared MIME with detected MIME ──
 	if (file.type && ALLOWED_IMAGE_TYPES.has(file.type) && file.type !== detectedMime) {
-		// Mismatch between declared and actual type — reject
+		// Mismatch between declared and actual type - reject
 		error(415, 'File content does not match declared MIME type.');
 	}
 

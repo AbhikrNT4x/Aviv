@@ -3,7 +3,7 @@ title: "WireGuard and the Future of Network Tunneling: Why Linux Kernel Crypto W
 description: "How Jason Donenfeld's lightweight cryptographic tunnel stripped away legacy bloat to redefine virtual private networks and secure modern routing."
 date: '2019-06-18'
 category: "Linux"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Networking", "WireGuard", "VPN", "Linux", "Cryptography"]
 published: true
 featured: false

@@ -4,7 +4,7 @@ description: 'The reverse engineering ideas mentioned in this article are for le
 date: '2018-02-28'
 category: 'Reverse Engineering'
 tags: ['Software License', 'Reverse Engineering', 'Static Analysis', 'macOS']
-author: "Abhikr"
+author: "Native Internals"
 published: true
 featured: true
 ---
@@ -38,7 +38,7 @@ During static analysis, I also saw a function with Check if there is a debugger 
 
 However, when dynamically debugging, it was found that this function did not explicitly affect the normal start of the program, unlike some software that commits suicide with flashy SIGKILL when encountering a debugger. The anti-debugging method is not much different from that used in some of the shelled Android software recently studied.
 
-Now back to the question at the beginning – is it really peace of mind? Not really.
+Now back to the question at the beginning: is it really peace of mind? Not really.
 
 Since it is a third-party license management platform, there will inevitably be other software or developers using it besides Gifox, and the natural nature of third-party SDKs limits its ability to respond quickly and patch security issues as they arise.
 

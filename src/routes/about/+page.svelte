@@ -1,5 +1,5 @@
 <script lang="ts">
-	import logo from '$lib/assets/logo.png';
+	import logo from '$lib/assets/logo1.png';
 	import AuthorCard from '$lib/components/AuthorCard.svelte';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import Tag from '$lib/components/Tag.svelte';
@@ -7,7 +7,7 @@
 	import { categories } from '$lib/data/categories';
 	import { getPublishedPosts } from '$lib/data/posts';
 	import { languageStore } from '$lib/stores/language.svelte';
-	import { SITE_GITHUB } from '$lib/config';
+	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	const posts = getPublishedPosts();
 
@@ -28,7 +28,7 @@
 	const timeline = [
 		{
 			year: '2026',
-			items: ["Launched Abhikr's Notebook (this site)", 'Released horizon-launcher for Android']
+			items: ['Launched Native Internals (this site)', 'Released horizon-launcher for Android']
 		},
 		{
 			year: '2025',
@@ -50,7 +50,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.aboutPage.title} — Iris Notebook</title>
+	<title>{languageStore.t.aboutPage.title} | Native Internals</title>
 	<meta name="description" content={languageStore.t.aboutPage.subtitle} />
 </svelte:head>
 
@@ -67,11 +67,11 @@
 		<section class="about-hero" aria-labelledby="about-name">
 			<div class="hero-content">
 				<div class="hero-avatar" aria-hidden="true">
-					<img src={logo} alt="Abhikr Logo" class="hero-avatar-img" />
+					<img src={logo} alt="Native Internals Logo" class="hero-avatar-img" />
 				</div>
 				<div class="hero-text">
 					<p class="hello label-medium">Hello, I'm</p>
-					<h1 class="display-small" id="about-name">Abhikr</h1>
+					<h1 class="display-small" id="about-name">Native Internals</h1>
 					<p class="about-tagline title-large">
 						{languageStore.t.aboutPage.subtitle}
 					</p>
@@ -91,6 +91,15 @@
 						>
 							<SFIcon name="github" size={16} />
 							<span>GitHub</span>
+						</a>
+						<a
+							href={SITE_YOUTUBE}
+							class="btn-outlined"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<SFIcon name="youtube" size={16} />
+							<span>YouTube</span>
 						</a>
 					</div>
 				</div>

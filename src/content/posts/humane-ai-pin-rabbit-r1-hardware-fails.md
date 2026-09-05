@@ -3,7 +3,7 @@ title: "The AI Hardware Graveyard: Humane AI Pin, Rabbit R1, and the Android App
 description: "Welcome to The Code Report: How two hyped hardware gadgets promised to replace the smartphone and ended up as the most brutal hardware faceplants of 2024."
 date: '2024-04-12'
 category: "Programming"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Fireship", "Hardware", "AI", "RabbitR1", "Tech News"]
 published: true
 featured: false

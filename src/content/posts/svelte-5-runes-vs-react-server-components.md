@@ -3,7 +3,7 @@ title: "Frontend Framework Wars 2025: Svelte 5 Runes vs React Server Components"
 description: "Welcome to The Code Report: The battle for the soul of web development reached peak intensity in 2025 between fine-grained signals in Svelte 5 and the mental gymnastics of React 19."
 date: '2025-05-18'
 category: "Programming"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Fireship", "Svelte", "React", "Frontend", "JavaScript", "WebDev"]
 published: true
 featured: false

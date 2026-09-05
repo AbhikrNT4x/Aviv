@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from '$lib/supabase.server';
 import { env } from '$env/dynamic/private';
 
 /**
- * SvelteKit server hook — runs before EVERY request.
+ * SvelteKit server hook - runs before EVERY request.
  *
  * ── Performance strategy ──
  * Public blog visitors (articles, home, categories etc.) generate the vast
@@ -13,7 +13,7 @@ import { env } from '$env/dynamic/private';
  * Rule: only touch Supabase auth for /write/* routes.
  * - Public routes  → zero Supabase overhead, zero latency added
  * - /write/login   → fast getSession() (local JWT decode, no network)
- * - /write/*       → getUser() (network call to Supabase — validates & revocation-checks)
+ * - /write/*       → getUser() (network call to Supabase - validates & revocation-checks)
  *
  * This keeps the free-tier Supabase auth quota entirely reserved for the
  * writer (you), not consumed by every blog reader.
@@ -33,7 +33,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	if (!isWriteRoute) {
 		if (hasAuthCookie) {
 			event.locals.supabase = createSupabaseServerClient(event.cookies);
-			// getSession() decodes JWT locally from cookie — zero network call to Supabase
+			// getSession() decodes JWT locally from cookie - zero network call to Supabase
 			const {
 				data: { session }
 			} = await event.locals.supabase.auth.getSession();
@@ -58,7 +58,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.supabase = createSupabaseServerClient(event.cookies);
 
 	if (isLogoutRoute) {
-		// Logout doesn't need to read user — just let the handler run
+		// Logout doesn't need to read user - just let the handler run
 		return resolve(event, {
 			filterSerializedResponseHeaders: (name) =>
 				name === 'content-range' || name === 'x-supabase-api-version'
@@ -74,7 +74,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 			return new Response('Not Found', { status: 404 });
 		}
 
-		// Login page: use fast local getSession() — no network call.
+		// Login page: use fast local getSession() - no network call.
 		// We only need to know if a cookie exists to redirect logged-in users.
 		// The login action itself will call signInWithPassword() which validates.
 		const { data: { session } } = await event.locals.supabase.auth.getSession();
@@ -91,7 +91,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	}
 
 	// ── Protected /write/* routes ──
-	// Fast local cookie check — if no auth cookie, immediately reject with 0 network latency
+	// Fast local cookie check - if no auth cookie, immediately reject with 0 network latency
 	if (!hasAuthCookie) {
 		event.locals.user = null;
 		event.locals.session = null;

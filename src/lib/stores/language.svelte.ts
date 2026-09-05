@@ -1,5 +1,5 @@
 /**
- * Language store – manages language selection (English, Chinese, Spanish)
+ * Language store - manages language selection (English, Chinese, Spanish)
  * with localStorage persistence, <html> lang attribute updating, and full-site translations.
  * Uses Svelte 5 runes ($state).
  */
@@ -40,7 +40,7 @@ export const TRANSLATIONS = {
 			resultsLabel: 'results'
 		},
 		hero: {
-			badge: "Abhikr's Engineering Notebook",
+			badge: 'Native Internals',
 			title: 'Software Architecture, Android, Linux & AI',
 			subtitle:
 				'A personal knowledge base exploring modern UI systems, OS internals, developer tooling, and thoughtful tech notes.',
@@ -103,7 +103,7 @@ export const TRANSLATIONS = {
 			liveDemo: 'Live Demo'
 		},
 		aboutPage: {
-			title: 'About Abhikr',
+			title: 'About Native Internals',
 			subtitle: 'Android & Windows Security, SELinux, Linux Systems, and AI.',
 			bioTitle: 'Biography',
 			bioContent:
@@ -152,7 +152,7 @@ export const TRANSLATIONS = {
 			resultsLabel: '条结果'
 		},
 		hero: {
-			badge: "Abhikr's 工程技术笔记",
+			badge: 'Native Internals',
 			title: '软件架构、Android、Linux 与人工智能',
 			subtitle: '探索现代 UI 系统、操作系统内核、开发者工具与技术随笔的个人知识库。',
 			browseArticles: '浏览文章',
@@ -210,7 +210,7 @@ export const TRANSLATIONS = {
 			liveDemo: '在线演示'
 		},
 		aboutPage: {
-			title: '关于 Abhikr',
+			title: '关于 Native Internals',
 			subtitle: 'Android & Windows 安全、SELinux、Linux 系统与 AI。',
 			bioTitle: '个人简介',
 			bioContent:
@@ -259,7 +259,7 @@ export const TRANSLATIONS = {
 			resultsLabel: 'resultados'
 		},
 		hero: {
-			badge: "Cuaderno de Ingeniería Abhikr's",
+			badge: 'Native Internals',
 			title: 'Arquitectura de Software, Android, Linux e IA',
 			subtitle:
 				'Una base de conocimiento personal que explora sistemas UI modernos, internos de SO, herramientas y notas de desarrollo.',
@@ -318,7 +318,7 @@ export const TRANSLATIONS = {
 			liveDemo: 'Demostración en vivo'
 		},
 		aboutPage: {
-			title: 'Acerca de Abhikr',
+			title: 'Acerca de Native Internals',
 			subtitle: 'Seguridad Android y Windows, SELinux, Linux e IA.',
 			bioTitle: 'Biografía',
 			bioContent:
@@ -419,16 +419,16 @@ export const POST_TRANSLATIONS: Record<
 > = {
 	'hello-world': {
 		en: {
-			title: "Welcome to Abhikr's Engineering Notebook",
+			title: 'Welcome to Native Internals',
 			description:
 				'An introduction to this blog, built with SvelteKit 5, Material You liquid glass UI, and Markdown.'
 		},
 		zh: {
-			title: "欢迎来到 Abhikr's 工程技术笔记",
+			title: '欢迎来到 Native Internals',
 			description: '本博客简介，使用 SvelteKit 5、Material You 流光玻璃 UI 与 Markdown 打造。'
 		},
 		es: {
-			title: "Bienvenido al Cuaderno de Ingeniería Abhikr's",
+			title: 'Bienvenido a Native Internals',
 			description:
 				'Una introducción a este blog, creado con SvelteKit 5, UI de cristal líquido Material You y Markdown.'
 		}

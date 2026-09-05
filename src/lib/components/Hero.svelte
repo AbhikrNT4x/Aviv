@@ -24,9 +24,9 @@
 				<span>{languageStore.t.hero.browseArticles}</span>
 				<SFIcon name="arrowRight" size={16} />
 			</a>
-			<a href="/projects" class="btn-apple-secondary">
-				<SFIcon name="projects" size={16} />
-				<span>{languageStore.t.hero.viewProjects}</span>
+			<a href="/about" class="btn-apple-secondary">
+				<SFIcon name="person" size={16} />
+				<span>{languageStore.t.nav.about}</span>
 			</a>
 		</div>
 	</div>

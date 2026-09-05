@@ -3,7 +3,7 @@ title: "Microsoft Buys GitHub for $7.5 Billion: The Day Developers Panicked"
 description: "Welcome back to The Code Report: Microsoft just bought GitHub for 7.5 billion dollars, triggering an emergency exodus to GitLab and setting off developer hysteria."
 date: '2018-06-04'
 category: "Programming"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Fireship", "GitHub", "Microsoft", "Open Source", "DevOps"]
 published: true
 featured: false

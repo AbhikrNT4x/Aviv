@@ -3,7 +3,7 @@ title: "The Dawn of Transformer Conversationalists: ChatGPT and Reinforcement Le
 description: "How combining massive generative pretraining with Proximal Policy Optimisation (PPO) and human preference reward models created the viral breakout moment of artificial intelligence."
 date: '2022-12-05'
 category: "AI"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["AI", "LLM", "Machine Learning", "Transformers", "Python"]
 published: true
 featured: false

@@ -3,7 +3,7 @@ title: "GitHub Copilot Launches: The Beginning of the End for Typing Code by Han
 description: "Welcome to The Code Report: GitHub and OpenAI unveiled Copilot, sparking furious debates over code licensing, open-source copyright, and the future of human programmers."
 date: '2021-06-29'
 category: "AI"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Fireship", "GitHub", "AI", "Copilot", "Programming", "OpenAI"]
 published: true
 featured: false

@@ -55,7 +55,7 @@
 			},
 			publisher: {
 				'@type': 'Organization',
-				name: "Abhikr's Notebook",
+				name: 'Native Internals',
 				url: SITE_URL
 			},
 			mainEntityOfPage: {
@@ -82,7 +82,7 @@
 	});
 
 	// Re-run whenever the article slug changes (client-side navigation reuses this component).
-	// onMount only fires once on first mount — $effect re-runs on every slug change, keeping
+	// onMount only fires once on first mount - $effect re-runs on every slug change, keeping
 	// the TOC headings, copy buttons, reading progress, and scroll listener in sync.
 	$effect(() => {
 		// Depend on post.slug so this re-runs on every article navigation
@@ -174,7 +174,7 @@
 			});
 		});
 
-		// Reading progress bar — re-attach scroll listener for new article
+		// Reading progress bar - re-attach scroll listener for new article
 		const updateProgress = () => {
 			const article = document.getElementById('article-content');
 			if (!article) return;
@@ -204,7 +204,7 @@
 </script>
 
 <svelte:head>
-	<title>{translatedPost.title} – Iris Notebook</title>
+	<title>{translatedPost.title} | Native Internals</title>
 	<meta name="description" content={translatedPost.description} />
 	<meta name="author" content={post.author} />
 

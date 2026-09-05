@@ -3,7 +3,7 @@ title: "The One-Person Billion Dollar Startup: How AI Agent Fleets Reshaped Tech
 description: "Welcome back to The Code Report: Sam Altman's prediction came true in 2026 as solo developers run fleets of autonomous coding, testing, and marketing agents to outcompete legacy corporations."
 date: '2026-06-14'
 category: "AI"
-author: "Abhikr"
+author: "Native Internals"
 tags: ["Fireship", "AI", "Agents", "Startups", "DevOps", "Future"]
 published: true
 featured: true

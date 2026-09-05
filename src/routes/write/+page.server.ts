@@ -12,7 +12,7 @@ import type { Frontmatter } from '$lib/utils/editor-types.js';
 const POSTS_DIR = path.resolve('src/content/posts');
 
 export const load: PageServerLoad = async ({ locals, url }) => {
-	// Auth guard is handled by hooks.server.ts — locals.user is guaranteed here
+	// Auth guard is handled by hooks.server.ts - locals.user is guaranteed here
 	const editSlug = url.searchParams.get('edit');
 
 	// Read all stories (both drafts and published) for the Stories library
@@ -90,7 +90,7 @@ export const actions: Actions = {
 		const date = (data.get('date') as string | null)?.trim() ?? new Date().toISOString().split('T')[0];
 		const updatedDate = (data.get('updatedDate') as string | null)?.trim() || undefined;
 		const category = (data.get('category') as string | null)?.trim() ?? 'Notes';
-		const author = (data.get('author') as string | null)?.trim() ?? 'Abhikr';
+		const author = (data.get('author') as string | null)?.trim() ?? 'Native Internals';
 		const tagsRaw = (data.get('tags') as string | null) ?? '';
 		const tags = tagsRaw.split(',').map((t) => t.trim()).filter(Boolean);
 		const image = (data.get('image') as string | null)?.trim() ?? '';
@@ -106,7 +106,7 @@ export const actions: Actions = {
 			return fail(400, { error: 'Title is required.' });
 		}
 
-		// Generate slug server-side — never trust client-submitted slug
+		// Generate slug server-side - never trust client-submitted slug
 		const slug = slugify(title);
 		if (!slug) {
 			return fail(400, { error: 'Could not generate a valid slug from the title.' });
@@ -125,13 +125,13 @@ export const actions: Actions = {
 		if (!overwrite) {
 			try {
 				await fs.access(filePath);
-				// File exists — conflict
+				// File exists - conflict
 				return fail(409, {
 					error: `A post with slug "${slug}" already exists. Enable overwrite to update it.`,
 					slug
 				});
 			} catch {
-				// File doesn't exist — good, proceed
+				// File doesn't exist - good, proceed
 			}
 		}
 

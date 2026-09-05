@@ -73,7 +73,7 @@
 		coverError = '';
 	}
 
-	// Debounce slug computation — 300ms after last title keystroke
+	// Debounce slug computation - 300ms after last title keystroke
 	$effect(() => {
 		const title = frontmatter.title;
 		if (slugTimer) clearTimeout(slugTimer);

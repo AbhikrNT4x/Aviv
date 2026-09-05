@@ -6,7 +6,7 @@
 import type { Block, Frontmatter } from './editor-types.js';
 import { createBlock, defaultFrontmatter } from './editor-types.js';
 
-/** Simple YAML value extractor — handles quoted and unquoted values */
+/** Simple YAML value extractor - handles quoted and unquoted values */
 function parseYamlValue(raw: string): string {
 	const trimmed = raw.trim();
 	// Remove surrounding quotes
