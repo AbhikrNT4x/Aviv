@@ -3,7 +3,7 @@ title: "The Event-Stream Bitcoin Heist: When 2 Million Projects Copped a Supply 
 description: "How a burned-out open-source maintainer handed over an npm package to a polite stranger, resulting in a targeted cryptocurrency heist injected into two million codebases."
 date: '2018-11-26'
 category: "Security"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Fireship", "Cybersecurity", "JavaScript", "npm", "Open Source"]
 published: true
 featured: false

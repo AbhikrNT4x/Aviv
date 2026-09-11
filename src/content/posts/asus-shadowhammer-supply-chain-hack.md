@@ -3,7 +3,7 @@ title: "Operation ShadowHammer: How Hackers Weaponised Asus Live Update Software
 description: "How advanced nation-state threat actors compromised the official ASUS update servers to push trojanized binaries signed with authentic certificates to one million laptops."
 date: '2019-04-10'
 category: "Security"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Cybersecurity", "Hacking", "Supply Chain", "Hardware", "Reverse Engineering"]
 published: true
 featured: false

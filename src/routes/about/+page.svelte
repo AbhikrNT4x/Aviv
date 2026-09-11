@@ -28,7 +28,7 @@
 	const timeline = [
 		{
 			year: '2026',
-			items: ['Launched Native Internals (this site)', 'Released horizon-launcher for Android']
+			items: ['Launched NativeNtdll (this site)', 'Released horizon-launcher for Android']
 		},
 		{
 			year: '2025',
@@ -50,7 +50,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.aboutPage.title} | Native Internals</title>
+	<title>{languageStore.t.aboutPage.title} | NativeNtdll</title>
 	<meta name="description" content={languageStore.t.aboutPage.subtitle} />
 </svelte:head>
 
@@ -67,11 +67,11 @@
 		<section class="about-hero" aria-labelledby="about-name">
 			<div class="hero-content">
 				<div class="hero-avatar" aria-hidden="true">
-					<img src={logo} alt="Native Internals Logo" class="hero-avatar-img" />
+					<img src={logo} alt="NativeNtdll Logo" class="hero-avatar-img" />
 				</div>
 				<div class="hero-text">
 					<p class="hello label-medium">Hello, I'm</p>
-					<h1 class="display-small" id="about-name">Native Internals</h1>
+					<h1 class="display-small" id="about-name">NativeNtdll</h1>
 					<p class="about-tagline title-large">
 						{languageStore.t.aboutPage.subtitle}
 					</p>

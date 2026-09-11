@@ -2,10 +2,10 @@
 	import logo from '$lib/assets/logo1.png';
 </script>
 
-<a href="/" class="nav-island nav-island--brand" aria-label="Native Internals - Home">
+<a href="/" class="nav-island nav-island--brand" aria-label="NativeNtdll - Home">
 	<img src={logo} alt="Logo" class="logo-img" />
 	<span class="logo-text">
-		<span class="logo-name">Native</span> <span class="logo-sub">Internals</span>
+		<span class="logo-name">Native</span><span class="logo-sub">Ntdll</span>
 	</span>
 </a>
 

@@ -3,7 +3,7 @@ title: "The Five-Day OpenAI Soap Opera: How Sam Altman Got Fired and Rehired"
 description: "Welcome to The Code Report: The board of OpenAI fired CEO Sam Altman on a Friday afternoon, triggering a five-day corporate thriller involving Microsoft, staff mutinies, and absolute chaos."
 date: '2023-11-20'
 category: "AI"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Fireship", "OpenAI", "AI", "Tech News", "Startups"]
 published: true
 featured: false

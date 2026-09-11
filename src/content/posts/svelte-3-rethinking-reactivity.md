@@ -3,7 +3,7 @@ title: "Svelte 3 Drops: Why Rich Harris Threw Away the Virtual DOM"
 description: "Welcome to The Code Report: Rich Harris declared the Virtual DOM is pure overhead and dropped Svelte 3, shifting reactivity from runtime memory diffing to build-time compilation."
 date: '2019-04-22'
 category: "Programming"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Fireship", "Svelte", "JavaScript", "Frontend", "WebDev"]
 published: true
 featured: false

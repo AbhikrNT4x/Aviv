@@ -3,7 +3,7 @@ title: "HTTP/3 and QUIC Standardisation: Moving Beyond TCP Head-of-Line Blocking
 description: "Why the IETF abandoned TCP in favour of UDP-based QUIC for HTTP/3, and how 0-RTT handshakes and connection migration revolutionised mobile web performance."
 date: '2022-06-08'
 category: "Networking"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Networking", "HTTP3", "QUIC", "Protocols", "Web"]
 published: true
 featured: false

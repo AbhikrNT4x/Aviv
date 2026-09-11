@@ -3,7 +3,7 @@ title: "Dissecting Sunburst and the SolarWinds Supply Chain Disaster"
 description: "How sophisticated nation-state actors compromised the Orion build pipeline, trojanized SolarWinds.Orion.Core.BusinessLayer.dll, and changed CI/CD security forever."
 date: '2020-12-16'
 category: "Security"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Cybersecurity", "Supply Chain", "Reverse Engineering", "Incident Response"]
 published: true
 featured: false

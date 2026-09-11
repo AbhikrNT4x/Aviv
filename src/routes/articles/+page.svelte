@@ -73,7 +73,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.articlesPage.title} | Native Internals</title>
+	<title>{languageStore.t.articlesPage.title} | NativeNtdll</title>
 	<meta name="description" content={languageStore.t.articlesPage.description} />
 </svelte:head>
 

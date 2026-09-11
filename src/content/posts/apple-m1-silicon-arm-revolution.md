@@ -3,7 +3,7 @@ title: "Apple Silicon M1: The Day x86 Laptops Copped an Absolute Shellacking"
 description: "Welcome back to The Code Report: Apple unveiled the M1 system-on-chip, humiliating traditional x86 laptop chips and redefining developer workstation efficiency."
 date: '2020-11-17'
 category: "Programming"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Fireship", "Apple", "Hardware", "ARM", "Silicon", "Linux"]
 published: true
 featured: false

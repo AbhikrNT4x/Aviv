@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>{$page.status} | Native Internals</title>
+	<title>{$page.status} | NativeNtdll</title>
 </svelte:head>
 
 <main class="error-page">

@@ -1,9 +1,9 @@
 ---
 title: 'Hello World: My First Markdown Post'
-description: 'Testing out the new MDX-powered blog system in Native Internals.'
+description: 'Testing out the new MDX-powered blog system in NativeNtdll.'
 date: '2026-07-13'
 category: 'Notes'
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ['Markdown', 'SvelteKit', 'Test']
 image: '/assets/Screenshot 2026-07-06 161037.png'
 published: true

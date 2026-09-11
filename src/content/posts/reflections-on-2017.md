@@ -4,7 +4,7 @@ description: 'In the past, every time I came to this time, I would lament that t
 date: '2017-12-31'
 category: 'Life & Thoughts'
 tags: ['2017', 'Retrospective', 'Personal', 'Growth']
-author: "Native Internals"
+author: "NativeNtdll"
 published: true
 featured: true
 ---

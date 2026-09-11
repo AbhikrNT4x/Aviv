@@ -55,7 +55,7 @@
 			},
 			publisher: {
 				'@type': 'Organization',
-				name: 'Native Internals',
+				name: 'NativeNtdll',
 				url: SITE_URL
 			},
 			mainEntityOfPage: {
@@ -204,7 +204,7 @@
 </script>
 
 <svelte:head>
-	<title>{translatedPost.title} | Native Internals</title>
+	<title>{translatedPost.title} | NativeNtdll</title>
 	<meta name="description" content={translatedPost.description} />
 	<meta name="author" content={post.author} />
 

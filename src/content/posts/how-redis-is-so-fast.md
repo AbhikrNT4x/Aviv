@@ -4,7 +4,7 @@ description: "An in-depth technical analysis of Redis's single-threaded event lo
 date: '2026-03-20'
 category: 'Database Engineering'
 tags: ['Redis', 'Database Internals', 'I/O Multiplexing', 'Performance', 'Architecture']
-author: "Native Internals"
+author: "NativeNtdll"
 published: true
 featured: true
 ---

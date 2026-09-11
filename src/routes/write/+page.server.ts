@@ -90,7 +90,7 @@ export const actions: Actions = {
 		const date = (data.get('date') as string | null)?.trim() ?? new Date().toISOString().split('T')[0];
 		const updatedDate = (data.get('updatedDate') as string | null)?.trim() || undefined;
 		const category = (data.get('category') as string | null)?.trim() ?? 'Notes';
-		const author = (data.get('author') as string | null)?.trim() ?? 'Native Internals';
+		const author = (data.get('author') as string | null)?.trim() ?? 'NativeNtdll';
 		const tagsRaw = (data.get('tags') as string | null) ?? '';
 		const tags = tagsRaw.split(',').map((t) => t.trim()).filter(Boolean);
 		const image = (data.get('image') as string | null)?.trim() ?? '';

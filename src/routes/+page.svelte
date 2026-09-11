@@ -16,15 +16,15 @@
 </script>
 
 <svelte:head>
-	<title>Native Internals | Engineering & Software Design</title>
+	<title>NativeNtdll | Engineering & Software Design</title>
 	<meta
 		name="description"
-		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by Native Internals."
+		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by NativeNtdll."
 	/>
-	<meta property="og:title" content="Native Internals | Engineering & Software Design" />
+	<meta property="og:title" content="NativeNtdll | Engineering & Software Design" />
 	<meta
 		property="og:description"
-		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by Native Internals."
+		content="Technical engineering notes on Swift, Kotlin, Android runtime, Linux systems, AI models, and software design by NativeNtdll."
 	/>
 	<meta property="og:type" content="website" />
 </svelte:head>

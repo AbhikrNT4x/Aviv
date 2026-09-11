@@ -3,7 +3,7 @@ title: "Wi-Fi 7 and 6GHz Mesh Deployment in Practice: Real-World Latency Benchma
 description: "How Multi-Link Operation (MLO), 320 MHz channels, and 4096-QAM in IEEE 802.11be crushed wireless jitter and finally delivered true wire-like reliability."
 date: '2026-02-10'
 category: "Networking"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Networking", "Hardware", "WiFi", "Linux", "Architecture"]
 published: true
 featured: false

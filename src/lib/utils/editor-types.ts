@@ -58,7 +58,7 @@ export function defaultFrontmatter(): Frontmatter {
 		description: '',
 		date: new Date().toISOString().split('T')[0],
 		category: 'Notes',
-		author: 'Native Internals',
+		author: 'NativeNtdll',
 		tags: [],
 		image: '',
 		imageAlt: '',

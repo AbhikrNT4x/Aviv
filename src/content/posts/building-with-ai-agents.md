@@ -3,7 +3,7 @@ title: "Building Autonomous Systems with Modern AI Agents"
 description: "An in-depth exploration of how agentic architectures, tool use, and multi-step reasoning are reshaping software development."
 date: '2026-09-01'
 category: "AI"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["AI", "Agents", "Architecture", "Python"]
 published: true
 featured: true

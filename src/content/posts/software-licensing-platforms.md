@@ -4,7 +4,7 @@ description: 'The reverse engineering ideas mentioned in this article are for le
 date: '2018-02-28'
 category: 'Reverse Engineering'
 tags: ['Software License', 'Reverse Engineering', 'Static Analysis', 'macOS']
-author: "Native Internals"
+author: "NativeNtdll"
 published: true
 featured: true
 ---

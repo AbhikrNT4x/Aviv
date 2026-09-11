@@ -4,7 +4,7 @@ description: "A deep dive into how Rust's ownership model forces you to design b
 date: '2026-06-28'
 category: 'Programming'
 tags: ['Rust', 'Systems', 'Programming']
-author: "Native Internals"
+author: "NativeNtdll"
 published: true
 featured: true
 ---

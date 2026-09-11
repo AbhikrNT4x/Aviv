@@ -3,7 +3,7 @@ title: "Mojo Arrives: Can Chris Lattner Make Python 35,000 Times Faster?"
 description: "Welcome to The Code Report: Chris Lattner dropped Mojo, a brand new programming language combining Python's beloved syntax with C hardware control and 35,000x speed gains."
 date: '2023-05-04'
 category: "Programming"
-author: "Native Internals"
+author: "NativeNtdll"
 tags: ["Fireship", "Mojo", "Python", "AI", "Compilers", "Rust"]
 published: true
 featured: false

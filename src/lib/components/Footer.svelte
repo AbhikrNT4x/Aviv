@@ -13,11 +13,11 @@
 		<div class="footer-inner">
 			<!-- Brand -->
 			<div class="footer-brand">
-				<a href="/" class="brand-link" aria-label="Native Internals Home">
+				<a href="/" class="brand-link" aria-label="NativeNtdll Home">
 					<div class="brand-badge">
 						<img src={logo} alt="Logo" class="logo-img" />
 					</div>
-					<span class="brand-name">Native Internals</span>
+					<span class="brand-name">NativeNtdll</span>
 				</a>
 				<p class="brand-tagline">
 					{languageStore.t.footer.tagline}
@@ -77,7 +77,7 @@
 		<hr class="divider" />
 
 		<div class="footer-bottom">
-			<p class="copyright">© 2018-{currentYear} Native Internals. {languageStore.t.footer.copyright}</p>
+			<p class="copyright">© 2018-{currentYear} NativeNtdll. {languageStore.t.footer.copyright}</p>
 			<button
 				class="back-to-top liquid-glass"
 				onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

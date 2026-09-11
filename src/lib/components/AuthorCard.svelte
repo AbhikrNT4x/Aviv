@@ -15,7 +15,7 @@
 	}
 
 	let {
-		name = "Native Internals",
+		name = "NativeNtdll",
 		avatar = defaultAvatar,
 		bio = 'Android Security, Windows Security, SELinux, Linux System Internals & AI.',
 		github = SITE_GITHUB,

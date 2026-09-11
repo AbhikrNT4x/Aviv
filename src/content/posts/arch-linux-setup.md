@@ -4,7 +4,7 @@ description: 'How to bootstrap a minimal, fast, and secure Arch Linux installati
 date: '2026-05-15'
 category: 'Linux'
 tags: ['Linux', 'Arch', 'Wayland']
-author: "Native Internals"
+author: "NativeNtdll"
 published: true
 ---
 

@@ -88,7 +88,7 @@
 	<div class="drawer__header">
 		<div class="drawer__logo">
 			<img src={logo} alt="Logo" class="logo-img" />
-			<span class="logo-text">Native Internals</span>
+			<span class="logo-text">NativeNtdll</span>
 		</div>
 		<button class="close-btn" onclick={onClose} aria-label="Close navigation">
 			<SFIcon name="close" size={16} />

@@ -4,7 +4,7 @@ description: "A simple experience report and tutorial on applying for Let's Encr
 date: '2018-03-14'
 category: 'Security'
 tags: ["Let's Encrypt", 'SSL Certificate', 'DevOps', 'acme.sh']
-author: "Native Internals"
+author: "NativeNtdll"
 published: true
 featured: true
 ---
