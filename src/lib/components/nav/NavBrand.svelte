@@ -4,13 +4,14 @@
 
 	const brandPrefix = SITE_BRAND_PREFIX || SITE_NAME;
 	const brandSuffix = SITE_BRAND_SUFFIX || '';
+	const hasSpace = SITE_NAME.includes(' ') && !brandSuffix.startsWith(' ');
 </script>
 
 <a href="/" class="nav-island nav-island--brand" aria-label="{SITE_NAME} - Home">
 	<img src={logo} alt="{SITE_NAME} Logo" class="logo-img" />
 	<span class="logo-text">
 		{#if brandSuffix}
-			<span class="logo-name">{brandPrefix}</span><span class="logo-sub">{brandSuffix}</span>
+			<span class="logo-name">{brandPrefix}</span>{#if hasSpace}<span class="logo-sub">&nbsp;</span>{/if}<span class="logo-sub">{brandSuffix}</span>
 		{:else}
 			<span class="logo-name">{brandPrefix}</span>
 		{/if}

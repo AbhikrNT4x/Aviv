@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://nativentdll.vercel.app/sitemap.xml
+Sitemap: https://austinaviv.vercel.app/sitemap.xml
