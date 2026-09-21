@@ -1,7 +1,7 @@
 <script lang="ts">
 	import defaultAvatar from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
-	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_AUTHOR, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	interface Props {
 		name?: string;
@@ -15,7 +15,7 @@
 	}
 
 	let {
-		name = "NativeNtdll",
+		name = SITE_AUTHOR,
 		avatar = defaultAvatar,
 		bio = 'Android Security, Windows Security, SELinux, Linux System Internals & AI.',
 		github = SITE_GITHUB,

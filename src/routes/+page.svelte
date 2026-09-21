@@ -6,6 +6,7 @@
 	import { friends } from '$lib/data/friends';
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { goto } from '$app/navigation';
+	import { SITE_NAME } from '$lib/config';
 
 	const posts = getPublishedPosts();
 	const latestPosts = posts.slice(0, 6);
@@ -16,15 +17,15 @@
 </script>
 
 <svelte:head>
-	<title>NativeNtdll | Cybersecurity & Security Research</title>
+	<title>{SITE_NAME} | Cybersecurity & Security Research</title>
 	<meta
 		name="description"
-		content="Technical notes on cybersecurity, security research, Windows internals, Android security, Linux systems, and AI models by NativeNtdll."
+		content="Technical notes on cybersecurity, security research, Windows internals, Android security, Linux systems, and AI models by {SITE_NAME}."
 	/>
-	<meta property="og:title" content="NativeNtdll | Cybersecurity & Security Research" />
+	<meta property="og:title" content="{SITE_NAME} | Cybersecurity & Security Research" />
 	<meta
 		property="og:description"
-		content="Technical notes on cybersecurity, security research, Windows internals, Android security, Linux systems, and AI models by NativeNtdll."
+		content="Technical notes on cybersecurity, security research, Windows internals, Android security, Linux systems, and AI models by {SITE_NAME}."
 	/>
 	<meta property="og:type" content="website" />
 </svelte:head>

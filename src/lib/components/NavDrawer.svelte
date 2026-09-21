@@ -7,7 +7,7 @@
 
 	import { onMount } from 'svelte';
 	import { createSupabaseBrowserClient } from '$lib/supabase';
-	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_NAME, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	let clientUser = $state<any>(null);
 	const user = $derived(clientUser ?? $page.data.user);
@@ -87,8 +87,8 @@
 >
 	<div class="drawer__header">
 		<div class="drawer__logo">
-			<img src={logo} alt="Logo" class="logo-img" />
-			<span class="logo-text">NativeNtdll</span>
+			<img src={logo} alt="{SITE_NAME} Logo" class="logo-img" />
+			<span class="logo-text">{SITE_NAME}</span>
 		</div>
 		<button class="close-btn" onclick={onClose} aria-label="Close navigation">
 			<SFIcon name="close" size={16} />

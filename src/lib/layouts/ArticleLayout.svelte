@@ -11,7 +11,7 @@
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getRelatedPosts } from '$lib/data/posts';
 	import { languageStore } from '$lib/stores/language.svelte';
-	import { SITE_URL, SITE_OG_IMAGE } from '$lib/config';
+	import { SITE_URL, SITE_NAME, SITE_OG_IMAGE } from '$lib/config';
 
 	interface Heading {
 		id: string;
@@ -55,7 +55,7 @@
 			},
 			publisher: {
 				'@type': 'Organization',
-				name: 'NativeNtdll',
+				name: SITE_NAME,
 				url: SITE_URL
 			},
 			mainEntityOfPage: {
@@ -204,7 +204,7 @@
 </script>
 
 <svelte:head>
-	<title>{translatedPost.title} | NativeNtdll</title>
+	<title>{translatedPost.title} | {SITE_NAME}</title>
 	<meta name="description" content={translatedPost.description} />
 	<meta name="author" content={post.author} />
 

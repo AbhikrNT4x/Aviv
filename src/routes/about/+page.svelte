@@ -7,7 +7,7 @@
 	import { categories } from '$lib/data/categories';
 	import { getPublishedPosts } from '$lib/data/posts';
 	import { languageStore } from '$lib/stores/language.svelte';
-	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_NAME, SITE_AUTHOR, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	const posts = getPublishedPosts();
 
@@ -28,7 +28,7 @@
 	const timeline = [
 		{
 			year: '2026',
-			items: ['Launched NativeNtdll (this site)', 'Released horizon-launcher for Android']
+			items: [`Launched ${SITE_NAME} (this site)`, 'Released horizon-launcher for Android']
 		},
 		{
 			year: '2025',
@@ -50,7 +50,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.aboutPage.title} | NativeNtdll</title>
+	<title>{languageStore.t.aboutPage.title} | {SITE_NAME}</title>
 	<meta name="description" content={languageStore.t.aboutPage.subtitle} />
 </svelte:head>
 
@@ -67,11 +67,11 @@
 		<section class="about-hero" aria-labelledby="about-name">
 			<div class="hero-content">
 				<div class="hero-avatar" aria-hidden="true">
-					<img src={logo} alt="NativeNtdll Logo" class="hero-avatar-img" />
+					<img src={logo} alt="{SITE_NAME} Logo" class="hero-avatar-img" />
 				</div>
 				<div class="hero-text">
 					<p class="hello label-medium">Hello, I'm</p>
-					<h1 class="display-small" id="about-name">NativeNtdll</h1>
+					<h1 class="display-small" id="about-name">{SITE_AUTHOR}</h1>
 					<p class="about-tagline title-large">
 						{languageStore.t.aboutPage.subtitle}
 					</p>

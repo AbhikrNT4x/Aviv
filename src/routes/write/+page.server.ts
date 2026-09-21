@@ -8,6 +8,7 @@ import { blocksToMarkdown } from '$lib/utils/blocks-to-markdown.js';
 import { markdownToBlocks } from '$lib/utils/markdown-to-blocks.js';
 import { RateLimits } from '$lib/utils/rate-limiter.js';
 import type { Frontmatter } from '$lib/utils/editor-types.js';
+import { SITE_AUTHOR } from '$lib/config.js';
 
 const POSTS_DIR = path.resolve('src/content/posts');
 
@@ -90,7 +91,7 @@ export const actions: Actions = {
 		const date = (data.get('date') as string | null)?.trim() ?? new Date().toISOString().split('T')[0];
 		const updatedDate = (data.get('updatedDate') as string | null)?.trim() || undefined;
 		const category = (data.get('category') as string | null)?.trim() ?? 'Notes';
-		const author = (data.get('author') as string | null)?.trim() ?? 'NativeNtdll';
+		const author = (data.get('author') as string | null)?.trim() || SITE_AUTHOR;
 		const tagsRaw = (data.get('tags') as string | null) ?? '';
 		const tags = tagsRaw.split(',').map((t) => t.trim()).filter(Boolean);
 		const image = (data.get('image') as string | null)?.trim() ?? '';

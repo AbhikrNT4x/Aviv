@@ -1,11 +1,19 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo1.png';
+	import { SITE_NAME, SITE_BRAND_PREFIX, SITE_BRAND_SUFFIX } from '$lib/config';
+
+	const brandPrefix = SITE_BRAND_PREFIX || SITE_NAME;
+	const brandSuffix = SITE_BRAND_SUFFIX || '';
 </script>
 
-<a href="/" class="nav-island nav-island--brand" aria-label="NativeNtdll - Home">
-	<img src={logo} alt="Logo" class="logo-img" />
+<a href="/" class="nav-island nav-island--brand" aria-label="{SITE_NAME} - Home">
+	<img src={logo} alt="{SITE_NAME} Logo" class="logo-img" />
 	<span class="logo-text">
-		<span class="logo-name">Native</span><span class="logo-sub">Ntdll</span>
+		{#if brandSuffix}
+			<span class="logo-name">{brandPrefix}</span><span class="logo-sub">{brandSuffix}</span>
+		{:else}
+			<span class="logo-name">{brandPrefix}</span>
+		{/if}
 	</span>
 </a>
 

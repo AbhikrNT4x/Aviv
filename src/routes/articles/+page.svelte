@@ -9,6 +9,7 @@
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
+	import { SITE_NAME } from '$lib/config';
 
 	const allPosts = getPublishedPosts();
 
@@ -73,7 +74,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.articlesPage.title} | NativeNtdll</title>
+	<title>{languageStore.t.articlesPage.title} | {SITE_NAME}</title>
 	<meta name="description" content={languageStore.t.articlesPage.description} />
 </svelte:head>
 

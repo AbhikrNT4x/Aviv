@@ -2,6 +2,7 @@
  * Block type definitions shared between editor and server utilities.
  * These are plain serializable objects - no Svelte state here.
  */
+import { SITE_AUTHOR } from '$lib/config.js';
 
 export type BlockType =
 	| 'paragraph'
@@ -58,7 +59,7 @@ export function defaultFrontmatter(): Frontmatter {
 		description: '',
 		date: new Date().toISOString().split('T')[0],
 		category: 'Notes',
-		author: 'NativeNtdll',
+		author: SITE_AUTHOR,
 		tags: [],
 		image: '',
 		imageAlt: '',

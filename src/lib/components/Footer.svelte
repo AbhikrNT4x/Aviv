@@ -3,7 +3,7 @@
 	import SFIcon from './SFIcon.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
 	import { categories } from '$lib/data/categories';
-	import { SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_NAME, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -13,11 +13,11 @@
 		<div class="footer-inner">
 			<!-- Brand -->
 			<div class="footer-brand">
-				<a href="/" class="brand-link" aria-label="NativeNtdll Home">
+				<a href="/" class="brand-link" aria-label="{SITE_NAME} Home">
 					<div class="brand-badge">
-						<img src={logo} alt="Logo" class="logo-img" />
+						<img src={logo} alt="{SITE_NAME} Logo" class="logo-img" />
 					</div>
-					<span class="brand-name">NativeNtdll</span>
+					<span class="brand-name">{SITE_NAME}</span>
 				</a>
 				<p class="brand-tagline">
 					{languageStore.t.footer.tagline}
@@ -77,7 +77,7 @@
 		<hr class="divider" />
 
 		<div class="footer-bottom">
-			<p class="copyright">© 2018-{currentYear} NativeNtdll. {languageStore.t.footer.copyright}</p>
+			<p class="copyright">© 2018-{currentYear} {SITE_NAME}. {languageStore.t.footer.copyright}</p>
 			<button
 				class="back-to-top liquid-glass"
 				onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

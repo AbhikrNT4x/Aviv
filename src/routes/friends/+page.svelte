@@ -3,6 +3,7 @@
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
+	import { SITE_NAME } from '$lib/config';
 
 	let searchQuery = $state('');
 
@@ -20,7 +21,7 @@
 </script>
 
 <svelte:head>
-	<title>Friends & Webring | NativeNtdll</title>
+	<title>Friends & Webring | {SITE_NAME}</title>
 	<meta
 		name="description"
 		content="A curated list of friends, fellow developers, and recommended technical blogs."

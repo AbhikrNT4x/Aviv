@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 	import SFIcon from '$lib/components/SFIcon.svelte';
+	import { SITE_NAME } from '$lib/config';
 </script>
 
 <svelte:head>
-	<title>{$page.status} | NativeNtdll</title>
+	<title>{$page.status} | {SITE_NAME}</title>
 </svelte:head>
 
 <main class="error-page">

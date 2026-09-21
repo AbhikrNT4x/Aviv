@@ -4,6 +4,7 @@
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { languageStore } from '$lib/stores/language.svelte';
+	import { SITE_NAME } from '$lib/config';
 
 	const allPosts = getPublishedPosts();
 
@@ -40,7 +41,7 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.categoriesPage.title} | NativeNtdll</title>
+	<title>{languageStore.t.categoriesPage.title} | {SITE_NAME}</title>
 	<meta name="description" content={languageStore.t.categoriesPage.description} />
 </svelte:head>
 
