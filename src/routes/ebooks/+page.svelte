@@ -8,11 +8,13 @@
 
 	let { data }: { data: PageData } = $props();
 
-	let ebooks = $state<EbookItem[]>([...(data.ebooks ?? [])]);
+	const isDev = $derived(data.isDev ?? false);
+	let localEbooks = $state<EbookItem[] | null>(null);
+	const ebooks = $derived(localEbooks ?? data.ebooks ?? []);
 	let searchQuery = $state('');
 	let selectedCategory = $state('All');
 
-	// Upload Modal State
+	// Upload Modal State (Dev mode only)
 	let isUploadOpen = $state(false);
 	let selectedFile = $state<File | null>(null);
 	let uploadTitle = $state('');
@@ -123,7 +125,7 @@
 			}
 
 			if (result.item) {
-				ebooks = [result.item, ...ebooks];
+				localEbooks = [result.item, ...ebooks];
 				showToast(`"${result.item.title}" added to your library!`);
 			}
 
@@ -151,7 +153,7 @@
 			});
 
 			if (res.ok) {
-				ebooks = ebooks.filter((b) => b.fileUrl !== book.fileUrl);
+				localEbooks = ebooks.filter((b) => b.fileUrl !== book.fileUrl);
 				showToast(`"${book.title}" removed.`);
 			} else {
 				throw new Error('Failed to delete file.');
@@ -193,17 +195,19 @@
 					</p>
 				</div>
 
-				<button
-					type="button"
-					class="btn-primary-upload"
-					onclick={() => {
-						isUploadOpen = true;
-						uploadError = null;
-					}}
-				>
-					<span class="plus-icon">+</span>
-					<span>Upload PDF</span>
-				</button>
+				{#if isDev}
+					<button
+						type="button"
+						class="btn-primary-upload"
+						onclick={() => {
+							isUploadOpen = true;
+							uploadError = null;
+						}}
+					>
+						<span class="plus-icon">+</span>
+						<span>Upload PDF</span>
+					</button>
+				{/if}
 			</div>
 		</header>
 
@@ -263,34 +267,40 @@
 				<div class="empty-icon-wrap">
 					<SFIcon name="ebooks" size={38} />
 				</div>
-				<h2 class="title-large">No PDFs Uploaded Yet</h2>
+				<h2 class="title-large">No PDFs Available Yet</h2>
 				<p class="empty-desc">
-					You can upload your PDFs directly using the button below, or drop any <code class="code-pill">.pdf</code> file into the project's <code class="code-pill">static/ebooks/</code> folder.
+					{#if isDev}
+						You can upload your PDFs directly using the button below, or drop any <code class="code-pill">.pdf</code> file into the project's <code class="code-pill">static/ebooks/</code> folder.
+					{:else}
+						Technical guides and handbooks will appear here soon. Check back later for new releases!
+					{/if}
 				</p>
 
-				<div class="empty-actions">
-					<button
-						type="button"
-						class="btn-primary-large"
-						onclick={() => {
-							isUploadOpen = true;
-							uploadError = null;
-						}}
-					>
-						<span class="plus-icon">+</span>
-						<span>Upload Your First PDF</span>
-					</button>
-				</div>
-
-				<div class="hint-card liquid-glass">
-					<div class="hint-title">
-						<SFIcon name="folder" size={16} />
-						<span>Quick Tip: Adding via File Explorer</span>
+				{#if isDev}
+					<div class="empty-actions">
+						<button
+							type="button"
+							class="btn-primary-large"
+							onclick={() => {
+								isUploadOpen = true;
+								uploadError = null;
+							}}
+						>
+							<span class="plus-icon">+</span>
+							<span>Upload Your First PDF</span>
+						</button>
 					</div>
-					<p class="hint-text">
-						Drop your PDF into <strong>static/ebooks/</strong> (e.g. <code>static/ebooks/my-guide.pdf</code>). It will automatically be detected and listed here!
-					</p>
-				</div>
+
+					<div class="hint-card liquid-glass">
+						<div class="hint-title">
+							<SFIcon name="folder" size={16} />
+							<span>Quick Tip: Adding via File Explorer</span>
+						</div>
+						<p class="hint-text">
+							Drop your PDF into <strong>static/ebooks/</strong> (e.g. <code>static/ebooks/my-guide.pdf</code>). It will automatically be detected and listed here!
+						</p>
+					</div>
+				{/if}
 			</div>
 		{:else if filteredEbooks.length === 0}
 			<div class="empty-state liquid-glass">
@@ -311,7 +321,7 @@
 				</button>
 			</div>
 		{:else}
-			<!-- Ebooks / PDFs Grid -->
+			<!-- Ebooks / PDFs Grid (Shown in both Dev and Production) -->
 			<div class="ebooks-grid">
 				{#each filteredEbooks as book (book.fileUrl)}
 					<article class="ebook-card liquid-glass glow-card">
@@ -359,15 +369,17 @@
 									<span>Download</span>
 								</a>
 
-								<button
-									type="button"
-									class="btn-action-delete"
-									onclick={() => handleDelete(book)}
-									title="Remove PDF"
-									aria-label="Remove PDF"
-								>
-									<SFIcon name="close" size={14} />
-								</button>
+								{#if isDev}
+									<button
+										type="button"
+										class="btn-action-delete"
+										onclick={() => handleDelete(book)}
+										title="Remove PDF"
+										aria-label="Remove PDF"
+									>
+										<SFIcon name="close" size={14} />
+									</button>
+								{/if}
 							</div>
 						</div>
 					</article>
@@ -376,8 +388,8 @@
 		{/if}
 	</div>
 
-	<!-- Upload Modal Dialog -->
-	{#if isUploadOpen}
+	<!-- Upload Modal Dialog (Only in Dev Mode) -->
+	{#if isDev && isUploadOpen}
 		<div
 			class="modal-backdrop"
 			onclick={(e) => {

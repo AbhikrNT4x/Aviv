@@ -1,5 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
+import { dev } from '$app/environment';
+import { env } from '$env/dynamic/private';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -25,7 +27,16 @@ function sanitizeFilename(name: string): string {
 	return `${sanitized || 'document'}.pdf`;
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+function checkDevPermission(locals: App.Locals): boolean {
+	return dev || env.PRIVATE_DEV_MODE === 'true' || !!locals.user;
+}
+
+export const POST: RequestHandler = async ({ request, locals }) => {
+	// ── Guard: Only allowed in development mode or for authenticated admin ──
+	if (!checkDevPermission(locals)) {
+		error(403, 'PDF uploading is only available in development mode.');
+	}
+
 	let formData: FormData;
 	try {
 		formData = await request.formData();
@@ -114,7 +125,12 @@ export const POST: RequestHandler = async ({ request }) => {
 	return json({ success: true, item }, { status: 201 });
 };
 
-export const DELETE: RequestHandler = async ({ request }) => {
+export const DELETE: RequestHandler = async ({ request, locals }) => {
+	// ── Guard: Only allowed in development mode or for authenticated admin ──
+	if (!checkDevPermission(locals)) {
+		error(403, 'PDF deletion is only available in development mode.');
+	}
+
 	let body: { filename?: string; fileUrl?: string };
 	try {
 		body = await request.json();

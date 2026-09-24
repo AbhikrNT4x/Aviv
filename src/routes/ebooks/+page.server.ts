@@ -1,7 +1,10 @@
 import type { PageServerLoad } from './$types';
 import { ebooks as configuredEbooks, type EbookItem } from '$lib/data/ebooks';
+import { dev } from '$app/environment';
+import { env } from '$env/dynamic/private';
 import fs from 'fs/promises';
 import path from 'path';
+import bundledMetadata from '../../../static/ebooks/metadata.json';
 
 const EBOOKS_DIR = path.resolve('static/ebooks');
 const METADATA_FILE = path.join(EBOOKS_DIR, 'metadata.json');
@@ -22,20 +25,43 @@ function cleanFilenameTitle(filename: string): string {
 		.trim();
 }
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
+	const isDev = dev || env.PRIVATE_DEV_MODE === 'true' || !!locals.user;
 	const items: EbookItem[] = [...configuredEbooks];
 	const knownUrls = new Set(items.map((b) => b.fileUrl));
 
-	// 1. Read metadata stored for uploads
-	let savedMeta: Record<string, Partial<EbookItem>> = {};
+	// 1. Start with static/ebooks/metadata.json bundled at build time (ensures production works seamlessly)
+	let savedMeta: Record<string, Partial<EbookItem>> = { ...(bundledMetadata as Record<string, any>) };
+
+	// 2. In dev or local server, read latest metadata from disk
 	try {
 		const raw = await fs.readFile(METADATA_FILE, 'utf-8');
-		savedMeta = JSON.parse(raw);
+		savedMeta = { ...savedMeta, ...JSON.parse(raw) };
 	} catch {
-		// No metadata file yet
+		// Fallback to bundledMetadata
 	}
 
-	// 2. Scan static/ebooks directory for any PDF files
+	// 3. Register all items from metadata
+	for (const [filename, custom] of Object.entries(savedMeta)) {
+		const fileUrl = custom.fileUrl || `/ebooks/${filename}`;
+		if (knownUrls.has(fileUrl)) continue;
+
+		items.push({
+			id: custom.id || filename.replace(/\.pdf$/i, ''),
+			title: custom.title || cleanFilenameTitle(filename),
+			subtitle: custom.subtitle || '',
+			description: custom.description || 'Technical guide in your library.',
+			category: custom.category || 'General',
+			fileUrl,
+			fileSize: custom.fileSize || '',
+			year: custom.year || new Date().getFullYear().toString(),
+			badge: custom.badge || 'PDF'
+		});
+
+		knownUrls.add(fileUrl);
+	}
+
+	// 4. In dev / local environment, scan static/ebooks directory for any extra dropped PDFs
 	try {
 		const files = await fs.readdir(EBOOKS_DIR);
 		for (const file of files) {
@@ -56,27 +82,26 @@ export const load: PageServerLoad = async () => {
 				// Stat failed
 			}
 
-			const custom = savedMeta[file] || {};
-
 			items.push({
-				id: custom.id || file.replace(/\.pdf$/i, ''),
-				title: custom.title || cleanFilenameTitle(file),
-				subtitle: custom.subtitle || '',
-				description: custom.description || 'Uploaded PDF guide in your technical library.',
-				category: custom.category || 'General',
+				id: file.replace(/\.pdf$/i, ''),
+				title: cleanFilenameTitle(file),
+				subtitle: '',
+				description: 'Technical guide in your library.',
+				category: 'General',
 				fileUrl,
-				fileSize: custom.fileSize || sizeStr,
-				year: custom.year || yearStr,
-				badge: custom.badge || 'PDF'
+				fileSize: sizeStr,
+				year: yearStr,
+				badge: 'PDF'
 			});
 
 			knownUrls.add(fileUrl);
 		}
 	} catch {
-		// Directory does not exist or unreadable
+		// Directory read failed
 	}
 
 	return {
-		ebooks: items
+		ebooks: items,
+		isDev
 	};
 };
