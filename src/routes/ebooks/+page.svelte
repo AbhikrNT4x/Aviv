@@ -20,6 +20,8 @@
 	let uploadTitle = $state('');
 	let uploadCategory = $state('General');
 	let uploadDescription = $state('');
+	let uploadProgress = $state(0);
+	let uploadStatusText = $state('');
 	let isUploading = $state(false);
 	let uploadError = $state<string | null>(null);
 	let toastMessage = $state<string | null>(null);
@@ -96,6 +98,43 @@
 		isDragging = false;
 	}
 
+	function uploadWithProgress(formData: FormData): Promise<any> {
+		return new Promise((resolve, reject) => {
+			const xhr = new XMLHttpRequest();
+			xhr.open('POST', '/ebooks/upload');
+
+			xhr.upload.onprogress = (e) => {
+				if (e.lengthComputable) {
+					const pct = Math.round((e.loaded / e.total) * 100);
+					uploadProgress = pct;
+					const loadedMb = (e.loaded / (1024 * 1024)).toFixed(1);
+					const totalMb = (e.total / (1024 * 1024)).toFixed(1);
+					uploadStatusText = `Uploading: ${pct}% (${loadedMb} MB / ${totalMb} MB)`;
+				}
+			};
+
+			xhr.onload = () => {
+				if (xhr.status >= 200 && xhr.status < 300) {
+					try {
+						resolve(JSON.parse(xhr.responseText));
+					} catch {
+						resolve({});
+					}
+				} else {
+					try {
+						const err = JSON.parse(xhr.responseText);
+						reject(new Error(err.message || `Upload failed (status ${xhr.status})`));
+					} catch {
+						reject(new Error(`Upload failed (status ${xhr.status})`));
+					}
+				}
+			};
+
+			xhr.onerror = () => reject(new Error('Network error during upload'));
+			xhr.send(formData);
+		});
+	}
+
 	async function submitUpload(e: SubmitEvent) {
 		e.preventDefault();
 		if (!selectedFile) {
@@ -104,6 +143,8 @@
 		}
 
 		isUploading = true;
+		uploadProgress = 0;
+		uploadStatusText = 'Preparing upload...';
 		uploadError = null;
 
 		try {
@@ -113,16 +154,7 @@
 			formData.append('category', uploadCategory.trim());
 			formData.append('description', uploadDescription.trim());
 
-			const res = await fetch('/ebooks/upload', {
-				method: 'POST',
-				body: formData
-			});
-
-			const result = await res.json();
-
-			if (!res.ok) {
-				throw new Error(result.message || 'Upload failed. Please check file format.');
-			}
+			const result = await uploadWithProgress(formData);
 
 			if (result.item) {
 				localEbooks = [result.item, ...ebooks];
@@ -135,6 +167,8 @@
 			uploadTitle = '';
 			uploadCategory = 'General';
 			uploadDescription = '';
+			uploadProgress = 0;
+			uploadStatusText = '';
 		} catch (err: any) {
 			uploadError = err.message || 'Upload failed. Please try again.';
 		} finally {
@@ -160,6 +194,34 @@
 			}
 		} catch (err: any) {
 			alert(err.message || 'Could not delete file.');
+		}
+	}
+	async function handleDownloadClick(e: MouseEvent, book: EbookItem) {
+		e.preventDefault();
+		const downloadUrl = `/api/download?file=${encodeURIComponent(book.fileUrl)}`;
+
+		try {
+			const res = await fetch(downloadUrl);
+			if (res.status === 429) {
+				const data = await res.json();
+				showToast(data.message || 'Download limit reached (10 files / 10 mins). Please wait before retrying.');
+				return;
+			}
+			if (!res.ok) {
+				showToast('Could not download file.');
+				return;
+			}
+			const blob = await res.blob();
+			const blobUrl = window.URL.createObjectURL(blob);
+			const a = document.createElement('a');
+			a.href = blobUrl;
+			a.download = book.fileUrl.split('/').pop() || `${book.title}.pdf`;
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+			window.URL.revokeObjectURL(blobUrl);
+		} catch {
+			window.location.href = downloadUrl;
 		}
 	}
 </script>
@@ -349,7 +411,7 @@
 						<div class="card-footer">
 							<div class="action-buttons">
 								<a
-									href={book.fileUrl}
+									href="/api/download?file={encodeURIComponent(book.fileUrl)}&mode=view"
 									target="_blank"
 									rel="noopener noreferrer"
 									class="btn-action-primary"
@@ -359,15 +421,15 @@
 									<span>View PDF</span>
 								</a>
 
-								<a
-									href={book.fileUrl}
-									download
+								<button
+									type="button"
 									class="btn-action-secondary"
+									onclick={(e) => handleDownloadClick(e, book)}
 									title="Download PDF file"
 								>
 									<SFIcon name="arrowRight" size={15} />
 									<span>Download</span>
-								</a>
+								</button>
 
 								{#if isDev}
 									<button
@@ -508,6 +570,15 @@
 							class="text-input textarea"
 						></textarea>
 					</div>
+
+					{#if isUploading}
+						<div class="progress-container">
+							<div class="progress-bar-wrap">
+								<div class="progress-bar-fill" style="width: {uploadProgress}%"></div>
+							</div>
+							<p class="progress-text">{uploadStatusText || `Uploading... ${uploadProgress}%`}</p>
+						</div>
+					{/if}
 
 					<div class="modal-actions">
 						<button
@@ -1273,5 +1344,36 @@
 	.btn-submit:disabled {
 		opacity: 0.5;
 		cursor: not-allowed;
+	}
+
+	/* Progress bar */
+	.progress-container {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin: 6px 0;
+	}
+
+	.progress-bar-wrap {
+		width: 100%;
+		height: 8px;
+		border-radius: 999px;
+		background: rgba(140, 140, 145, 0.15);
+		overflow: hidden;
+	}
+
+	.progress-bar-fill {
+		height: 100%;
+		background: var(--md-sys-color-primary);
+		border-radius: 999px;
+		transition: width 0.15s ease-out;
+	}
+
+	.progress-text {
+		font-size: 12.5px;
+		color: var(--md-sys-color-on-surface-variant);
+		margin: 0;
+		text-align: center;
+		font-weight: 500;
 	}
 </style>

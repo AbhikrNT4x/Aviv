@@ -3,6 +3,9 @@ import type { RequestHandler } from './$types';
 import { dev } from '$app/environment';
 import { env } from '$env/dynamic/private';
 import fs from 'fs/promises';
+import { createWriteStream } from 'fs';
+import { pipeline } from 'stream/promises';
+import { Readable } from 'stream';
 import path from 'path';
 
 const EBOOKS_DIR = path.resolve('static/ebooks');
@@ -57,10 +60,11 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		error(413, `File is too large. Maximum size is ${MAX_PDF_SIZE / 1024 / 1024}MB.`);
 	}
 
-	const buffer = await file.arrayBuffer();
-	const uint8 = new Uint8Array(buffer);
-
 	// Validate PDF header (%PDF- => 0x25, 0x50, 0x44, 0x46)
+	// Fast check: only read the first 8 bytes instead of buffering 50MB+ in memory!
+	const headBuffer = await file.slice(0, 8).arrayBuffer();
+	const uint8 = new Uint8Array(headBuffer);
+
 	if (
 		uint8.length < 4 ||
 		uint8[0] !== 0x25 ||
@@ -87,8 +91,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		// Does not exist, safe to use
 	}
 
-	// Write PDF to disk
-	await fs.writeFile(targetPath, uint8);
+	// Stream write directly to disk without loading entire file into Node heap
+	const nodeStream = Readable.fromWeb(file.stream() as any);
+	await pipeline(nodeStream, createWriteStream(targetPath));
 
 	// Update metadata.json
 	let metadata: Record<string, any> = {};
@@ -112,7 +117,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		id: filename.replace(/\.pdf$/i, ''),
 		title: cleanTitle,
 		category,
-		description: description || 'Uploaded PDF guide in your technical library.',
+		description: description || '',
 		fileUrl: `/ebooks/${filename}`,
 		fileSize: sizeStr,
 		year: yearStr,

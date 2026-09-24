@@ -18,6 +18,15 @@ import { env } from '$env/dynamic/private';
  * This keeps the free-tier Supabase auth quota entirely reserved for the
  * writer (you), not consumed by every blog reader.
  */
+
+function applySecurityHeaders(res: Response): Response {
+	res.headers.set('X-Content-Type-Options', 'nosniff');
+	res.headers.set('X-Frame-Options', 'SAMEORIGIN');
+	res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+	res.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+	return res;
+}
+
 export const handle: Handle = async ({ event, resolve }) => {
 	const pathname = event.url.pathname;
 	const isWriteRoute = pathname.startsWith('/write');
@@ -51,7 +60,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		if (hasAuthCookie) {
 			response.headers.set('cache-control', 'private, no-cache, no-store, must-revalidate');
 		}
-		return response;
+		return applySecurityHeaders(response);
 	}
 
 	// ── Write routes: bind the Supabase SSR client ──
@@ -124,8 +133,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.user = session.user;
 	event.locals.session = session;
 
-	return resolve(event, {
+	const response = await resolve(event, {
 		filterSerializedResponseHeaders: (name) =>
 			name === 'content-range' || name === 'x-supabase-api-version'
 	});
+	return applySecurityHeaders(response);
 };

@@ -66,5 +66,6 @@ export const RateLimits = {
 	login: (ip: string) => checkRateLimit(`login:${ip}`, 5, 15 * 60 * 1000),
 	signup: (ip: string) => checkRateLimit(`signup:${ip}`, 5, 30 * 60 * 1000),
 	upload: (userId: string) => checkRateLimit(`upload:${userId}`, 20, 60 * 60 * 1000),
-	save: (userId: string) => checkRateLimit(`save:${userId}`, 60, 60 * 60 * 1000)
+	save: (userId: string) => checkRateLimit(`save:${userId}`, 60, 60 * 60 * 1000),
+	download: (ip: string) => checkRateLimit(`download:${ip}`, 10, 10 * 60 * 1000)
 } as const;

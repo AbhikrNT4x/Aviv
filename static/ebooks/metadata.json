@@ -3,7 +3,7 @@
     "id": "wells_1922_time_machine",
     "title": "Wells 1922 Time Machine",
     "category": "General",
-    "description": "Uploaded PDF guide in your technical library.",
+    "description": "",
     "fileUrl": "/ebooks/wells_1922_time_machine.pdf",
     "fileSize": "3.2 MB",
     "year": "2026",
@@ -13,9 +13,39 @@
     "id": "the-island-of-doctor-moreau-1645716694-_print",
     "title": "The Island of Doctor Moreau",
     "category": "General",
-    "description": "Uploaded PDF guide in your technical library.",
+    "description": "",
     "fileUrl": "/ebooks/the-island-of-doctor-moreau-1645716694-_print.pdf",
     "fileSize": "971.3 KB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "cracking-the-coding-interview-6th-edition-1.pdf": {
+    "id": "cracking-the-coding-interview-6th-edition-1",
+    "title": "Cracking The Coding Interview 6th Edition",
+    "category": "Coding",
+    "description": "",
+    "fileUrl": "/ebooks/cracking-the-coding-interview-6th-edition-1.pdf",
+    "fileSize": "53.8 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "operating-system-concepts-wiley-global-education-2018-by-abraham-silberschatz_-10th-edition.pdf": {
+    "id": "operating-system-concepts-wiley-global-education-2018-by-abraham-silberschatz_-10th-edition",
+    "title": "Operating System Concepts Wiley Global Education (2018) BY Abraham Silberschatz  10th Edition",
+    "category": "OS",
+    "description": "",
+    "fileUrl": "/ebooks/operating-system-concepts-wiley-global-education-2018-by-abraham-silberschatz_-10th-edition.pdf",
+    "fileSize": "14.5 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "data-structures-and-algorithms-made-easy-in-java-narasimha-karumanchi.pdf": {
+    "id": "data-structures-and-algorithms-made-easy-in-java-narasimha-karumanchi",
+    "title": "Data Structures And Algorithms Made Easy In Java   Narasimha Karumanchi",
+    "category": "DSA",
+    "description": "",
+    "fileUrl": "/ebooks/data-structures-and-algorithms-made-easy-in-java-narasimha-karumanchi.pdf",
+    "fileSize": "35.7 MB",
     "year": "2026",
     "badge": "PDF"
   }
