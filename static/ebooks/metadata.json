@@ -48,5 +48,75 @@
     "fileSize": "35.7 MB",
     "year": "2026",
     "badge": "PDF"
+  },
+  "elements-of-programming-interview-java.pdf": {
+    "id": "elements-of-programming-interview-java",
+    "title": "Elements of Programming Interview Java",
+    "category": "JAVA",
+    "description": "",
+    "fileUrl": "/ebooks/elements-of-programming-interview-java.pdf",
+    "fileSize": "10.1 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "2013-stroustrup-the-c-programming-language-4th-edition.pdf": {
+    "id": "2013-stroustrup-the-c-programming-language-4th-edition",
+    "title": "2013 Stroustrup   The C++ Programming Language 4th Edition",
+    "category": "C++",
+    "description": "",
+    "fileUrl": "/ebooks/2013-stroustrup-the-c-programming-language-4th-edition.pdf",
+    "fileSize": "4.2 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "alan_beaulieu-learning_sql-en.pdf": {
+    "id": "alan_beaulieu-learning_sql-en",
+    "title": "Alan Beaulieu Learning SQL",
+    "category": "SQL",
+    "description": "",
+    "fileUrl": "/ebooks/alan_beaulieu-learning_sql-en.pdf",
+    "fileSize": "1.8 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "thinkpython2.pdf": {
+    "id": "thinkpython2",
+    "title": "Think Python",
+    "category": "Python",
+    "description": "",
+    "fileUrl": "/ebooks/thinkpython2.pdf",
+    "fileSize": "899.8 KB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "writing-an-interpreter-in-go.pdf": {
+    "id": "writing-an-interpreter-in-go",
+    "title": "Writing An INTERPRETER In Go",
+    "category": "Go",
+    "description": "",
+    "fileUrl": "/ebooks/writing-an-interpreter-in-go.pdf",
+    "fileSize": "913.8 KB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "reverse-engineering-code-with-ida-pro.pdf": {
+    "id": "reverse-engineering-code-with-ida-pro",
+    "title": "Reverse Engineering Code with IDA Pro",
+    "category": "Reverse Engineering",
+    "description": "",
+    "fileUrl": "/ebooks/reverse-engineering-code-with-ida-pro.pdf",
+    "fileSize": "4.9 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "practical-malware-analysis.pdf": {
+    "id": "practical-malware-analysis",
+    "title": "Practical Malware Analysis",
+    "category": "Malware Analysis",
+    "description": "",
+    "fileUrl": "/ebooks/practical-malware-analysis.pdf",
+    "fileSize": "9.5 MB",
+    "year": "2026",
+    "badge": "PDF"
   }
 }
