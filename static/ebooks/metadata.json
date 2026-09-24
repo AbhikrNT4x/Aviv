@@ -1,0 +1,22 @@
+{
+  "wells_1922_time_machine.pdf": {
+    "id": "wells_1922_time_machine",
+    "title": "Wells 1922 Time Machine",
+    "category": "General",
+    "description": "Uploaded PDF guide in your technical library.",
+    "fileUrl": "/ebooks/wells_1922_time_machine.pdf",
+    "fileSize": "3.2 MB",
+    "year": "2026",
+    "badge": "PDF"
+  },
+  "the-island-of-doctor-moreau-1645716694-_print.pdf": {
+    "id": "the-island-of-doctor-moreau-1645716694-_print",
+    "title": "The Island of Doctor Moreau",
+    "category": "General",
+    "description": "Uploaded PDF guide in your technical library.",
+    "fileUrl": "/ebooks/the-island-of-doctor-moreau-1645716694-_print.pdf",
+    "fileSize": "971.3 KB",
+    "year": "2026",
+    "badge": "PDF"
+  }
+}

@@ -32,8 +32,7 @@
 						<li><a href="/">{languageStore.t.nav.overview}</a></li>
 						<li><a href="/articles">{languageStore.t.nav.articles}</a></li>
 						<li><a href="/categories">{languageStore.t.nav.categories ?? 'Categories'}</a></li>
-						<li><a href="/saved">{languageStore.t.nav.saved ?? 'Saved'}</a></li>
-						<li><a href="/friends">{languageStore.t.nav.friends ?? 'Friends'}</a></li>
+						<li><a href="/ebooks">{languageStore.t.nav.ebooks ?? 'Ebooks'}</a></li>
 						<li><a href="/about">{languageStore.t.nav.about}</a></li>
 					</ul>
 				</div>

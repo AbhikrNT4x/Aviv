@@ -25,8 +25,9 @@ export const TRANSLATIONS = {
 		nav: {
 			overview: 'Overview',
 			articles: 'Articles',
+			categories: 'Categories',
+			ebooks: 'Ebooks',
 			friends: 'Friends',
-			categories: 'Friends',
 			projects: 'Projects',
 			about: 'About',
 			saved: 'Saved'
@@ -137,8 +138,9 @@ export const TRANSLATIONS = {
 		nav: {
 			overview: '概览',
 			articles: '文章',
-			friends: '友人链',
 			categories: '分类',
+			ebooks: '电子书',
+			friends: '友人链',
 			projects: '项目',
 			about: '关于',
 			saved: '书签'
@@ -244,8 +246,9 @@ export const TRANSLATIONS = {
 		nav: {
 			overview: 'Inicio',
 			articles: 'Artículos',
-			friends: 'Amigos',
 			categories: 'Categorías',
+			ebooks: 'Libros electrónicos',
+			friends: 'Amigos',
 			projects: 'Proyectos',
 			about: 'Acerca de',
 			saved: 'Guardados'

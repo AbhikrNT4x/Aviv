@@ -37,7 +37,9 @@
 			| 'globe'
 			| 'friends'
 			| 'twitter'
-			| 'youtube';
+			| 'youtube'
+			| 'ebooks'
+			| 'book';
 		size?: number;
 		color?: string;
 		class?: string;
@@ -257,6 +259,12 @@
 			fill={color}
 			stroke="none"
 		/>
+	{:else if name === 'ebooks' || name === 'book'}
+		<!-- SF Symbol: book.closed -->
+		<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5z" />
+		<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+		<line x1="9" y1="7" x2="15" y2="7" />
+		<line x1="9" y1="11" x2="13" y2="11" />
 	{/if}
 </svg>
 

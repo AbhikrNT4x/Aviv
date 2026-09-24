@@ -5,8 +5,7 @@
 		{ href: '/', label: 'Overview' },
 		{ href: '/articles', label: 'Articles' },
 		{ href: '/categories', label: 'Categories' },
-		{ href: '/saved', label: 'Saved' },
-		{ href: '/friends', label: 'Friends' },
+		{ href: '/ebooks', label: 'Ebooks' },
 		{ href: '/about', label: 'About' }
 	];
 
