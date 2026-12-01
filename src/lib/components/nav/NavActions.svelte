@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { searchStore } from '$lib/stores/search.svelte';
 	import ThemeToggle from '../ThemeToggle.svelte';
-	import LanguageToggle from '../LanguageToggle.svelte';
 	import SFIcon from '../SFIcon.svelte';
 	import { SITE_GITHUB } from '$lib/config';
 
@@ -29,7 +28,6 @@
 
 	<ThemeToggle />
 
-	<LanguageToggle />
 	<a
 		href={SITE_GITHUB}
 		target="_blank"

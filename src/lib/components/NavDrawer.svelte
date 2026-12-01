@@ -2,7 +2,6 @@
 	import logo from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
 	import NavGlassSlider from './nav/NavGlassSlider.svelte';
-	import LanguageToggle from './LanguageToggle.svelte';
 	import { SITE_NAME, SITE_GITHUB } from '$lib/config';
 
 	interface Props {
@@ -15,8 +14,8 @@
 	let navLinks = [
 		{ href: '/', label: 'Overview', icon: 'articles' as const },
 		{ href: '/articles', label: 'Articles', icon: 'articles' as const },
+		{ href: '/projects', label: 'Projects', icon: 'code' as const },
 		{ href: '/categories', label: 'Categories', icon: 'categories' as const },
-		{ href: '/ebooks', label: 'Ebooks', icon: 'ebooks' as const },
 		{ href: '/about', label: 'About', icon: 'person' as const }
 	];
 
@@ -88,7 +87,6 @@
 		</div>
 
 		<div class="drawer-prod-actions">
-			<LanguageToggle />
 			<a
 				href={SITE_GITHUB}
 				target="_blank"

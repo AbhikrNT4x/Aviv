@@ -119,7 +119,7 @@ img {
 
 /* ── Selection ── */
 ::selection {
-	background: rgba(0, 113, 227, 0.25);
+	background: rgba(229, 154, 60, 0.25);
 	color: var(--md-sys-color-on-background);
 }
 
@@ -192,14 +192,14 @@ img {
 
 .card:hover,
 .liquid-glass:hover {
-	transform: translateY(-3px) scale(1.008);
+	transform: translateY(-2px);
 	box-shadow: var(--card-shadow-hover);
-	border-color: rgba(255, 255, 255, 0.3);
+	border-color: rgba(255, 255, 255, 0.18);
 }
 
 :global([data-theme='dark']) .card:hover,
 :global([data-theme='dark']) .liquid-glass:hover {
-	border-color: rgba(255, 255, 255, 0.22);
+	border-color: rgba(255, 255, 255, 0.18);
 }
 
 /* ── Divider ── */

@@ -6,7 +6,6 @@
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getPublishedPosts } from '$lib/data/posts';
 	import { categories } from '$lib/data/categories';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import { SITE_NAME } from '$lib/config';
@@ -74,24 +73,24 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.articlesPage.title} | {SITE_NAME}</title>
-	<meta name="description" content={languageStore.t.articlesPage.description} />
+	<title>Articles | {SITE_NAME}</title>
+	<meta name="description" content="Technical articles on cybersecurity, Linux internals, reverse engineering, and systems research." />
 </svelte:head>
 
 <main class="articles-page" id="main-content">
 	<div class="container">
 		<Breadcrumbs
 			crumbs={[
-				{ label: languageStore.t.nav.overview, href: '/' },
-				{ label: languageStore.t.nav.articles }
+				{ label: 'Overview', href: '/' },
+				{ label: 'Articles' }
 			]}
 		/>
 
 		<header class="page-header">
-			<h1 class="display-small">{languageStore.t.articlesPage.title}</h1>
+			<h1 class="display-small">Articles</h1>
 			<p class="body-large page-subtitle">
 				{filteredPosts.length} of {allPosts.length}
-				{languageStore.t.articlesPage.description}
+				technical writeups and notes.
 			</p>
 		</header>
 
@@ -103,7 +102,7 @@
 				onclick={() => selectCategory('')}
 				aria-pressed={!selectedCategory}
 			>
-				{languageStore.t.articlesPage.allCategories}
+				All Categories
 			</button>
 			{#each categories as category}
 				<CategoryChip

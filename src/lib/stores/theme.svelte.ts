@@ -6,22 +6,16 @@
 const STORAGE_KEY = 'iris-theme';
 
 function createThemeStore() {
-	// Detect initial preference (runs server-side too, defaults to 'light')
+	// Detect initial preference (defaults to 'dark' for Tactical Glass)
 	function getInitialTheme(): 'light' | 'dark' {
 		if (typeof localStorage !== 'undefined') {
 			const stored = localStorage.getItem(STORAGE_KEY);
 			if (stored === 'dark' || stored === 'light') return stored;
 		}
-		if (
-			typeof window !== 'undefined' &&
-			window.matchMedia('(prefers-color-scheme: dark)').matches
-		) {
-			return 'dark';
-		}
-		return 'light';
+		return 'dark';
 	}
 
-	let theme = $state<'light' | 'dark'>('light');
+	let theme = $state<'light' | 'dark'>('dark');
 	let initialized = $state(false);
 
 	function init() {
@@ -46,7 +40,7 @@ function createThemeStore() {
 			document.documentElement.setAttribute('data-theme', t);
 			const metaThemeColor = document.getElementById('theme-color-meta');
 			if (metaThemeColor) {
-				metaThemeColor.setAttribute('content', t === 'dark' ? '#1C1B1F' : '#6750A4');
+				metaThemeColor.setAttribute('content', t === 'dark' ? '#0E0F11' : '#F7F7F5');
 			}
 			// Update glass CSS variables for new theme
 			import('./glass.svelte').then(({ glassStore }) => {

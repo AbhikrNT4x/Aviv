@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#F5F5F7" id="theme-color-meta" />
+		<meta name="theme-color" content="#0E0F11" id="theme-color-meta" />
 		<script>
 			(function () {
 				try {
@@ -11,9 +11,7 @@
 					var theme =
 						stored === 'dark' || stored === 'light'
 							? stored
-							: window.matchMedia('(prefers-color-scheme: dark)').matches
-								? 'dark'
-								: 'light';
+							: 'dark';
 					document.documentElement.setAttribute('data-theme', theme);
 				} catch (e) {}
 			})();

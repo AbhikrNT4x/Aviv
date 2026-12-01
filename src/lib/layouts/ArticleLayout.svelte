@@ -10,7 +10,6 @@
 	import ArticleCard from '$lib/components/ArticleCard.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getRelatedPosts } from '$lib/data/posts';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { SITE_URL, SITE_NAME, SITE_OG_IMAGE } from '$lib/config';
 
 	interface Heading {
@@ -30,17 +29,12 @@
 
 	const relatedPosts = $derived(getRelatedPosts(post.slug, post.category, 3));
 
-	const translatedPost = $derived(
-		languageStore.translatePost(post.slug, post.title, post.description)
-	);
-	const translatedCat = $derived(languageStore.translateCategory(post.category, post.category, ''));
-
 	const jsonLd = $derived(
 		JSON.stringify({
 			'@context': 'https://schema.org',
 			'@type': 'TechArticle',
-			headline: translatedPost.title,
-			description: translatedPost.description,
+			headline: post.title,
+			description: post.description,
 			image: post.image
 				? post.image.startsWith('http')
 					? post.image
@@ -68,18 +62,6 @@
 
 	let readingProgress = $state(0);
 	let headings = $state<Heading[]>([]);
-
-	$effect(() => {
-		const lang = languageStore.currentLanguage;
-		const articleEl = document.getElementById('article-content');
-		if (!articleEl) return;
-
-		if (lang !== 'en') {
-			languageStore.translateArticleBody(articleEl);
-		} else {
-			languageStore.restoreArticleBody(articleEl);
-		}
-	});
 
 	// Re-run whenever the article slug changes (client-side navigation reuses this component).
 	// onMount only fires once on first mount - $effect re-runs on every slug change, keeping
@@ -204,16 +186,16 @@
 </script>
 
 <svelte:head>
-	<title>{translatedPost.title} | {SITE_NAME}</title>
-	<meta name="description" content={translatedPost.description} />
+	<title>{post.title} | {SITE_NAME}</title>
+	<meta name="description" content={post.description} />
 	<meta name="author" content={post.author} />
 
 	<!-- Canonical -->
 	<link rel="canonical" href="{SITE_URL}/articles/{post.slug}" />
 
 	<!-- Open Graph (article) -->
-	<meta property="og:title" content={translatedPost.title} />
-	<meta property="og:description" content={translatedPost.description} />
+	<meta property="og:title" content={post.title} />
+	<meta property="og:description" content={post.description} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content="{SITE_URL}/articles/{post.slug}" />
 	<meta
@@ -238,8 +220,8 @@
 
 	<!-- Twitter / X Card -->
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content={translatedPost.title} />
-	<meta name="twitter:description" content={translatedPost.description} />
+	<meta name="twitter:title" content={post.title} />
+	<meta name="twitter:description" content={post.description} />
 	<meta
 		name="twitter:image"
 		content={post.image
@@ -270,9 +252,9 @@
 		<div class="article-breadcrumbs">
 			<Breadcrumbs
 				crumbs={[
-					{ label: languageStore.t.nav.overview, href: '/' },
-					{ label: languageStore.t.nav.articles, href: '/articles' },
-					{ label: translatedPost.title }
+					{ label: 'Overview', href: '/' },
+					{ label: 'Articles', href: '/articles' },
+					{ label: post.title }
 				]}
 			/>
 		</div>
@@ -284,11 +266,11 @@
 				<header class="article-header">
 					<div class="article-category-tag">
 						<SFIcon name="categories" size={14} />
-						<span>{translatedCat.name}</span>
+						<span>{post.category}</span>
 					</div>
 
-					<h1 class="article-title">{translatedPost.title}</h1>
-					<p class="article-description">{translatedPost.description}</p>
+					<h1 class="article-title">{post.title}</h1>
+					<p class="article-description">{post.description}</p>
 
 					<div class="article-meta">
 						<div class="meta-author">
@@ -301,7 +283,7 @@
 						<time datetime={post.date} class="body-medium">{formatDate(post.date)}</time>
 						<span class="meta-sep">·</span>
 						<span class="body-medium"
-							>{post.readingTime} {languageStore.t.articleDetail.minRead}</span
+							>{post.readingTime} min read</span
 						>
 					</div>
 
@@ -312,30 +294,6 @@
 					</div>
 				</header>
 
-
-				<!-- Translation Notice -->
-				{#if languageStore.currentLanguage !== 'en'}
-					<div class="translation-notice liquid-glass">
-						<SFIcon name="globe" size={15} />
-						<span>
-							{#if languageStore.isTranslating}
-								Translating article content...
-							{:else if languageStore.currentLanguage === 'zh'}
-								已为您自动将文章内容翻译为中文
-							{:else}
-								Contenido traducido al español
-							{/if}
-						</span>
-						<button
-							class="reset-lang-btn"
-							onclick={() => languageStore.setLanguage('en')}
-							title="View Original English"
-						>
-							Original (EN)
-						</button>
-					</div>
-				{/if}
-
 				<!-- Content -->
 				<div class="article-body typography-body" id="article-content">
 					{@render children()}
@@ -344,7 +302,7 @@
 				<hr class="article-divider" />
 
 				<!-- Share -->
-				<ShareButtons title={translatedPost.title} slug={post.slug} />
+				<ShareButtons title={post.title} slug={post.slug} />
 
 				<!-- Author card -->
 				<AuthorCard />
@@ -353,37 +311,27 @@
 				{#if prevPost || nextPost}
 					<nav class="article-nav" aria-label="Article navigation">
 						{#if prevPost}
-							{@const transPrev = languageStore.translatePost(
-								prevPost.slug,
-								prevPost.title,
-								prevPost.description
-							)}
 							<!-- data-sveltekit-reload forces a full page load so the article component
 							     fully remounts, preventing stale content and View Transition bleed -->
 							<a href={`/articles/${prevPost.slug}`} class="nav-article nav-prev" data-sveltekit-reload>
 								<SFIcon name="arrowRight" size={16} class="icon-flip" />
 								<div>
 									<span class="nav-label label-small"
-										>{languageStore.t.articleDetail.prevArticle}</span
+										>Previous Article</span
 									>
-									<span class="nav-title">{transPrev.title}</span>
+									<span class="nav-title">{prevPost.title}</span>
 								</div>
 							</a>
 						{:else}
 							<div></div>
 						{/if}
 						{#if nextPost}
-							{@const transNext = languageStore.translatePost(
-								nextPost.slug,
-								nextPost.title,
-								nextPost.description
-							)}
 							<a href={`/articles/${nextPost.slug}`} class="nav-article nav-next" data-sveltekit-reload>
 								<div>
 									<span class="nav-label label-small"
-										>{languageStore.t.articleDetail.nextArticle}</span
+										>Next Article</span
 									>
-									<span class="nav-title">{transNext.title}</span>
+									<span class="nav-title">{nextPost.title}</span>
 								</div>
 								<SFIcon name="arrowRight" size={16} />
 							</a>
@@ -394,7 +342,7 @@
 				<!-- Related Articles -->
 				{#if relatedPosts.length > 0}
 					<section class="related-posts" aria-label="Related articles">
-						<h2 class="title-large">{languageStore.t.home.featuredTitle}</h2>
+						<h2 class="title-large">Related Articles</h2>
 						<div class="related-grid">
 							{#each relatedPosts as p, i}
 								<ArticleCard post={p} index={i} />

@@ -6,7 +6,6 @@
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { categories } from '$lib/data/categories';
 	import { getPublishedPosts } from '$lib/data/posts';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { SITE_NAME, SITE_AUTHOR, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
 	const posts = getPublishedPosts();
@@ -21,7 +20,7 @@
 			group: 'Android & OS',
 			items: ['Jetpack Compose', 'Android Runtime', 'Coroutines', 'Room', 'Hilt']
 		},
-		{ group: 'Linux', items: ['Arch Linux', 'Hyprland', 'Neovim', 'Fish', 'systemd', 'Docker'] },
+		{ group: 'Linux', items: ['Kali Linux', 'i3wm', 'Neovim', 'Zsh', 'systemd', 'Docker'] },
 		{ group: 'Web & AI', items: ['SvelteKit', 'TypeScript', 'Ollama', 'PyTorch', 'Vite'] }
 	];
 
@@ -35,7 +34,7 @@
 			items: [
 				'Contributed to open source software tools',
 				'Started deep dive into local LLMs',
-				'Moved daily driver to Hyprland on Arch'
+				'Switched daily security lab to Kali Linux'
 			]
 		},
 		{
@@ -50,16 +49,16 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.aboutPage.title} | {SITE_NAME}</title>
-	<meta name="description" content={languageStore.t.aboutPage.subtitle} />
+	<title>About | {SITE_NAME}</title>
+	<meta name="description" content="Security researcher & Linux systems engineer." />
 </svelte:head>
 
 <main class="about-page" id="main-content">
 	<div class="container">
 		<Breadcrumbs
 			crumbs={[
-				{ label: languageStore.t.nav.overview, href: '/' },
-				{ label: languageStore.t.nav.about }
+				{ label: 'Overview', href: '/' },
+				{ label: 'About' }
 			]}
 		/>
 
@@ -73,15 +72,16 @@
 					<p class="hello label-medium">Hello, I'm</p>
 					<h1 class="display-small" id="about-name">{SITE_AUTHOR}</h1>
 					<p class="about-tagline title-large">
-						{languageStore.t.aboutPage.subtitle}
+						Security researcher &amp; Linux systems engineer.
 					</p>
 					<p class="about-bio body-large">
-						{languageStore.t.aboutPage.bioContent}
+						I write technical notes on cybersecurity, Linux kernel internals, reverse engineering,
+						Android security, and local AI systems.
 					</p>
 					<div class="about-actions">
 						<a href="/articles" class="btn-filled">
 							<SFIcon name="articles" size={16} color="var(--md-sys-color-surface)" />
-							<span>{languageStore.t.hero.browseArticles}</span>
+							<span>Browse Articles</span>
 						</a>
 						<a
 							href={SITE_GITHUB}
@@ -109,22 +109,17 @@
 		<!-- What I write about -->
 		<section class="about-section" aria-labelledby="writing-heading">
 			<h2 class="headline-medium section-title" id="writing-heading">
-				{languageStore.t.aboutPage.expertiseTitle}
+				Areas of Focus
 			</h2>
 			<div class="topics-grid">
 				{#each categories as cat}
-					{@const translatedCat = languageStore.translateCategory(
-						cat.slug,
-						cat.name,
-						cat.description
-					)}
 					<a href="/articles?category={cat.slug}" class="topic-card liquid-glass">
 						<div class="topic-icon">
 							<SFIcon name="code" size={18} />
 						</div>
 						<div>
-							<h3 class="title-medium">{translatedCat.name}</h3>
-							<p class="body-small topic-desc">{translatedCat.description}</p>
+							<h3 class="title-medium">{cat.name}</h3>
+							<p class="body-small topic-desc">{cat.description}</p>
 						</div>
 					</a>
 				{/each}

@@ -2,7 +2,6 @@
 	import { friends } from '$lib/data/friends';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { SITE_NAME } from '$lib/config';
 
 	let searchQuery = $state('');
@@ -32,8 +31,8 @@
 	<div class="container">
 		<Breadcrumbs
 			crumbs={[
-				{ label: languageStore.t.nav.overview, href: '/' },
-				{ label: languageStore.t.nav.friends ?? 'Friends' }
+				{ label: 'Overview', href: '/' },
+				{ label: 'Friends' }
 			]}
 		/>
 

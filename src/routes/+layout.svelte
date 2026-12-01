@@ -5,7 +5,6 @@
 	import Footer from '$lib/components/Footer.svelte';
 	import { themeStore } from '$lib/stores/theme.svelte';
 	import { glassStore } from '$lib/stores/glass.svelte';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { loadMaterialComponents } from '$lib/utils/material';
 	import { onMount } from 'svelte';
 	import favicon from '$lib/assets/logo1.png';
@@ -19,11 +18,9 @@
 	let drawerOpen = $state(false);
 
 	onMount(async () => {
-		// Initialize theme, glass mode (client-side only)
-		// languageStore still initializes silently in English - the toggle UI has been removed
+		// Initialize theme and glass mode (client-side only)
 		themeStore.init();
 		glassStore.init();
-		languageStore.init();
 
 		// Load Material Web components (must be client-side)
 		await loadMaterialComponents();

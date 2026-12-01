@@ -3,7 +3,6 @@
 	import { getPublishedPosts, type Post } from '$lib/data/posts';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { SITE_NAME } from '$lib/config';
 
 	const allPosts = getPublishedPosts();
@@ -41,16 +40,16 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.categoriesPage.title} | {SITE_NAME}</title>
-	<meta name="description" content={languageStore.t.categoriesPage.description} />
+	<title>Categories | {SITE_NAME}</title>
+	<meta name="description" content="Explore technical writeups organized by topic and domain." />
 </svelte:head>
 
 <main class="categories-page" id="main-content">
 	<div class="container">
 		<Breadcrumbs
 			crumbs={[
-				{ label: languageStore.t.nav.overview, href: '/' },
-				{ label: languageStore.t.nav.categories ?? 'Categories' }
+				{ label: 'Overview', href: '/' },
+				{ label: 'Categories' }
 			]}
 		/>
 
@@ -59,9 +58,9 @@
 				<SFIcon name="categories" size={18} />
 				<span>Topic Directory</span>
 			</div>
-			<h1 class="display-small">{languageStore.t.categoriesPage.title}</h1>
+			<h1 class="display-small">Categories</h1>
 			<p class="body-large page-subtitle">
-				{languageStore.t.categoriesPage.description}
+				Explore technical writeups organized by topic and domain.
 			</p>
 		</header>
 
@@ -105,7 +104,6 @@
 		{:else}
 			<div class="categories-grid">
 				{#each filteredCategories as cat, i}
-					{@const transCat = languageStore.translateCategory(cat.slug, cat.name, cat.description)}
 					<article
 						class="category-card liquid-glass"
 						style="--cat-color: {cat.color}; --cat-container: {cat.colorContainer}; --delay: {i * 40}ms;"
@@ -122,11 +120,11 @@
 						<div class="card-body">
 							<h2 class="category-name title-large">
 								<a href="/articles?category={encodeURIComponent(cat.slug)}">
-									{transCat.name}
+									{cat.name}
 								</a>
 							</h2>
 							<p class="category-description body-medium">
-								{transCat.description}
+								{cat.description}
 							</p>
 						</div>
 
@@ -135,11 +133,10 @@
 								<span class="recent-label label-small">Recent in this topic:</span>
 								<ul class="recent-posts-list">
 									{#each cat.recentPosts as post}
-										{@const transPost = languageStore.translatePost(post.slug, post.title, post.description)}
 										<li class="recent-post-item">
 											<a href="/articles/{post.slug}" class="recent-post-link">
 												<span class="post-bullet" style="background: {cat.color};"></span>
-												<span class="recent-title">{transPost.title}</span>
+												<span class="recent-title">{post.title}</span>
 											</a>
 										</li>
 									{/each}
@@ -151,7 +148,7 @@
 							<a
 								href="/articles?category={encodeURIComponent(cat.slug)}"
 								class="explore-btn"
-								aria-label="View all {transCat.name} articles"
+								aria-label="View all {cat.name} articles"
 							>
 								<span>Explore Articles</span>
 								<SFIcon name="arrowRight" size={14} />

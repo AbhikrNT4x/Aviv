@@ -4,7 +4,6 @@
 	import { getCategoryColor } from '$lib/data/categories';
 	import Tag from './Tag.svelte';
 	import { bookmarksStore } from '$lib/stores/bookmarks.svelte';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { onMount } from 'svelte';
 	import SFIcon from './SFIcon.svelte';
 
@@ -31,11 +30,6 @@
 
 	const bookmarked = $derived(bookmarksStore.isBookmarked(post.slug));
 
-	const translatedPost = $derived(
-		languageStore.translatePost(post.slug, post.title, post.description)
-	);
-	const translatedCat = $derived(languageStore.translateCategory(post.category, post.category, ''));
-
 	function toggleBookmark(e: MouseEvent) {
 		e.preventDefault();
 		e.stopPropagation();
@@ -48,7 +42,8 @@
 	<div class="card-header-bar">
 		<a href={`/articles?category=${encodeURIComponent(post.category)}`} class="category-badge-link">
 			<span class="category-badge" style="--cat-color: {categoryColor}">
-				{translatedCat.name}
+				<span class="cat-dot" aria-hidden="true"></span>
+				{post.category}
 			</span>
 		</a>
 		<button
@@ -56,12 +51,8 @@
 			class="bookmark-btn"
 			class:bookmarked
 			onclick={toggleBookmark}
-			aria-label={bookmarked
-				? languageStore.t.articleDetail.saved
-				: languageStore.t.articleDetail.save}
-			title={bookmarked
-				? languageStore.t.articleDetail.saved
-				: languageStore.t.articleDetail.save}
+			aria-label={bookmarked ? 'Saved' : 'Save'}
+			title={bookmarked ? 'Saved' : 'Save'}
 		>
 			<SFIcon
 				name={bookmarked ? 'bookmarked' : 'bookmark'}
@@ -72,16 +63,16 @@
 	</div>
 
 	<!-- Content Link -->
-	<a href={`/articles/${post.slug}`} class="card-link" aria-label={translatedPost.title}>
+	<a href={`/articles/${post.slug}`} class="card-link" aria-label={post.title}>
 		<div class="card-content">
 			<div class="card-meta">
 				<time class="label-small" datetime={post.date}>{formatDate(post.date)}</time>
 				<span class="dot" aria-hidden="true">·</span>
-				<span class="label-small">{post.readingTime} {languageStore.t.articleDetail.minRead}</span>
+				<span class="label-small">{post.readingTime} min read</span>
 			</div>
 
-			<h3 class="card-title">{translatedPost.title}</h3>
-			<p class="card-desc">{translatedPost.description}</p>
+			<h3 class="card-title">{post.title}</h3>
+			<p class="card-desc">{post.description}</p>
 
 			<div class="card-tags">
 				{#each post.tags.slice(0, 3) as tag}
@@ -111,9 +102,9 @@
 	}
 
 	.article-card:hover {
-		transform: translateY(-3px) scale(1.008);
+		transform: translateY(-2px);
 		box-shadow: var(--card-shadow-hover);
-		border-color: rgba(255, 255, 255, 0.28);
+		border-color: rgba(255, 255, 255, 0.18);
 	}
 
 	.card-link {
@@ -140,14 +131,24 @@
 	.category-badge {
 		display: inline-flex;
 		align-items: center;
+		gap: 6px;
 		padding: 3px 10px;
 		border-radius: var(--md-sys-shape-corner-full);
 		background: var(--md-sys-color-surface-variant);
 		border: 1px solid var(--glass-border);
-		color: var(--md-sys-color-primary);
-		font-size: 11.5px;
+		color: var(--md-sys-color-on-surface);
+		font-family: var(--font-mono);
+		font-size: 11px;
 		font-weight: 600;
-		letter-spacing: 0.02em;
+		letter-spacing: 0.03em;
+	}
+
+	.cat-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--cat-color, var(--tactical-cyan));
+		box-shadow: 0 0 6px var(--cat-color, var(--tactical-cyan));
 	}
 
 	.bookmark-btn {
@@ -195,7 +196,8 @@
 		display: flex;
 		align-items: center;
 		gap: 6px;
-		font-size: 12px;
+		font-family: var(--font-mono);
+		font-size: 11.5px;
 		color: var(--md-sys-color-on-surface-variant);
 	}
 

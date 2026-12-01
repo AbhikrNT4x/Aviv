@@ -1,7 +1,6 @@
 <script lang="ts">
 	import logo from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { categories } from '$lib/data/categories';
 	import { SITE_NAME, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
 
@@ -20,20 +19,20 @@
 					<span class="brand-name">{SITE_NAME}</span>
 				</a>
 				<p class="brand-tagline">
-					{languageStore.t.footer.tagline}
+					Technical notes on cybersecurity, Linux internals, reverse engineering, and systems research.
 				</p>
 			</div>
 
 			<!-- Navigation -->
 			<nav class="footer-nav" aria-label="Footer navigation">
 				<div class="nav-group">
-					<p class="nav-group-title">{languageStore.t.footer.quickLinks}</p>
+					<p class="nav-group-title">Quick Links</p>
 					<ul>
-						<li><a href="/">{languageStore.t.nav.overview}</a></li>
-						<li><a href="/articles">{languageStore.t.nav.articles}</a></li>
-						<li><a href="/categories">{languageStore.t.nav.categories ?? 'Categories'}</a></li>
-						<li><a href="/ebooks">{languageStore.t.nav.ebooks ?? 'Ebooks'}</a></li>
-						<li><a href="/about">{languageStore.t.nav.about}</a></li>
+						<li><a href="/">Overview</a></li>
+						<li><a href="/articles">Articles</a></li>
+						<li><a href="/projects">Projects</a></li>
+						<li><a href="/categories">Categories</a></li>
+						<li><a href="/about">About</a></li>
 					</ul>
 				</div>
 				<div class="nav-group">
@@ -48,7 +47,7 @@
 					</ul>
 				</div>
 				<div class="nav-group nav-group-connect">
-					<p class="nav-group-title">{languageStore.t.footer.connect}</p>
+					<p class="nav-group-title">Connect</p>
 					<ul>
 						<li>
 							<a href={SITE_GITHUB} target="_blank" rel="noopener noreferrer">
@@ -65,7 +64,7 @@
 						<li>
 							<a href="/rss.xml">
 								<SFIcon name="rss" size={14} />
-								<span>{languageStore.t.footer.rss}</span>
+								<span>RSS Feed</span>
 							</a>
 						</li>
 					</ul>
@@ -76,14 +75,14 @@
 		<hr class="divider" />
 
 		<div class="footer-bottom">
-			<p class="copyright">© 2018-{currentYear} {SITE_NAME}. {languageStore.t.footer.copyright}</p>
+			<p class="copyright">© 2018-{currentYear} {SITE_NAME}. All rights reserved.</p>
 			<button
 				class="back-to-top liquid-glass"
 				onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-				aria-label={languageStore.t.common.backToTop}
+				aria-label="Back to top"
 			>
 				<SFIcon name="arrowUp" size={13} />
-				<span>{languageStore.t.common.backToTop}</span>
+				<span>Back to top</span>
 			</button>
 		</div>
 	</div>

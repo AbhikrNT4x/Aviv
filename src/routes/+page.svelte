@@ -1,15 +1,17 @@
 <script lang="ts">
 	import Hero from '$lib/components/Hero.svelte';
 	import ArticleCard from '$lib/components/ArticleCard.svelte';
+	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getPublishedPosts } from '$lib/data/posts';
+	import { getFeaturedProjects } from '$lib/data/projects';
 	import { friends } from '$lib/data/friends';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { goto } from '$app/navigation';
 	import { SITE_NAME } from '$lib/config';
 
 	const posts = getPublishedPosts();
 	const latestPosts = posts.slice(0, 6);
+	const featuredProjects = getFeaturedProjects();
 
 	function handleCategoryClick(slug: string) {
 		goto(`/articles?category=${slug}`);
@@ -38,12 +40,12 @@
 	<div class="container">
 		<div class="section-header">
 			<div class="section-label">
-				<SFIcon name="articles" size={15} />
-				<span class="label-medium">{languageStore.t.home.latestBadge}</span>
+				<SFIcon name="articles" size={14} />
+				<span class="label-medium">Latest Posts</span>
 			</div>
-			<h2 class="headline-medium" id="articles-heading">{languageStore.t.home.latestTitle}</h2>
+			<h2 class="headline-medium" id="articles-heading">Recent Writeups</h2>
 			<p class="body-large section-desc">
-				{languageStore.t.home.featuredDesc}
+				Notes from my terminal: kernel internals, security bugs, Linux setups, and code.
 			</p>
 		</div>
 
@@ -55,7 +57,36 @@
 
 		<div class="section-cta">
 			<a href="/articles" class="btn-outlined-primary">
-				<span>{languageStore.t.home.viewAllArticles}</span>
+				<span>View All Articles</span>
+				<SFIcon name="arrowRight" size={15} />
+			</a>
+		</div>
+	</div>
+</section>
+
+<!-- Featured Projects -->
+<section class="section" id="projects" aria-labelledby="projects-heading">
+	<div class="container">
+		<div class="section-header">
+			<div class="section-label">
+				<SFIcon name="code" size={14} />
+				<span class="label-medium">Open Source</span>
+			</div>
+			<h2 class="headline-medium" id="projects-heading">Featured Projects</h2>
+			<p class="body-large section-desc">
+				Security tools, Linux setups, and open-source code I have built or maintain.
+			</p>
+		</div>
+
+		<div class="projects-grid">
+			{#each featuredProjects as project, i (project.name)}
+				<ProjectCard {project} index={i} />
+			{/each}
+		</div>
+
+		<div class="section-cta">
+			<a href="/projects" class="btn-outlined-primary">
+				<span>View All Projects</span>
 				<SFIcon name="arrowRight" size={15} />
 			</a>
 		</div>
@@ -67,12 +98,12 @@
 	<div class="container">
 		<div class="section-header">
 			<div class="section-label">
-				<SFIcon name="friends" size={15} />
-				<span class="label-medium">Webring & Friends</span>
+				<SFIcon name="friends" size={14} />
+				<span class="label-medium">Webring</span>
 			</div>
-			<h2 class="headline-medium" id="friends-heading">Friends & Recommended Sites</h2>
+			<h2 class="headline-medium" id="friends-heading">Friends &amp; Cool Sites</h2>
 			<p class="body-large section-desc">
-				Personal blogs, portfolios, and tech notes from fellow engineers and friends.
+				Blogs and projects from other devs and security folks I follow.
 			</p>
 		</div>
 
@@ -312,5 +343,11 @@
 		.friend-tags {
 			display: none;
 		}
+	}
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+		gap: var(--space-6);
 	}
 </style>

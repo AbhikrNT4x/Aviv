@@ -5,7 +5,6 @@
 	import ArticleCard from '$lib/components/ArticleCard.svelte';
 	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
-	import { languageStore } from '$lib/stores/language.svelte';
 	import { SITE_NAME } from '$lib/config';
 
 	const allPosts = getPublishedPosts();
@@ -16,8 +15,8 @@
 </script>
 
 <svelte:head>
-	<title>{languageStore.t.savedPage.title} | {SITE_NAME}</title>
-	<meta name="description" content={languageStore.t.savedPage.description} />
+	<title>Saved Articles | {SITE_NAME}</title>
+	<meta name="description" content="Your locally bookmarked articles for quick reading." />
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
@@ -25,24 +24,22 @@
 	<div class="container">
 		<Breadcrumbs
 			crumbs={[
-				{ label: languageStore.t.nav.overview, href: '/' },
-				{ label: languageStore.t.nav.saved }
+				{ label: 'Overview', href: '/' },
+				{ label: 'Saved' }
 			]}
 		/>
 
 		<header class="page-header">
 			<div class="page-label">
 				<SFIcon name="bookmarked" size={15} />
-				<span class="label-medium">{languageStore.t.nav.saved}</span>
+				<span class="label-medium">Saved</span>
 			</div>
-			<h1 class="display-small">{languageStore.t.savedPage.title}</h1>
+			<h1 class="display-small">Saved Articles</h1>
 			<p class="body-large page-subtitle">
 				{#if savedPosts.length > 0}
-					{savedPosts.length}
-					{languageStore.t.categoriesPage.articlesCount}
-					{languageStore.t.articleDetail.saved}.
+					{savedPosts.length} {savedPosts.length === 1 ? 'article' : 'articles'} saved.
 				{:else}
-					{languageStore.t.savedPage.noSaved}
+					No saved articles yet. Bookmark any article to read it later.
 				{/if}
 			</p>
 		</header>

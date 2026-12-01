@@ -17,7 +17,7 @@ export async function GET() {
 	const staticPages: SitemapEntry[] = [
 		{ url: `${SITE_URL}/`, changefreq: 'daily', priority: 1.0, lastmod: today },
 		{ url: `${SITE_URL}/articles`, changefreq: 'daily', priority: 0.9, lastmod: today },
-		{ url: `${SITE_URL}/ebooks`, changefreq: 'weekly', priority: 0.8, lastmod: today },
+		{ url: `${SITE_URL}/projects`, changefreq: 'weekly', priority: 0.8, lastmod: today },
 		{ url: `${SITE_URL}/friends`, changefreq: 'weekly', priority: 0.7, lastmod: today },
 		{ url: `${SITE_URL}/about`, changefreq: 'monthly', priority: 0.7, lastmod: today }
 	];
