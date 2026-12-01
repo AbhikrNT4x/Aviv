@@ -1,16 +1,10 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { getPublishedPosts } from '$lib/data/posts';
 	import { categories } from '$lib/data/categories';
 	import { contributions, projects } from '$lib/data/projects';
 	import { SITE_EMAIL, SITE_GITHUB } from '$lib/config';
 	import SFIcon from '$lib/components/SFIcon.svelte';
-
-	let visible = $state(false);
-	onMount(() => {
-		setTimeout(() => (visible = true), 50);
-	});
 
 	const totalPosts = getPublishedPosts().length;
 	const totalCategories = categories.length;
@@ -168,7 +162,7 @@
 </script>
 
 <section class="hero" aria-label="Site introduction">
-	<div class="hero-grid container" class:visible>
+	<div class="hero-grid container">
 		<!-- Left: Identity & CTAs -->
 		<div class="hero-main">
 			<p class="hero-kicker">Abhishek@Kali-Linux:~$ whoami</p>
@@ -297,16 +291,6 @@
 		grid-template-columns: 1.15fr 0.85fr;
 		gap: var(--space-10);
 		align-items: center;
-		opacity: 0;
-		transform: translateY(12px);
-		transition:
-			opacity var(--motion-duration-medium4) var(--motion-easing-standard-decelerate),
-			transform var(--motion-duration-medium4) var(--motion-easing-standard-decelerate);
-	}
-
-	.hero-grid.visible {
-		opacity: 1;
-		transform: translateY(0);
 	}
 
 	.hero-kicker {

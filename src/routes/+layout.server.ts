@@ -1,6 +1,7 @@
 import type { LayoutServerLoad } from './$types';
 import { posts } from '$lib/data/posts.js';
-import { env } from '$env/dynamic/private';
+
+export const prerender = true;
 
 export const load: LayoutServerLoad = async () => {
 	const total = posts.length;
@@ -12,9 +13,6 @@ export const load: LayoutServerLoad = async () => {
 			total,
 			published,
 			drafts
-		},
-		// true only when PRIVATE_DEV_MODE=true is set in .env.local (never in production)
-		devMode: env.PRIVATE_DEV_MODE === 'true'
+		}
 	};
 };
-
