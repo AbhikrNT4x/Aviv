@@ -6,7 +6,7 @@ export const SITE_URL = 'https://abhikrnt4x.vercel.app';
 export const SITE_NAME = 'Abhishek Kumar';
 export const SITE_DESCRIPTION =
 	'Cybersecurity undergraduate (B.Tech CSE) focused on open-source security engineering, reverse engineering, and Linux systems hardening.';
-export const SITE_AUTHOR = SITE_NAME;
+export const SITE_AUTHOR = 'Abhishek Kumar';
 export const SITE_TWITTER = ''; // e.g. '@yourtwitterhandle'
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.png`;
 export const SITE_GITHUB = 'https://github.com/AbhikrNT4x';
