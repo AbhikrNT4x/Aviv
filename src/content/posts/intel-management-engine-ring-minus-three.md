@@ -1,9 +1,9 @@
----
+﻿---
 title: "Intel Management Engine: The Secret Ring -3 Operating System Running Underneath Your PC"
 description: "How Russian security researchers reverse-engineered the secret MINIX operating system running on Intel chipsets with direct access to physical RAM and network interfaces."
 date: '2018-01-18'
 category: "Reverse Engineering"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Cybersecurity", "Hardware", "Hacking", "Linux", "Reverse Engineering"]
 published: true
 featured: false

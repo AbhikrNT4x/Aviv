@@ -1,9 +1,9 @@
----
+﻿---
 title: "When Open Source Maintainers Strike: The Colors.js and Faker.js Meltdown"
 description: "Welcome back to The Code Report: Developer Marak intentionally nuked his own hyper-popular npm packages with infinite Zalgo text, reigniting the open-source sustainability war."
 date: '2022-01-09'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Open Source", "JavaScript", "npm", "Cybersecurity"]
 published: true
 featured: false

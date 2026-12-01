@@ -1,10 +1,10 @@
----
+﻿---
 title: "Let's Talk About Third-Party Software Licensing Management Platforms"
 description: 'The reverse engineering ideas mentioned in this article are for learning reference only. Please support genuine software.'
 date: '2018-02-28'
 category: 'Reverse Engineering'
 tags: ['Software License', 'Reverse Engineering', 'Static Analysis', 'macOS']
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 published: true
 featured: true
 ---

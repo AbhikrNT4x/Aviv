@@ -1,10 +1,10 @@
----
+﻿---
 title: "Trying Out Let's Encrypt Wildcard Certificates"
 description: "A simple experience report and tutorial on applying for Let's Encrypt wildcard SSL certificates using acme.sh."
 date: '2018-03-14'
 category: 'Security'
 tags: ["Let's Encrypt", 'SSL Certificate', 'DevOps', 'acme.sh']
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 published: true
 featured: true
 ---

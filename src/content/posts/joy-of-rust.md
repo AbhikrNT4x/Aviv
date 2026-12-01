@@ -1,10 +1,10 @@
----
+﻿---
 title: 'The Joy of Rust: Why the Borrow Checker is Your Friend'
 description: "A deep dive into how Rust's ownership model forces you to design better, safer software architectures by default."
 date: '2026-06-28'
 category: 'Programming'
 tags: ['Rust', 'Systems', 'Programming']
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 published: true
 featured: true
 ---

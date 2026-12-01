@@ -1,9 +1,9 @@
----
+﻿---
 title: "Downfall and Inception: When AVX Gather Instructions Leaked Vector Registers"
 description: "How security researcher Daniel Moghimi discovered CVE-2022-40982 (Downfall), proving that modern CPU vector extension instructions leak memory across virtual machine boundaries."
 date: '2023-08-09'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Cybersecurity", "CPU", "Hardware", "Reverse Engineering", "Linux"]
 published: true
 featured: false

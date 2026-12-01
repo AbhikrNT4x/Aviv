@@ -2,15 +2,15 @@
  * Site-wide configuration.
  * Update SITE_URL to your actual deployed domain before going live.
  */
-export const SITE_URL = 'https://austinaviv.vercel.app';
+export const SITE_URL = 'https://abhikrnt4x.vercel.app';
 export const SITE_NAME = 'Abhishek Kumar';
 export const SITE_DESCRIPTION =
-	'A premium personal knowledge base and blog covering cybersecurity, security research, Windows internals, Android security, Linux, and AI.';
+	'Cybersecurity undergraduate (B.Tech CSE) focused on open-source security engineering, reverse engineering, and Linux systems hardening.';
 export const SITE_AUTHOR = SITE_NAME;
 export const SITE_TWITTER = ''; // e.g. '@yourtwitterhandle'
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.png`;
-export const SITE_GITHUB = 'https://github.com/AustinAviv';
-export const SITE_YOUTUBE = 'https://www.youtube.com/@NativeNtdll';
+export const SITE_GITHUB = 'https://github.com/AbhikrNT4x';
+export const SITE_EMAIL = 'abhikr6714@outlook.com';
 
 /**
  * Optional branding split for the navigation bar:

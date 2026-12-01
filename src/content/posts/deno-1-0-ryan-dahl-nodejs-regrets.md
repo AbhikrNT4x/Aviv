@@ -1,9 +1,9 @@
----
+﻿---
 title: "Deno 1.0 Released: Ryan Dahl's Quest to Fix Node.js"
 description: "Welcome back to The Code Report: The creator of Node.js returned with Deno 1.0 to slay the node_modules black hole, embrace native TypeScript, and fix his historic design regrets."
 date: '2020-05-13'
 category: "Programming"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Deno", "Nodejs", "TypeScript", "JavaScript", "Rust"]
 published: true
 featured: false

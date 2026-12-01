@@ -1,9 +1,9 @@
----
+﻿---
 title: "The CrowdStrike Global Outage: Anatomy of a Kernel Driver Null Pointer Dereference"
 description: "How a rapid sensor configuration update (Channel File 291) crashed 8.5 million Windows hosts, grounding airlines and triggering the largest IT outage in human history."
 date: '2024-07-20'
 category: "Programming"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Systems", "Windows", "Cybersecurity", "Reliability", "Architecture"]
 published: true
 featured: false

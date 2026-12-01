@@ -1,10 +1,10 @@
----
+﻿---
 title: 'How Redis Is So Fast Even Though It Is Single Threaded'
 description: "An in-depth technical analysis of Redis's single-threaded event loop, I/O multiplexing, memory-first design, and data structures."
 date: '2026-03-20'
 category: 'Database Engineering'
 tags: ['Redis', 'Database Internals', 'I/O Multiplexing', 'Performance', 'Architecture']
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 published: true
 featured: true
 ---

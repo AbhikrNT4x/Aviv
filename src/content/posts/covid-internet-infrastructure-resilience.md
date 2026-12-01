@@ -1,9 +1,9 @@
----
+﻿---
 title: "The Overnight Transition to Global Remote Infrastructure: How the Internet Held Up in 2020"
 description: "A technical retrospective on how global IXPs, transit providers, BGP routing, and CDNs absorbed an unprecedented forty to sixty percent surge in traffic during 2020."
 date: '2020-04-14'
 category: "Networking"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Networking", "Infrastructure", "BGP", "Cloud", "DevOps"]
 published: true
 featured: false

@@ -6,43 +6,56 @@
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { categories } from '$lib/data/categories';
 	import { getPublishedPosts } from '$lib/data/posts';
-	import { SITE_NAME, SITE_AUTHOR, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_NAME, SITE_AUTHOR, SITE_GITHUB, SITE_EMAIL } from '$lib/config';
 
 	const posts = getPublishedPosts();
 
 	const skills = [
 		{
-			group: 'Security',
-			items: ['Android Security', 'Cybersecurity', 'Windows Security', 'SELinux']
+			group: 'Languages',
+			items: ['Python', 'C++', 'Lua', 'Bash']
 		},
-		{ group: 'Languages', items: ['Kotlin', 'Rust', 'TypeScript', 'Python', 'Lua', 'Shell'] },
 		{
-			group: 'Android & OS',
-			items: ['Jetpack Compose', 'Android Runtime', 'Coroutines', 'Room', 'Hilt']
+			group: 'Reverse Engineering & Dynamic Analysis',
+			items: ['IDA Pro', 'Ghidra', 'Frida', 'dnSpy', 'APK / Smali', 'Native Instrumentation']
 		},
-		{ group: 'Linux', items: ['Kali Linux', 'i3wm', 'Neovim', 'Zsh', 'systemd', 'Docker'] },
-		{ group: 'Web & AI', items: ['SvelteKit', 'TypeScript', 'Ollama', 'PyTorch', 'Vite'] }
+		{
+			group: 'Security Domains',
+			items: ['OWASP Top 10', 'TCP/IP & DNS', 'HTTP/HTTPS', 'Vulnerability Research', 'Binary Analysis']
+		},
+		{
+			group: 'Platforms & Developer Tools',
+			items: ['Parrot OS', 'Kali Linux', 'Android', 'Git', 'GitHub', 'CI/CD Security']
+		}
+	];
+
+	const certifications = [
+		{
+			name: 'Introduction to Cybersecurity',
+			issuer: 'Cisco Networking Academy',
+			status: 'In Progress'
+		},
+		{
+			name: 'AWS Cloud Quest: Cloud Practitioner',
+			issuer: 'Amazon Web Services (AWS Skill Builder)',
+			status: 'In Progress'
+		}
 	];
 
 	const timeline = [
 		{
 			year: '2026',
-			items: [`Launched ${SITE_NAME} (this site)`, 'Released horizon-launcher for Android']
+			items: [
+				'Merged upstream security & resilience PRs to dotnet/runtime, dotnet/arcade, microsoft/lisa, and apache/airflow',
+				'Built Remote Device Control & Endpoint Telemetry Agent and Host-Level Keystroke Monitoring Study',
+				`Launched ${SITE_NAME} security & Linux portfolio`
+			]
 		},
 		{
 			year: '2025',
 			items: [
-				'Contributed to open source software tools',
-				'Started deep dive into local LLMs',
-				'Switched daily security lab to Kali Linux'
-			]
-		},
-		{
-			year: '2024',
-			items: [
-				'Started technical notes on Android runtime',
-				'Released Jetpack Compose component libraries',
-				'Learned Rust'
+				'Started B.Tech CSE (Specialization in Cybersecurity)',
+				'Switched daily security lab to Parrot OS'
 			]
 		}
 	];
@@ -72,11 +85,12 @@
 					<p class="hello label-medium">Hello, I'm</p>
 					<h1 class="display-small" id="about-name">{SITE_AUTHOR}</h1>
 					<p class="about-tagline title-large">
-						Security researcher &amp; Linux systems engineer.
+						Cybersecurity Undergraduate (B.Tech CSE) &amp; Security Researcher.
 					</p>
 					<p class="about-bio body-large">
-						I write technical notes on cybersecurity, Linux kernel internals, reverse engineering,
-						Android security, and local AI systems.
+						B.Tech CSE (Specialization in Cybersecurity) undergraduate (2025-2029)
+						with hands-on experience in open-source security engineering, reverse engineering, and
+						Linux systems hardening.
 					</p>
 					<div class="about-actions">
 						<a href="/articles" class="btn-filled">
@@ -93,13 +107,13 @@
 							<span>GitHub</span>
 						</a>
 						<a
-							href={SITE_YOUTUBE}
+							href={`mailto:${SITE_EMAIL}`}
 							class="btn-outlined"
-							target="_blank"
-							rel="noopener noreferrer"
 						>
-							<SFIcon name="youtube" size={16} />
-							<span>YouTube</span>
+							<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+							</svg>
+							<span>Email</span>
 						</a>
 					</div>
 				</div>
@@ -167,6 +181,25 @@
 			</section>
 		{/if}
 
+		<!-- Education & Certifications -->
+		<section class="about-section" aria-labelledby="edu-heading">
+			<h2 class="headline-medium section-title" id="edu-heading">Education &amp; Certifications</h2>
+			<div class="edu-grid">
+				<div class="edu-card liquid-glass">
+					<span class="edu-meta">2025 - 2029</span>
+					<h3 class="title-medium">B.Tech in Computer Science &amp; Engineering (Cybersecurity)</h3>
+					<p class="body-small edu-sub">Undergraduate Degree</p>
+				</div>
+				{#each certifications as cert}
+					<div class="edu-card liquid-glass">
+						<span class="edu-meta">{cert.status}</span>
+						<h3 class="title-medium">{cert.name}</h3>
+						<p class="body-small edu-sub">{cert.issuer}</p>
+					</div>
+				{/each}
+			</div>
+		</section>
+
 		<!-- Author card full -->
 		<section class="about-section" aria-labelledby="contact-heading">
 			<h2 class="headline-medium section-title" id="contact-heading">Get in touch</h2>
@@ -196,6 +229,30 @@
 		.hero-content {
 			flex-direction: column;
 		}
+	}
+
+	.edu-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+		gap: var(--space-4);
+	}
+
+	.edu-card {
+		padding: var(--space-5);
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+
+	.edu-meta {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 600;
+		color: var(--tactical-amber);
+	}
+
+	.edu-sub {
+		color: var(--md-sys-color-on-surface-variant);
 	}
 
 	.hero-avatar {

@@ -1,9 +1,9 @@
----
+﻿---
 title: "Colonial Pipeline and the Industrialisation of Ransomware Cartels"
 description: "How a single compromised legacy password without multi-factor authentication paralyzed fuel delivery across the eastern United States and transformed cyber extortion."
 date: '2021-05-12'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Cybersecurity", "Ransomware", "Critical Infrastructure", "Incident Response"]
 published: true
 featured: false

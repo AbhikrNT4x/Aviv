@@ -1,9 +1,9 @@
----
+﻿---
 title: "5G Non-Terrestrial Networks in 2026: Direct-to-Cell LEO Satellites and the Death of Dead Zones"
 description: "How 3GPP Release 17/18 standards and massive Low Earth Orbit satellite phased array antennas eliminated cellular dead zones across the Australian outback and global wilderness."
 date: '2026-07-15'
 category: "Networking"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Networking", "Satellite", "5G", "Hardware", "Telecom", "Architecture"]
 published: true
 featured: false

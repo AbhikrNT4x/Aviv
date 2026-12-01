@@ -1,9 +1,9 @@
----
+﻿---
 title: "The Spectre and Meltdown Fallout: Rethinking Speculative Execution and CPU Microarchitecture"
 description: "A deep dive into how transient execution CPU vulnerabilities forced the tech industry to rethink hardware security, kernel isolation, and compiler mitigations."
 date: '2018-10-24'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Cybersecurity", "Hardware", "CPU", "Linux"]
 published: true
 featured: false

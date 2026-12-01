@@ -1,9 +1,9 @@
----
+﻿---
 title: "LLM Reasoning Architectures: Chain of Thought, Tool Use, and Vector Embeddings"
 description: "Why naive prompt engineering gave way to Retrieval-Augmented Generation (RAG), vector similarity search, and structured function calling throughout 2023."
 date: '2023-03-22'
 category: "AI"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["AI", "RAG", "Vector Search", "Python", "Architecture"]
 published: true
 featured: false

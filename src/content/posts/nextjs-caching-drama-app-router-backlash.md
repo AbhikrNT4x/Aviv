@@ -1,9 +1,9 @@
----
+﻿---
 title: "Next.js 15 Reverses Caching: The Great App Router Reckoning"
 description: "Welcome to The Code Report: After eighteen months of developer fury over aggressive default fetch caching and unexpected stale data, Next.js 15 quietly surrendered."
 date: '2024-10-21'
 category: "Programming"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Nextjs", "React", "JavaScript", "WebDev", "Vercel"]
 published: true
 featured: false

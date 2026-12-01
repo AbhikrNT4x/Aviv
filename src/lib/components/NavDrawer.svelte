@@ -251,69 +251,6 @@
 		justify-content: space-between;
 	}
 
-	/* Profile section in mobile drawer */
-	.profile-section {
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		padding-top: 4px;
-		border-top: 1px solid var(--glass-border);
-	}
-	.profile-row {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		padding: 8px 14px;
-	}
-	.avatar-sm {
-		width: 30px;
-		height: 30px;
-		border-radius: 50%;
-		background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 13px;
-		font-weight: 700;
-		color: #fff;
-		flex-shrink: 0;
-	}
-	.profile-info-wrap {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		overflow: hidden;
-	}
-	.profile-email {
-		font-size: 12px;
-		color: var(--md-sys-color-on-surface-variant);
-		word-break: break-all;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.profile-stats-sub {
-		display: flex;
-		align-items: center;
-		gap: 4px;
-		font-size: 0.72rem;
-		font-weight: 600;
-		color: #a29bfe;
-	}
-	.profile-stats-sub .material-symbols-rounded {
-		font-size: 13px;
-	}
-	.sign-out-btn {
-		width: 100%;
-		background: none;
-		border: none;
-		cursor: pointer;
-		font-family: inherit;
-		color: var(--md-sys-color-error);
-	}
-	.sign-out-btn:hover { background: var(--md-sys-color-error-container); }
-	.sign-out-btn .material-symbols-rounded { font-size: 18px; }
-
 	.drawer-prod-actions {
 		display: flex;
 		flex-direction: column;

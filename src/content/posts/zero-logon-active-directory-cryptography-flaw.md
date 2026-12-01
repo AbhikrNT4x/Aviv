@@ -1,9 +1,9 @@
----
+﻿---
 title: "Zerologon: When Zero AES Initialization Vectors Stole Windows Active Directory"
 description: "Dissecting CVE-2020-1472: how a mathematical flaw in Netlogon's AES-CFB8 implementation allowed an unauthenticated attacker to take over a Windows domain controller in three seconds."
 date: '2020-08-25'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Cybersecurity", "Cryptography", "Windows", "Hacking", "ActiveDirectory"]
 published: true
 featured: false

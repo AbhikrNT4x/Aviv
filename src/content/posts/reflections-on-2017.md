@@ -1,10 +1,10 @@
----
+﻿---
 title: 'Reflections on 2017'
 description: 'In the past, every time I came to this time, I would lament that time passed too quickly. Reflections on achievements, growth, and projects in 2017.'
 date: '2017-12-31'
 category: 'Life & Thoughts'
 tags: ['2017', 'Retrospective', 'Personal', 'Growth']
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 published: true
 featured: true
 ---

@@ -1,5 +1,5 @@
 /**
- * Project data for Iris Notebook's Projects page.
+ * Project and Open Source Security Contribution data for Abhishek Kumar.
  */
 
 import { SITE_GITHUB } from '$lib/config';
@@ -17,78 +17,94 @@ export interface Project {
 	featured?: boolean;
 }
 
+export interface OpenSourceContribution {
+	id: string;
+	title: string;
+	repo: string;
+	prNumber: string;
+	date: string;
+	description: string;
+	url: string;
+	tags: string[];
+}
+
+export const contributions: OpenSourceContribution[] = [
+	{
+		id: 'dotnet-runtime-135934',
+		title: 'Resource Exhaustion & Input Validation',
+		repo: 'dotnet/runtime',
+		prNumber: '#135934',
+		date: 'Oct 2026',
+		description:
+			"Eliminated a permanent 64 KB ArrayPool<byte>.Shared memory leak triggered by malformed constructor inputs in .NET's ZstandardStream by enforcing pre-allocation argument validation and deterministic buffer disposal on failure.",
+		url: 'https://github.com/dotnet/runtime/pull/135934',
+		tags: ['Security', 'Memory Safety', '.NET', 'C#']
+	},
+	{
+		id: 'dotnet-arcade-17704',
+		title: 'Cloud Credential & SAS Token Hardening',
+		repo: 'dotnet/arcade',
+		prNumber: '#17704',
+		date: 'Oct 2026',
+		description:
+			"Hardened Azure Blob URI and Shared Access Signature (SAS) token parsing in .NET's CI/CD build infrastructure (AzureBlobClientFactory), resolving query-boundary exceptions and normalizing token extraction for AzureSasCredential.",
+		url: 'https://github.com/dotnet/arcade/pull/17704',
+		tags: ['CI/CD Security', 'SAS Token', 'Azure']
+	},
+	{
+		id: 'microsoft-lisa-4857',
+		title: 'Linux Kernel Security Baseline Integrity',
+		repo: 'microsoft/lisa',
+		prNumber: '#4857',
+		date: 'Nov 2026',
+		description:
+			"Fixed a state-restoration flaw in Microsoft's Linux validation suite (LISA) where sysctl reset re-cached modified kernel parameters instead of restoring baseline snapshots, ensuring clean security-state isolation across runs.",
+		url: 'https://github.com/microsoft/lisa/pull/4857',
+		tags: ['Linux Kernel', 'sysctl', 'Hardening', 'Python']
+	},
+	{
+		id: 'apache-airflow-76132',
+		title: 'CLI Network Resilience & Timeout Handling',
+		repo: 'apache/airflow',
+		prNumber: '#76132',
+		date: 'Nov 2026',
+		description:
+			"Implemented deterministic connection and request timeout handling in Apache Airflow's control CLI (airflowctl) to mitigate hung connections, resource exhaustion, and unhandled network-layer failures against untrusted endpoints.",
+		url: 'https://github.com/apache/airflow/pull/76132',
+		tags: ['Network Security', 'CLI', 'Python', 'Resilience']
+	}
+];
+
 export const projects: Project[] = [
 	{
-		name: 'horizon-launcher',
+		name: 'remote-device-telemetry-agent',
 		description:
-			'A minimalist, ultra-fast Android launcher built with Kotlin and Jetpack Compose. Focused on deep digital wellbeing, custom swipe gestures, and zero bloat.',
-		url: `${SITE_GITHUB}/horizon-launcher`,
-		language: 'Kotlin',
-		languageColor: '#7F52FF',
-		stars: 142,
-		forks: 18,
-		topics: ['android', 'kotlin', 'jetpack-compose', 'launcher', 'material3'],
+			'Client-server remote administration and endpoint control prototype over TCP/IP sockets to study command-and-control (C2) architecture, privilege boundaries, modular remote execution, and host-based intrusion detection vectors across Linux.',
+		url: SITE_GITHUB,
+		language: 'C++',
+		languageColor: '#F34B7D',
+		topics: ['cpp', 'python', 'linux', 'networking', 'c2-research', 'edr-telemetry'],
 		featured: true
 	},
 	{
-		name: 'iris-notebook',
+		name: 'host-keystroke-monitoring-study',
 		description:
-			'This website! A personal knowledge base and engineering notebook built with SvelteKit and Liquid Glass aesthetics. Features dark mode, full-text search, and full-fidelity typography.',
-		url: `${SITE_GITHUB}/iris-notebook`,
+			'Low-level input event capture utility interfacing with OS input subsystems to examine user-space hooking techniques, credential exposure risks, and EDR behavioral telemetry patterns.',
+		url: SITE_GITHUB,
+		language: 'C++',
+		languageColor: '#F34B7D',
+		topics: ['cpp', 'python', 'linux', 'input-subsystems', 'endpoint-security'],
+		featured: true
+	},
+	{
+		name: 'abhikrnt4x-portfolio',
+		description:
+			'Personal cybersecurity knowledge base, Linux writeups, and portfolio built with SvelteKit. Features full-text search, markdown technical articles, and open-source contribution tracking.',
+		url: `${SITE_GITHUB}`,
 		language: 'Svelte',
 		languageColor: '#FF3E00',
-		stars: 89,
-		forks: 12,
-		topics: ['sveltekit', 'material-design-3', 'liquid-glass', 'blog', 'knowledge-base'],
+		topics: ['sveltekit', 'typescript', 'cybersecurity', 'linux', 'portfolio'],
 		featured: true
-	},
-	{
-		name: 'ebpf-sentinel',
-		description:
-			'A high-performance Linux kernel network telemetry probe and anomaly detection daemon written in Rust and eBPF/XDP for microsecond packet analysis.',
-		url: `${SITE_GITHUB}/ebpf-sentinel`,
-		language: 'Rust',
-		languageColor: '#DEA584',
-		stars: 64,
-		forks: 7,
-		topics: ['rust', 'ebpf', 'xdp', 'linux', 'security', 'networking'],
-		featured: true
-	},
-	{
-		name: 'compose-liquid-glass',
-		description:
-			'Apple & Material Design 3 liquid glass UI component library for Jetpack Compose on Android with real-time blur and specular highlights.',
-		url: `${SITE_GITHUB}/compose-liquid-glass`,
-		language: 'Kotlin',
-		languageColor: '#7F52FF',
-		stars: 118,
-		forks: 15,
-		topics: ['android', 'jetpack-compose', 'ui-library', 'glassmorphism'],
-		featured: true
-	},
-	{
-		name: 'hyprland-dotfiles',
-		description:
-			'Carefully crafted Wayland configuration for Hyprland on Arch Linux. Includes custom Waybar styling, Kitty terminal configs, Fish shell scripts, and Neovim setup.',
-		url: `${SITE_GITHUB}/hyprland-dotfiles`,
-		language: 'Shell',
-		languageColor: '#89E051',
-		stars: 53,
-		forks: 9,
-		topics: ['hyprland', 'wayland', 'arch-linux', 'dotfiles', 'rice'],
-		featured: false
-	},
-	{
-		name: 'agentic-reasoner',
-		description:
-			'An experimental autonomous multi-agent reasoning harness with dynamic tool calling, local Ollama model bindings, and structured JSON output verification.',
-		url: `${SITE_GITHUB}/agentic-reasoner`,
-		language: 'Python',
-		languageColor: '#3572A5',
-		stars: 76,
-		forks: 11,
-		topics: ['python', 'ai-agents', 'ollama', 'llm', 'rag'],
-		featured: false
 	}
 ];
 
@@ -100,15 +116,16 @@ export function getFeaturedProjects(): Project[] {
 /** Get language color for display */
 export function getLanguageColor(lang: string): string {
 	const colors: Record<string, string> = {
-		Kotlin: '#7F52FF',
-		Svelte: '#FF3E00',
+		'C++': '#F34B7D',
+		C: '#555555',
 		Python: '#3572A5',
-		Rust: '#DEA584',
-		TypeScript: '#3178C6',
-		JavaScript: '#F1E05A',
 		Lua: '#000080',
-		Go: '#00ADD8',
-		Shell: '#89E051'
+		Bash: '#89E051',
+		Shell: '#89E051',
+		Svelte: '#FF3E00',
+		TypeScript: '#3178C6',
+		Rust: '#DEA584',
+		Go: '#00ADD8'
 	};
-	return colors[lang] ?? '#6750A4';
+	return colors[lang] ?? '#f97316';
 }

@@ -1,9 +1,9 @@
----
+﻿---
 title: "DeepSeek and Open-Weights Mixture of Experts: Cracking Inference Economics"
 description: "How Multi-Head Latent Attention (MLA), DeepSeekMoE, and algorithmic efficiency shattered the assumption that competitive frontier AI requires billions in GPU capital expenditure."
 date: '2025-02-17'
 category: "AI"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["AI", "DeepSeek", "Machine Learning", "Hardware", "Architecture"]
 published: true
 featured: false

@@ -1,9 +1,9 @@
----
+﻿---
 title: "The Flipper Zero Hysteria: Sub-GHz Radio Hacking, BadUSB, and Government Ban Threats"
 description: "Welcome to The Code Report: How a cute orange Tamagotchi for geeks became the most feared gadget in mainstream media, sparking nationwide bans and viral TikTok urban legends."
 date: '2024-01-28'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Hardware", "Hacking", "Radio", "Gadgets", "Cybersecurity"]
 published: true
 featured: false

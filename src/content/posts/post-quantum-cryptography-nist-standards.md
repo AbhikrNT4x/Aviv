@@ -1,9 +1,9 @@
----
+﻿---
 title: "Post-Quantum Cryptography: NIST Standards and the Race to Replace RSA"
 description: "How lattice-based cryptography, ML-KEM (Kyber), and ML-DSA (Dilithium) are preparing global internet infrastructure for the arrival of fault-tolerant quantum computers."
 date: '2023-09-18'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Cryptography", "Security", "Quantum", "Research", "Networking"]
 published: true
 featured: false

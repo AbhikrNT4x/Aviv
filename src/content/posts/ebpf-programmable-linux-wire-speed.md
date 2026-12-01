@@ -1,9 +1,9 @@
----
+﻿---
 title: "eBPF in 2026: Programmable Linux Kernels for Observability and Wire-Speed Firewalls"
 description: "How Extended Berkeley Packet Filter (eBPF) transitioned from a niche tracing feature into the foundational universal execution engine of modern cloud computing."
 date: '2026-04-18'
 category: "Linux"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Linux", "eBPF", "Networking", "Kernel", "DevOps"]
 published: true
 featured: false

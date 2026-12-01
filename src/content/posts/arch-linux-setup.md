@@ -1,10 +1,10 @@
----
+﻿---
 title: 'Arch Linux: A Minimal Setup Guide'
 description: 'How to bootstrap a minimal, fast, and secure Arch Linux installation from scratch, focusing on modern Wayland tools.'
 date: '2026-05-15'
 category: 'Linux'
 tags: ['Linux', 'Arch', 'Wayland']
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 published: true
 ---
 

@@ -1,9 +1,9 @@
----
+﻿---
 title: "Elon Musk Buys Twitter: Printed Code Reviews and the Verification Apocalypse"
 description: "Welcome back to The Code Report: Elon Musk walked into Twitter headquarters carrying a kitchen sink, ordered engineers to print out Python code on paper, and unleashed total chaos."
 date: '2022-10-28'
 category: "Programming"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Twitter", "Tech News", "Engineering", "DevOps"]
 published: true
 featured: false

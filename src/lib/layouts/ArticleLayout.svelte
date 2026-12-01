@@ -590,41 +590,6 @@
 		overflow: hidden;
 	}
 
-	/* Translation Notice */
-	.translation-notice {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		padding: 10px 16px;
-		margin-bottom: var(--space-6);
-		border-radius: var(--md-sys-shape-corner-medium, 12px);
-		background: rgba(103, 80, 164, 0.08);
-		border: 1px solid var(--liquid-glass-border);
-		color: var(--md-sys-color-on-surface);
-		font-size: 13px;
-		font-weight: 500;
-	}
-
-	.translation-notice span {
-		flex: 1;
-	}
-
-	.reset-lang-btn {
-		padding: 4px 10px;
-		border-radius: var(--md-sys-shape-corner-full);
-		border: 1px solid var(--glass-border);
-		background: rgba(140, 140, 145, 0.15);
-		color: var(--md-sys-color-on-surface);
-		font-size: 11.5px;
-		font-weight: 600;
-		cursor: pointer;
-		transition: background 0.15s ease;
-	}
-
-	.reset-lang-btn:hover {
-		background: rgba(140, 140, 145, 0.28);
-	}
-
 	/* Sidebar */
 	.article-sidebar {
 		position: sticky;

@@ -1,9 +1,9 @@
----
+﻿---
 title: "Memory Safety Mandates and C to Rust Systemic Rewrites in Operating Systems"
 description: "How government security directives and industry empirical data turned the shift toward memory-safe languages from an ideological debate into an operational necessity."
 date: '2025-08-14'
 category: "Programming"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Rust", "Linux", "Memory Safety", "Operating Systems", "Security"]
 published: true
 featured: false

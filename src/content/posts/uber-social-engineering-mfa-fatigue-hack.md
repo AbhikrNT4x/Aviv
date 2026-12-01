@@ -1,9 +1,9 @@
----
+﻿---
 title: "The Uber Hack: How an 18-Year-Old Used MFA Fatigue and Slack to Pwn Production"
 description: "Welcome to The Code Report: An 18-year-old hacker breached Uber's internal networks using WhatsApp, MFA spamming, and an exposed PowerShell script containing Domain Admin keys."
 date: '2022-09-16'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Cybersecurity", "Hacking", "Social Engineering", "Uber"]
 published: true
 featured: false

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import defaultAvatar from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
-	import { SITE_AUTHOR, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_AUTHOR, SITE_GITHUB, SITE_EMAIL } from '$lib/config';
 
 	interface Props {
 		name?: string;
 		avatar?: string;
 		bio?: string;
 		github?: string;
-		youtube?: string;
+		email?: string;
 		twitter?: string;
 		website?: string;
 		compact?: boolean;
@@ -17,9 +17,9 @@
 	let {
 		name = SITE_AUTHOR,
 		avatar = defaultAvatar,
-		bio = 'Android Security, Windows Security, SELinux, Linux System Internals & AI.',
+		bio = 'Cybersecurity undergraduate focused on open-source security engineering, reverse engineering, and Linux systems hardening.',
 		github = SITE_GITHUB,
-		youtube = SITE_YOUTUBE,
+		email = SITE_EMAIL,
 		twitter,
 		website,
 		compact = false
@@ -54,15 +54,15 @@
 					<SFIcon name="github" size={16} />
 				</a>
 			{/if}
-			{#if youtube}
+			{#if email}
 				<a
-					href={youtube}
+					href={`mailto:${email}`}
 					class="author-link"
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="YouTube"
+					aria-label="Email"
 				>
-					<SFIcon name="youtube" size={16} />
+					<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+					</svg>
 				</a>
 			{/if}
 			{#if twitter}

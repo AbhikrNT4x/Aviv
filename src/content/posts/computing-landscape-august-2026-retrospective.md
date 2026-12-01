@@ -1,9 +1,9 @@
----
+﻿---
 title: "The August 2026 State of Computing: Autonomous Code Generation, Quantum-Safe Networks, and Silicon Sovereignty"
 description: "A comprehensive retrospective from August 2026 examining how eight transformative years reshaped computer science, cybersecurity, open source, and the developer craft."
 date: '2026-08-22'
 category: "Life & Thoughts"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Retrospective", "AI", "Networking", "Cybersecurity", "Future"]
 published: true
 featured: true

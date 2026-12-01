@@ -2,7 +2,7 @@
 	import logo from '$lib/assets/logo1.png';
 	import SFIcon from './SFIcon.svelte';
 	import { categories } from '$lib/data/categories';
-	import { SITE_NAME, SITE_GITHUB, SITE_YOUTUBE } from '$lib/config';
+	import { SITE_NAME, SITE_GITHUB, SITE_EMAIL } from '$lib/config';
 
 	const currentYear = new Date().getFullYear();
 </script>
@@ -56,9 +56,11 @@
 							</a>
 						</li>
 						<li>
-							<a href={SITE_YOUTUBE} target="_blank" rel="noopener noreferrer">
-								<SFIcon name="youtube" size={14} />
-								<span>YouTube</span>
+							<a href={`mailto:${SITE_EMAIL}`}>
+								<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+								</svg>
+								<span>Email</span>
 							</a>
 						</li>
 						<li>
@@ -75,7 +77,7 @@
 		<hr class="divider" />
 
 		<div class="footer-bottom">
-			<p class="copyright">© 2018-{currentYear} {SITE_NAME}. All rights reserved.</p>
+			<p class="copyright">© 2017-{currentYear} {SITE_NAME}. All rights reserved.</p>
 			<button
 				class="back-to-top liquid-glass"
 				onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

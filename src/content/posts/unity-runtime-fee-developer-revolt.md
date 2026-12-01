@@ -1,9 +1,9 @@
----
+﻿---
 title: "Unity's Historic Self-Destruction: The Runtime Fee That Broke Indie Games"
 description: "Welcome back to The Code Report: Unity announced a retroactive twenty-cent per-install fee, uniting the entire gaming industry in furious revolt and sending developers fleeing to Godot."
 date: '2023-09-12'
 category: "Programming"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Unity", "GameDev", "Godot", "Tech News"]
 published: true
 featured: false

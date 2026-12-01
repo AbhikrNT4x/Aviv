@@ -1,9 +1,9 @@
----
+﻿---
 title: "The 128GB Twitch Leak: Entire Git History, Internal Unity Rival, and Streamer Payouts Dumped"
 description: "Welcome to The Code Report: An anonymous 4chan user posted a 128GB torrent containing the entire Twitch codebase, commit history from inception, and top streamer earnings."
 date: '2021-10-06'
 category: "Security"
-author: "NativeNtdll"
+author: "Abhishek Kumar"
 tags: ["Fireship", "Hacking", "Cybersecurity", "Tech News", "Twitch"]
 published: true
 featured: false

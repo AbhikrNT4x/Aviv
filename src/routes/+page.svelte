@@ -4,7 +4,7 @@
 	import ProjectCard from '$lib/components/ProjectCard.svelte';
 	import SFIcon from '$lib/components/SFIcon.svelte';
 	import { getPublishedPosts } from '$lib/data/posts';
-	import { getFeaturedProjects } from '$lib/data/projects';
+	import { getFeaturedProjects, contributions } from '$lib/data/projects';
 	import { friends } from '$lib/data/friends';
 	import { goto } from '$app/navigation';
 	import { SITE_NAME } from '$lib/config';
@@ -84,16 +84,34 @@
 			{/each}
 		</div>
 
+		<div class="oss-strip">
+			<div class="oss-strip-header">
+				<span class="oss-strip-label">Upstream Security PRs</span>
+				<a href="/projects" class="oss-strip-link">All {contributions.length} contributions →</a>
+			</div>
+			<div class="oss-mini-grid">
+				{#each contributions as pr (pr.id)}
+					<a href={pr.url} target="_blank" rel="noopener noreferrer" class="oss-mini-card liquid-glass">
+						<div class="oss-mini-top">
+							<span class="oss-repo">{pr.repo}{pr.prNumber}</span>
+							<span class="oss-date">{pr.date}</span>
+						</div>
+						<p class="oss-title">{pr.title}</p>
+					</a>
+				{/each}
+			</div>
+		</div>
+
 		<div class="section-cta">
 			<a href="/projects" class="btn-outlined-primary">
-				<span>View All Projects</span>
+				<span>View All Projects &amp; Contributions</span>
 				<SFIcon name="arrowRight" size={15} />
 			</a>
 		</div>
 	</div>
 </section>
 
-<!-- Friends -->
+<!-- Friends (hidden from UI for now — uncomment to re-enable)
 <section class="section friends-section" id="friends" aria-labelledby="friends-heading">
 	<div class="container">
 		<div class="section-header">
@@ -152,6 +170,7 @@
 		</div>
 	</div>
 </section>
+-->
 
 
 <style>
@@ -349,5 +368,73 @@
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
 		gap: var(--space-6);
+	}
+
+	.oss-strip {
+		margin-top: var(--space-8);
+	}
+
+	.oss-strip-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: var(--space-4);
+	}
+
+	.oss-strip-label {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.oss-strip-link {
+		font-size: 13px;
+		font-weight: 500;
+		color: var(--tactical-amber);
+	}
+
+	.oss-mini-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+		gap: var(--space-4);
+	}
+
+	.oss-mini-card {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 14px 16px;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.oss-mini-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+	}
+
+	.oss-repo {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 600;
+		color: var(--tactical-emerald);
+	}
+
+	.oss-date {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		color: var(--md-sys-color-on-surface-variant);
+	}
+
+	.oss-title {
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--md-sys-color-on-surface);
+		line-height: 1.35;
 	}
 </style>
