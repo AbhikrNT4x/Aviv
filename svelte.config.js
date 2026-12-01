@@ -1,4 +1,5 @@
-import adapter from '@sveltejs/adapter-auto';
+import adapterAuto from '@sveltejs/adapter-auto';
+import adapterCloudflare from '@sveltejs/adapter-cloudflare';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex } from 'mdsvex';
 
@@ -64,7 +65,7 @@ const config = {
 	extensions: ['.svelte', '.md', '.svx', '.mdx'],
 	preprocess: [vitePreprocess(), mdsvex(mdsvexOptions)],
 	kit: {
-		adapter: adapter(),
+		adapter: process.env.VERCEL ? adapterAuto() : adapterCloudflare(),
 		csp: {
 			mode: 'auto',
 			directives: {
