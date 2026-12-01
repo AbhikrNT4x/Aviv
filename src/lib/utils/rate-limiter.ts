@@ -58,14 +58,12 @@ export function checkRateLimit(key: string, limit: number, windowMs: number): Ra
 
 /**
  * Pre-configured rate limit rules:
- * - login: 5 attempts per IP per 15 minutes (brute-force protection)
- * - upload: 20 files per user per hour
- * - save: 60 saves per user per hour
+ * - upload: 20 files per IP per hour
+ * - save: 60 saves per IP per hour
+ * - download: 10 downloads per IP per 10 minutes
  */
 export const RateLimits = {
-	login: (ip: string) => checkRateLimit(`login:${ip}`, 5, 15 * 60 * 1000),
-	signup: (ip: string) => checkRateLimit(`signup:${ip}`, 5, 30 * 60 * 1000),
-	upload: (userId: string) => checkRateLimit(`upload:${userId}`, 20, 60 * 60 * 1000),
-	save: (userId: string) => checkRateLimit(`save:${userId}`, 60, 60 * 60 * 1000),
+	upload: (ip: string) => checkRateLimit(`upload:${ip}`, 20, 60 * 60 * 1000),
+	save: (ip: string) => checkRateLimit(`save:${ip}`, 60, 60 * 60 * 1000),
 	download: (ip: string) => checkRateLimit(`download:${ip}`, 10, 10 * 60 * 1000)
 } as const;

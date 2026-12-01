@@ -30,13 +30,13 @@ function sanitizeFilename(name: string): string {
 	return `${sanitized || 'document'}.pdf`;
 }
 
-function checkDevPermission(locals: App.Locals): boolean {
-	return dev || env.PRIVATE_DEV_MODE === 'true' || !!locals.user;
+function checkDevPermission(): boolean {
+	return dev || env.PRIVATE_DEV_MODE === 'true';
 }
 
-export const POST: RequestHandler = async ({ request, locals }) => {
-	// ── Guard: Only allowed in development mode or for authenticated admin ──
-	if (!checkDevPermission(locals)) {
+export const POST: RequestHandler = async ({ request }) => {
+	// ── Guard: Only allowed in development mode ──
+	if (!checkDevPermission()) {
 		error(403, 'PDF uploading is only available in development mode.');
 	}
 
@@ -130,9 +130,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	return json({ success: true, item }, { status: 201 });
 };
 
-export const DELETE: RequestHandler = async ({ request, locals }) => {
-	// ── Guard: Only allowed in development mode or for authenticated admin ──
-	if (!checkDevPermission(locals)) {
+export const DELETE: RequestHandler = async ({ request }) => {
+	// ── Guard: Only allowed in development mode ──
+	if (!checkDevPermission()) {
 		error(403, 'PDF deletion is only available in development mode.');
 	}
 

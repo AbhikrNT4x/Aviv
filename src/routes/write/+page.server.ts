@@ -1,4 +1,4 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import fs from 'fs/promises';
 import path from 'path';
@@ -12,8 +12,7 @@ import { SITE_AUTHOR } from '$lib/config.js';
 
 const POSTS_DIR = path.resolve('src/content/posts');
 
-export const load: PageServerLoad = async ({ locals, url }) => {
-	// Auth guard is handled by hooks.server.ts - locals.user is guaranteed here
+export const load: PageServerLoad = async ({ url }) => {
 	const editSlug = url.searchParams.get('edit');
 
 	// Read all stories (both drafts and published) for the Stories library
@@ -53,7 +52,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	}
 
 	if (!editSlug) {
-		return { editSlug: null, rawMarkdown: null, stories, session: locals.session };
+		return { editSlug: null, rawMarkdown: null, stories };
 	}
 
 	// Sanitize the slug before reading
@@ -63,9 +62,9 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	try {
 		assertSafePath(POSTS_DIR, filePath);
 		const rawMarkdown = await fs.readFile(filePath, 'utf-8');
-		return { editSlug: safeSlug, rawMarkdown, stories, session: locals.session };
+		return { editSlug: safeSlug, rawMarkdown, stories };
 	} catch {
-		return { editSlug: safeSlug, rawMarkdown: null, stories, error: 'Post not found', session: locals.session };
+		return { editSlug: safeSlug, rawMarkdown: null, stories, error: 'Post not found' };
 	}
 };
 
@@ -74,11 +73,9 @@ export const actions: Actions = {
 	 * Save (create or overwrite) a post.
 	 * Receives the assembled markdown body + frontmatter fields from the editor.
 	 */
-	save: async ({ request, locals }) => {
-		if (!locals.user) redirect(303, '/write/login');
-
-		// Rate limit by user ID
-		const rl = RateLimits.save(locals.user.id);
+	save: async ({ request, getClientAddress }) => {
+		// Rate limit by client IP
+		const rl = RateLimits.save(getClientAddress());
 		if (!rl.allowed) {
 			return fail(429, { error: `Too many saves. Try again in ${rl.retryAfterSeconds}s.` });
 		}
@@ -160,9 +157,7 @@ export const actions: Actions = {
 	/**
 	 * Delete an existing post by slug.
 	 */
-	delete: async ({ request, locals }) => {
-		if (!locals.user) redirect(303, '/write/login');
-
+	delete: async ({ request }) => {
 		const data = await request.formData();
 		const slug = slugify((data.get('slug') as string | null) ?? '');
 

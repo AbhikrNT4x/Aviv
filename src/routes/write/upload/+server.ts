@@ -14,21 +14,16 @@ import { RateLimits } from '$lib/utils/rate-limiter.js';
 const UPLOAD_DIR = path.resolve('static/uploads');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
 
-export const POST: RequestHandler = async ({ request, locals, url }) => {
-	// ── 1. Auth guard ──
-	if (!locals.user) {
-		error(401, 'Unauthorized');
-	}
-
-	// ── 2. CSRF check - must come from same origin ──
+export const POST: RequestHandler = async ({ request, getClientAddress, url }) => {
+	// ── 1. CSRF check - must come from same origin ──
 	const origin = request.headers.get('origin');
 	const host = url.host;
 	if (!origin || !origin.includes(host)) {
 		error(403, 'Forbidden');
 	}
 
-	// ── 3. Rate limit ──
-	const rl = RateLimits.upload(locals.user.id);
+	// ── 2. Rate limit ──
+	const rl = RateLimits.upload(getClientAddress());
 	if (!rl.allowed) {
 		error(429, `Too many uploads. Try again in ${rl.retryAfterSeconds}s.`);
 	}
@@ -79,37 +74,13 @@ export const POST: RequestHandler = async ({ request, locals, url }) => {
 		error(400, 'Invalid upload path.');
 	}
 
-	// ── 11. Try uploading to Supabase Storage first (cloud CDN for Vercel) ──
-	try {
-		if (locals.supabase) {
-			const { data: uploadData, error: uploadErr } = await locals.supabase.storage
-				.from('blog-images')
-				.upload(filename, uint8, {
-					contentType: detectedMime,
-					upsert: true
-				});
-
-			if (!uploadErr && uploadData) {
-				const { data: publicUrlData } = locals.supabase.storage
-					.from('blog-images')
-					.getPublicUrl(filename);
-
-				if (publicUrlData?.publicUrl) {
-					return json({ url: publicUrlData.publicUrl }, { status: 201 });
-				}
-			}
-		}
-	} catch {
-		// Fall through
-	}
-
-	// ── 12. Local disk fallback (works in local dev) ──
+	// ── 11. Local disk (works in local dev) ──
 	try {
 		await fs.mkdir(UPLOAD_DIR, { recursive: true });
 		await fs.writeFile(filePath, uint8);
 		return json({ url: `/uploads/${filename}` }, { status: 201 });
 	} catch {
-		// ── 13. Serverless fallback: Return Base64 Data URL (100% resilient on Vercel) ──
+		// ── 12. Serverless fallback: Return Base64 Data URL (100% resilient on Vercel) ──
 		const base64DataUrl = `data:${detectedMime};base64,${Buffer.from(uint8).toString('base64')}`;
 		return json({ url: base64DataUrl }, { status: 201 });
 	}

@@ -10,14 +10,9 @@ import type { Frontmatter, Block } from '$lib/utils/editor-types.js';
 
 const POSTS_DIR = path.resolve('src/content/posts');
 
-export const POST: RequestHandler = async ({ request, locals }) => {
-	// Guard: user must be authenticated
-	if (!locals.user) {
-		return json({ error: 'Unauthorized. Please sign in.' }, { status: 401 });
-	}
-
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	// Rate limit: 60 saves per hour
-	const rl = RateLimits.save(locals.user.id);
+	const rl = RateLimits.save(getClientAddress());
 	if (!rl.allowed) {
 		return json({ error: `Too many saves. Please wait ${rl.retryAfterSeconds}s.` }, { status: 429 });
 	}

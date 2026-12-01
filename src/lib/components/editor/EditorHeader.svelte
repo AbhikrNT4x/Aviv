@@ -14,8 +14,7 @@
 		onOpenStories,
 		onTogglePreview,
 		onToggleZen,
-		onOpenShortcuts,
-		onSignOut
+		onOpenShortcuts
 	}: {
 		editSlug: string | null;
 		saving: boolean;
@@ -32,7 +31,6 @@
 		onTogglePreview: () => void;
 		onToggleZen: () => void;
 		onOpenShortcuts: () => void;
-		onSignOut: () => void;
 	} = $props();
 </script>
 
@@ -92,7 +90,7 @@
 		</span>
 	</div>
 
-	<!-- Right: Actions (Save Draft, Publish / Update, Zen, Preview, Signout) -->
+	<!-- Right: Actions (Save Draft, Publish / Update, Zen, Preview) -->
 	<div class="actions">
 		<!-- View live post (if published) -->
 		{#if editSlug && isPublished}
@@ -223,19 +221,6 @@
 				{/if}
 			</button>
 		{/if}
-
-		<!-- Sign out -->
-		<form method="POST" action="/write/logout">
-			<button
-				id="signout-btn"
-				type="submit"
-				class="action-btn icon-only outline"
-				title="Sign out"
-				aria-label="Sign out of Iris Writer"
-			>
-				<span class="material-symbols-rounded" aria-hidden="true">logout</span>
-			</button>
-		</form>
 	</div>
 </header>
 

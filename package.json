@@ -38,8 +38,6 @@
 		"@fontsource/roboto-mono": "^5.2.9",
 		"@material/web": "^2.4.1",
 		"@mdi/js": "^7.4.47",
-		"@supabase/ssr": "^0.12.5",
-		"@supabase/supabase-js": "^2.112.4",
 		"marked": "^18.0.11",
 		"mermaid": "^11.16.0"
 	}

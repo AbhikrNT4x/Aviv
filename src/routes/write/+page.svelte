@@ -252,7 +252,6 @@
 		}}
 		onToggleZen={toggleZen}
 		onOpenShortcuts={() => (shortcutsModalOpen = true)}
-		onSignOut={() => {}}
 	/>
 
 	<!-- Main area -->

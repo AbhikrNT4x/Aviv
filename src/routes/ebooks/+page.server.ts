@@ -25,8 +25,8 @@ function cleanFilenameTitle(filename: string): string {
 		.trim();
 }
 
-export const load: PageServerLoad = async ({ locals }) => {
-	const isDev = dev || env.PRIVATE_DEV_MODE === 'true' || !!locals.user;
+export const load: PageServerLoad = async () => {
+	const isDev = dev || env.PRIVATE_DEV_MODE === 'true';
 	const items: EbookItem[] = [...configuredEbooks];
 	const knownUrls = new Set(items.map((b) => b.fileUrl));
 
