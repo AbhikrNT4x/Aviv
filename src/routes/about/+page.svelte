@@ -88,7 +88,7 @@
 						Cybersecurity Undergraduate (B.Tech CSE) &amp; Security Researcher.
 					</p>
 					<p class="about-bio body-large">
-						B.Tech CSE (Specialization in Cybersecurity) undergraduate (2025-2029)
+						B.Tech CSE (Specialization in Cybersecurity) 
 						with hands-on experience in open-source security engineering, reverse engineering, and
 						Linux systems hardening.
 					</p>
