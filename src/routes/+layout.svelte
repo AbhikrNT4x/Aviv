@@ -37,15 +37,9 @@
 		drawerOpen = false;
 	}
 
-	// Enable View Transitions API for seamless navigation (bypass on /write studio routes)
+	// Enable View Transitions API for seamless navigation
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;
-		if (
-			navigation.to?.url.pathname.startsWith('/write') ||
-			navigation.from?.url.pathname.startsWith('/write')
-		) {
-			return;
-		}
 
 		return new Promise((resolve) => {
 			document.startViewTransition(async () => {
@@ -57,9 +51,6 @@
 
 	// Canonical URL derived from current page
 	const canonicalUrl = $derived(`${SITE_URL}${$page.url.pathname}`);
-
-	// Hide public navigation and footer on /write and /write/* studio/auth routes
-	const isWritePage = $derived($page.url.pathname.startsWith('/write'));
 </script>
 
 <svelte:head>
@@ -96,25 +87,21 @@
 	<meta name="twitter:image" content={SITE_OG_IMAGE} />
 </svelte:head>
 
-{#if !isWritePage}
-	<!-- Skip to main content (accessibility) -->
-	<a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- Skip to main content (accessibility) -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-	<!-- Mobile Navigation Drawer -->
-	<NavDrawer isOpen={drawerOpen} onClose={closeDrawer} />
+<!-- Mobile Navigation Drawer -->
+<NavDrawer isOpen={drawerOpen} onClose={closeDrawer} />
 
-	<!-- Top App Bar -->
-	<AppBar onMenuClick={openDrawer} />
+<!-- Top App Bar -->
+<AppBar onMenuClick={openDrawer} />
 
-	<!-- Page Content -->
-	<div id="main-content" class="page-enter">
-		{@render children()}
-	</div>
-
-	<BackToTop />
-
-	<!-- Footer -->
-	<Footer />
-{:else}
+<!-- Page Content -->
+<div id="main-content" class="page-enter">
 	{@render children()}
-{/if}
+</div>
+
+<BackToTop />
+
+<!-- Footer -->
+<Footer />
