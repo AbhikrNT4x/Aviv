@@ -2,7 +2,7 @@
  * Site-wide configuration.
  * Update SITE_URL to your actual deployed domain before going live.
  */
-export const SITE_URL = 'https://abhikrnt4x.vercel.app';
+export const SITE_URL = 'https://abhikr.vercel.app';
 export const SITE_NAME = 'Abhishek Kumar';
 export const SITE_DESCRIPTION =
 	'Cybersecurity undergraduate (B.Tech CSE) focused on open-source security engineering, reverse engineering, and Linux systems hardening.';

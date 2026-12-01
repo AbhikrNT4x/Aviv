@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://abhikrnt4x.vercel.app/sitemap.xml
+Sitemap: https://abhikr.vercel.app/sitemap.xml
